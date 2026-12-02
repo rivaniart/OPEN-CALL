@@ -5335,11 +5335,14 @@ sendOtpBtn.textContent = 'SENDING...';
 try {
 const { error } = await supabaseClient.auth.signInWithOtp({
 email: emailVal,
-options: { shouldCreateUser: true }
+options: {
+shouldCreateUser: true,
+emailRedirectTo: window.location.origin + window.location.pathname
+}
 });
 if (error) throw error;
-if (landingOtpStatus) landingOtpStatus.textContent = 'OTP sent! Check your email inbox.';
-showToast('Email OTP sent to ' + emailVal);
+if (landingOtpStatus) landingOtpStatus.textContent = 'Sent! Check your email for the OTP code or Sign-in link.';
+showToast('Verification email sent to ' + emailVal);
 } catch (err) {
 if (landingOtpStatus) landingOtpStatus.textContent = err.message || 'Could not send OTP.';
 } finally {
@@ -5386,6 +5389,41 @@ if (landingOtpStatus) landingOtpStatus.textContent = err.message || 'Invalid or 
 } finally {
 verifyOtpBtn.disabled = false;
 verifyOtpBtn.textContent = 'VERIFY';
+}
+});
+}
+
+// Auto-handle Supabase Magic Link callback (works with default Supabase email template without custom SMTP)
+if (supabaseClient) {
+supabaseClient.auth.onAuthStateChange(async (event, session) => {
+if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session && session.user && session.user.email) {
+const verifiedEmail = session.user.email.toLowerCase();
+isOtpVerified = true;
+if (gateEmail && !gateEmail.value) gateEmail.value = verifiedEmail;
+let phoneVal = gatePhone ? gatePhone.value.trim() : '';
+if (!phoneVal) {
+try {
+const { data: leadRow } = await supabaseClient.from('artist_leads').select('phone').eq('email', verifiedEmail).maybeSingle();
+if (leadRow && leadRow.phone) {
+phoneVal = leadRow.phone;
+if (gatePhone) gatePhone.value = phoneVal;
+}
+} catch (e) {}
+}
+await recordArtistLead(verifiedEmail, phoneVal, { otpRequested: true, otpVerified: true, status: 'OTP_VERIFIED' });
+try {
+const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', verifiedEmail).maybeSingle();
+if (appRow && appRow.form_snapshot) {
+populateRetainedProfile(appRow.form_snapshot);
+}
+} catch (e) {}
+if (landingGate && !landingGate.classList.contains('hidden')) {
+document.getElementById('email').value = verifiedEmail;
+if (phoneVal) document.getElementById('phone').value = phoneVal;
+landingGate.classList.add('hidden');
+goToStep(1);
+showToast('Email verified! Welcome back to Rivani Artist Connect.');
+}
 }
 });
 }
