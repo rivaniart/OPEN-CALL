@@ -119,6 +119,53 @@ function doPost(e) {
     }
 
     // --------------------------------------------------------------------------
+    // ACTION 2B: SAVE INCOMPLETE LEAD (EMAIL + PHONE)
+    // --------------------------------------------------------------------------
+    if (action === "saveLead") {
+      var leadEmail = (payload.email || "").trim().toLowerCase();
+      var leadPhone = (payload.phone || "").trim();
+      if (!leadEmail && !leadPhone) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "ignored" })).setMimeType(ContentService.MimeType.JSON);
+      }
+      var SPREADSHEET_ID = "1nM5k1CrdcSxh27CP-Qf8RxtqY-JfW2s7ReSGBK_CckY";
+      var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+      var leadSheet = ss.getSheetByName("Leads");
+      if (!leadSheet) {
+        leadSheet = ss.insertSheet("Leads");
+        leadSheet.appendRow(["First Seen", "Last Seen", "Email", "Phone", "OTP Requested", "OTP Verified", "Status"]);
+        leadSheet.getRange(1, 1, 1, 7).setFontWeight("bold").setBackground("#121216").setFontColor("#FFFFFF");
+      }
+      var tz = Session.getScriptTimeZone() || "Asia/Kolkata";
+      var nowStr = Utilities.formatDate(new Date(), tz, "yyyy-MM-dd HH:mm:ss");
+      var leadData = leadSheet.getDataRange().getValues();
+      var foundRow = -1;
+      for (var lr = 1; lr < leadData.length; lr++) {
+        if ((leadData[lr][2] || "").toString().toLowerCase() === leadEmail) {
+          foundRow = lr + 1;
+          break;
+        }
+      }
+      if (foundRow !== -1) {
+        leadSheet.getRange(foundRow, 2).setValue(nowStr);
+        if (leadPhone) leadSheet.getRange(foundRow, 4).setValue(leadPhone);
+        if (payload.otpRequested) leadSheet.getRange(foundRow, 5).setValue("YES");
+        if (payload.otpVerified) leadSheet.getRange(foundRow, 6).setValue("YES");
+        if (payload.status) leadSheet.getRange(foundRow, 7).setValue(payload.status);
+      } else {
+        leadSheet.appendRow([
+          nowStr,
+          nowStr,
+          leadEmail,
+          leadPhone,
+          payload.otpRequested ? "YES" : "NO",
+          payload.otpVerified ? "YES" : "NO",
+          payload.status || "STARTED"
+        ]);
+      }
+      return ContentService.createTextOutput(JSON.stringify({ status: "lead_saved" })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // --------------------------------------------------------------------------
     // ACTION 3: STANDARD ARTIST SUBMISSION (EXISTING)
     // --------------------------------------------------------------------------
     var profile = payload.artistProfile || {};
@@ -183,23 +230,32 @@ function doPost(e) {
       masterFolder = rootDrive.createFolder(SUBMISSIONS_FOLDER_NAME);
     }
 
-    // Versioning logic: Check existing folders inside Submissions
-    var versionTag = "Ver.1";
+    // Versioning logic: username_folder1_YYYY-MM-DD, username_folder2_YYYY-MM-DD, etc.
+    // With automatic date-time suffix if any folder name conflict exists
     var sanitizedName = sanitizeFilename(artistName);
-    
-    if (isEditUpdate) {
-      var existingFolders = masterFolder.getFolders();
-      var matchCount = 0;
-      while (existingFolders.hasNext()) {
-        var folder = existingFolders.next();
-        if (folder.getName().toLowerCase().indexOf(sanitizedName.toLowerCase()) !== -1) {
-          matchCount++;
-        }
+    var emailUserRaw = (email && email.indexOf("@") !== -1) ? email.split("@")[0] : artistName;
+    var usernameSlug = emailUserRaw.toLowerCase().replace(/[^a-z0-9]/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "").substring(0, 28) || "artist";
+    var dateOnly = Utilities.formatDate(now, tz, "yyyy-MM-dd");
+    var timeOnly = Utilities.formatDate(now, tz, "HH-mm-ss");
+
+    var existingFolders = masterFolder.getFolders();
+    var userFolderCount = 0;
+    var existingNamesMap = {};
+    while (existingFolders.hasNext()) {
+      var f = existingFolders.next();
+      var fName = f.getName();
+      existingNamesMap[fName.toLowerCase()] = true;
+      if (fName.toLowerCase().indexOf(usernameSlug + "_folder") === 0) {
+        userFolderCount++;
       }
-      versionTag = "Ver." + (matchCount + 1);
     }
 
-    var folderName = sanitizedName + "-" + timestampCompact + "-" + versionTag;
+    var nextFolderNum = userFolderCount + 1;
+    var versionTag = "Ver." + nextFolderNum;
+    var folderName = usernameSlug + "_folder" + nextFolderNum + "_" + dateOnly;
+    if (existingNamesMap[folderName.toLowerCase()]) {
+      folderName = usernameSlug + "_folder" + nextFolderNum + "_" + dateOnly + "_" + timeOnly;
+    }
     var artistFolder = masterFolder.createFolder(folderName);
     var folderUrl = artistFolder.getUrl();
 
@@ -324,7 +380,7 @@ function doPost(e) {
     try {
       if (email && email.indexOf("@") !== -1) {
         var emailHtml = buildConfirmationEmailHtml(artistName, refId, artworks.length, salesOpt);
-        GmailApp.sendEmail(email, "Congratulations on joining Rivani Artist Connect! (" + refId + ")", "", {
+        GmailApp.sendEmail(email, "Thank you for your submission to Rivani Artist Connect (" + refId + ")", "", {
           htmlBody: emailHtml,
           name: "Rivani Artist Connect",
           replyTo: "artist@rivaniart.com"
@@ -379,11 +435,14 @@ function buildConfirmationEmailHtml(artistName, refId, artworkCount, salesOpt) {
     "<h2 style='color:#ffffff;letter-spacing:3px;'>RIVANI ARTIST CONNECT</h2>" +
     "<p style='color:#d4af37;font-weight:bold;'>Reference ID: " + refId + "</p>" +
     "<p>Dear " + artistName + ",</p>" +
-    "<p>Congratulations on enrolling with Rivani Artist Connect! Your artist profile, portfolio records, and documentation are now registered with our gallery curation team.</p>" +
+    "<p>Thank you for submitting your application to <strong>Rivani Artist Connect</strong>! Your artist profile, portfolio records, and documentation have been safely received by our curatorial team, and we will review your submission and <strong>revert shortly</strong>.</p>" +
     "<ul>" +
     "<li><strong>Artworks Logged:</strong> " + artworkCount + " Piece(s)</li>" +
     "<li><strong>Gallery Preference:</strong> " + salesOpt + "</li>" +
     "</ul>" +
+    "<div style='margin:20px 0;padding:16px;background:rgba(255,255,255,0.05);border-left:3px solid #d4af37;border-radius:8px;'>" +
+    "<p style='margin:0;color:#ffffff;'><strong>Help Spread the Good Word:</strong> If you know fellow visual artists who would benefit from Rivani's collector assurance and continuous curation programme, please inform them about our open call and invite them to apply!</p>" +
+    "</div>" +
     "<p>Enquiries: <a href='mailto:artist@rivaniart.com' style='color:#ffffff;'>artist@rivaniart.com</a></p>" +
     "</div></body></html>";
 }

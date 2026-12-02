@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@300;400;500;600;700;800&family=Syne:wght@700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     /* ==========================================================================
@@ -840,6 +841,137 @@
       padding: 0.35rem 0.65rem;
       z-index: 4;
       border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Optional Email OTP Overlay Over Moving Artwork Wall */
+    .landing-otp-overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      z-index: 6;
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px) scale(0.98);
+      transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s ease;
+    }
+
+    .landing-otp-overlay.visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0) scale(1);
+    }
+
+    .landing-otp-card {
+      width: 100%;
+      max-width: 390px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      border-radius: 18px;
+      padding: 1.45rem 1.5rem;
+      box-shadow: 0 24px 56px rgba(0, 0, 0, 0.35);
+      color: #161619;
+    }
+
+    html:not(.light-mode) .landing-otp-card {
+      background: rgba(22, 22, 26, 0.84);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #F5F5F7;
+    }
+
+    .landing-otp-kicker {
+      font-family: var(--font-heading);
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 0.35rem;
+    }
+
+    .landing-otp-title {
+      font-family: var(--font-heading);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin: 0 0 0.85rem 0;
+      line-height: 1.3;
+    }
+
+    .landing-otp-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: stretch;
+    }
+
+    .landing-otp-input {
+      flex: 1;
+      min-width: 0;
+      padding: 0.65rem 0.85rem;
+      border-radius: 10px;
+      border: 1px solid rgba(128, 128, 128, 0.32);
+      background: rgba(255, 255, 255, 0.72);
+      color: #161619;
+      font-family: var(--font-heading);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-align: center;
+    }
+
+    html:not(.light-mode) .landing-otp-input {
+      background: rgba(16, 16, 20, 0.72);
+      color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.2);
+    }
+
+    .landing-otp-btn {
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
+      border: 1px solid var(--accent-red);
+      background: var(--accent-red);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .landing-otp-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .landing-otp-btn-secondary {
+      background: transparent;
+      color: var(--text-primary);
+      border-color: rgba(128, 128, 128, 0.35);
+      width: 100%;
+      margin-bottom: 0.65rem;
+    }
+
+    .landing-otp-note {
+      font-size: 0.76rem;
+      line-height: 1.5;
+      color: var(--text-secondary);
+      margin: 0.75rem 0 0 0;
+    }
+
+    .landing-otp-status {
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 0.5rem;
+      min-height: 1rem;
+      color: var(--accent-red);
     }
 
     .grant-breakdown-card {
@@ -3116,6 +3248,24 @@
       <!-- Right Pane: Tightly Cropped Monochrome Art Archive -->
       <div class="brutalist-right-pane">
         <div id="landingArtWall" class="landing-art-wall"></div>
+
+        <!-- Optional Email OTP Card (Revealed Over Moving Artworks After Email + Phone Entry) -->
+        <div id="landingOtpOverlay" class="landing-otp-overlay" aria-hidden="true">
+          <div class="landing-otp-card">
+            <div class="landing-otp-kicker">OPTIONAL ACCOUNT VERIFICATION</div>
+            <h3 class="landing-otp-title">Verify with Email OTP</h3>
+            <button type="button" id="sendOtpBtn" class="landing-otp-btn landing-otp-btn-secondary">SEND OTP TO EMAIL</button>
+            <div class="landing-otp-row">
+              <input type="text" id="gateOtpInput" class="landing-otp-input" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Email OTP Code">
+              <button type="button" id="verifyOtpBtn" class="landing-otp-btn">VERIFY</button>
+            </div>
+            <div id="landingOtpStatus" class="landing-otp-status"></div>
+            <p class="landing-otp-note">
+              Optional: Enter the email OTP if you want to log back into your account later or receive regular email updates about your application. OTP verification is preferred.
+            </p>
+          </div>
+        </div>
+
         <div class="brutalist-art-caption">ARCHIVE SELECTION // MONOCHROME</div>
       </div>
     </div>
@@ -4671,6 +4821,13 @@
   <script>
 // Google Apps Script Web App Endpoint (replace with your published /exec URL)
 const APPS_SCRIPT_URL = "";
+// Supabase Project Credentials (replace with your Supabase URL and public anon key)
+const SUPABASE_URL = "";
+const SUPABASE_ANON_KEY = "";
+const supabaseClient = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase && typeof window.supabase.createClient === 'function')
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+  : null;
+let isOtpVerified = false;
 const MAX_FILE_SIZE_BYTES = 500 * 1024 * 1024;
 let currentStep = 1;
 let artworkCounter = 0;
@@ -5035,20 +5192,202 @@ landingGate.style.setProperty('--mouse-y', y + '%');
 }
 });
 }
+let _leadCaptureTimer = null;
+async function recordArtistLead(emailVal, phoneVal, opts = {}) {
+const emailClean = (emailVal || '').trim().toLowerCase();
+const phoneClean = (phoneVal || '').trim();
+if (!emailClean && !phoneClean) return;
+
+if (supabaseClient) {
+try {
+await supabaseClient.from('artist_leads').upsert({
+email: emailClean,
+phone: phoneClean,
+otp_requested: !!opts.otpRequested,
+otp_verified: !!isOtpVerified || !!opts.otpVerified,
+status: opts.status || 'started',
+last_seen_at: new Date().toISOString()
+}, { onConflict: 'email' });
+} catch (e) {
+console.warn('Supabase lead log warning:', e);
+}
+}
+
+if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+try {
+fetch(APPS_SCRIPT_URL, {
+method: 'POST',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({
+action: 'saveLead',
+email: emailClean,
+phone: phoneClean,
+otpRequested: !!opts.otpRequested,
+otpVerified: !!isOtpVerified || !!opts.otpVerified,
+status: opts.status || 'STARTED'
+})
+}).catch(() => {});
+} catch (e) {}
+}
+}
+
+let _activityLogTimer = null;
+async function logArtistActivityToSupabase(eventType, summaryText, extraFields = {}) {
+if (!supabaseClient) return;
+const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim().toLowerCase();
+const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
+if (!emailVal) return;
+
+const snapshot = {
+fullName: document.getElementById('fullName')?.value || '',
+email: emailVal,
+phone: phoneVal,
+locationPracticeBirth: document.getElementById('locationPracticeBirth')?.value || '',
+birthDate: document.getElementById('birthDate')?.value || '',
+education: document.getElementById('education')?.value || '',
+practiceYears: document.getElementById('practiceYears')?.value || '',
+artGenre: document.getElementById('artGenre')?.value || '',
+galleryRep: document.getElementById('galleryRep')?.value || '',
+exhibitions: document.getElementById('exhibitions')?.value || '',
+awards: document.getElementById('awards')?.value || '',
+socialLinks: document.getElementById('socialLinks')?.value || '',
+artistStatement: artistStatement ? artistStatement.value : '',
+salesRepresentation: optSalesRepresentation ? optSalesRepresentation.checked : false,
+cloudLink: document.getElementById('cloudLinkInput')?.value || '',
+artworksCount: document.querySelectorAll('.artwork-card').length
+};
+
+try {
+await supabaseClient.from('artist_activity_logs').insert({
+email: emailVal,
+phone: phoneVal,
+step: currentStep,
+event_type: eventType,
+changed_summary: summaryText || '',
+snapshot_json: snapshot
+});
+
+const appUpsert = Object.assign({
+email: emailVal,
+phone: phoneVal,
+artist_name: snapshot.fullName || null,
+current_step: currentStep,
+otp_verified: !!isOtpVerified,
+form_snapshot: snapshot,
+updated_at: new Date().toISOString()
+}, extraFields);
+
+await supabaseClient.from('artist_applications').upsert(appUpsert, { onConflict: 'email' });
+} catch (e) {
+console.warn('Supabase activity log warning:', e);
+}
+}
+
 function validateGateInputs() {
 const email = gateEmail.value.trim();
 const phone = gatePhone.value.trim();
+const otpOverlay = document.getElementById('landingOtpOverlay');
 if (email.toLowerCase() === 'curator@rivaniart.com' || phone.includes('9820009498')) {
 enterPortalBtn.disabled = false;
+if (otpOverlay) {
+otpOverlay.classList.remove('visible');
+otpOverlay.setAttribute('aria-hidden', 'true');
+}
 return;
 }
 const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 const phoneValid = /^[\+\d\s\-\(\)]{7,20}$/.test(phone) && (phone.match(/\d/g) || []).length >= 7;
 if (emailValid && phoneValid) {
 enterPortalBtn.disabled = false;
+if (otpOverlay) {
+otpOverlay.classList.add('visible');
+otpOverlay.setAttribute('aria-hidden', 'false');
+}
+clearTimeout(_leadCaptureTimer);
+_leadCaptureTimer = setTimeout(() => recordArtistLead(email, phone, { status: 'GATE_ENTERED' }), 800);
 } else {
 enterPortalBtn.disabled = true;
+if (otpOverlay) {
+otpOverlay.classList.remove('visible');
+otpOverlay.setAttribute('aria-hidden', 'true');
 }
+}
+}
+
+const sendOtpBtn = document.getElementById('sendOtpBtn');
+const verifyOtpBtn = document.getElementById('verifyOtpBtn');
+const gateOtpInput = document.getElementById('gateOtpInput');
+const landingOtpStatus = document.getElementById('landingOtpStatus');
+
+if (sendOtpBtn) {
+sendOtpBtn.addEventListener('click', async () => {
+const emailVal = gateEmail.value.trim().toLowerCase();
+const phoneVal = gatePhone.value.trim();
+if (!emailVal || !phoneVal) return;
+recordArtistLead(emailVal, phoneVal, { otpRequested: true, status: 'OTP_REQUESTED' });
+if (!supabaseClient) {
+if (landingOtpStatus) landingOtpStatus.textContent = 'Supabase not configured yet. You can still click Access Portal.';
+showToast('Add SUPABASE_URL & SUPABASE_ANON_KEY to enable live Email OTP.');
+return;
+}
+sendOtpBtn.disabled = true;
+sendOtpBtn.textContent = 'SENDING...';
+try {
+const { error } = await supabaseClient.auth.signInWithOtp({
+email: emailVal,
+options: { shouldCreateUser: true }
+});
+if (error) throw error;
+if (landingOtpStatus) landingOtpStatus.textContent = 'OTP sent! Check your email inbox.';
+showToast('Email OTP sent to ' + emailVal);
+} catch (err) {
+if (landingOtpStatus) landingOtpStatus.textContent = err.message || 'Could not send OTP.';
+} finally {
+sendOtpBtn.disabled = false;
+sendOtpBtn.textContent = 'RESEND OTP';
+}
+});
+}
+
+if (verifyOtpBtn) {
+verifyOtpBtn.addEventListener('click', async () => {
+const emailVal = gateEmail.value.trim().toLowerCase();
+const phoneVal = gatePhone.value.trim();
+const token = (gateOtpInput?.value || '').trim();
+if (!token || token.length < 6) {
+if (landingOtpStatus) landingOtpStatus.textContent = 'Please enter the 6-digit OTP from your email.';
+return;
+}
+if (!supabaseClient) {
+if (landingOtpStatus) landingOtpStatus.textContent = 'Supabase not configured yet. Click Access Portal to continue.';
+return;
+}
+verifyOtpBtn.disabled = true;
+verifyOtpBtn.textContent = '...';
+try {
+const { error } = await supabaseClient.auth.verifyOtp({
+email: emailVal,
+token: token,
+type: 'email'
+});
+if (error) throw error;
+isOtpVerified = true;
+if (landingOtpStatus) landingOtpStatus.textContent = 'Verified! Loading your account...';
+await recordArtistLead(emailVal, phoneVal, { otpRequested: true, otpVerified: true, status: 'OTP_VERIFIED' });
+try {
+const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', emailVal).maybeSingle();
+if (appRow && appRow.form_snapshot) {
+populateRetainedProfile(appRow.form_snapshot);
+}
+} catch (e) {}
+enterPortalBtn.click();
+} catch (err) {
+if (landingOtpStatus) landingOtpStatus.textContent = err.message || 'Invalid or expired OTP.';
+} finally {
+verifyOtpBtn.disabled = false;
+verifyOtpBtn.textContent = 'VERIFY';
+}
+});
 }
 gateEmail.addEventListener('input', validateGateInputs);
 gatePhone.addEventListener('input', validateGateInputs);
@@ -5091,6 +5430,8 @@ showToast('Welcome to Rivani Artist Connect!');
 }
 goToStep(1);
 saveDraft();
+recordArtistLead(emailVal, phoneVal, { status: 'PORTAL_ENTERED' });
+logArtistActivityToSupabase('portal_login', 'Artist entered portal (login #' + currentArtistLoginCount + ')');
 });
 const tempBypassBtn = document.getElementById('tempBypassBtn');
 if (tempBypassBtn) {
@@ -5323,6 +5664,9 @@ function goToStep(step, isPopState) {
 if (step < 0 || step > 3) return;
 if (!isPopState && history.pushState) {
 history.pushState({ step: step }, '', `#step${step}`);
+}
+if (typeof logArtistActivityToSupabase === 'function' && (!landingGate || landingGate.classList.contains('hidden'))) {
+logArtistActivityToSupabase('page_visit', 'Navigated to step ' + step);
 }
 if (form) form.style.display = 'block';
 const header = document.querySelector('.header');
@@ -6287,6 +6631,10 @@ localStorage.setItem('rivani_open_call_draft', JSON.stringify(draft));
 } catch (err) {
 console.warn('Draft storage limit reached (large artwork images). Basic form text saved.', err);
 }
+clearTimeout(_activityLogTimer);
+_activityLogTimer = setTimeout(() => {
+logArtistActivityToSupabase('form_change', 'Updated fields on step ' + currentStep);
+}, 1500);
 }
 function checkDraft() {
 const saved = localStorage.getItem('rivani_open_call_draft');
@@ -6598,6 +6946,8 @@ try {
 localStorage.setItem('rivani_artist_profile_' + emailVal.toLowerCase(), JSON.stringify(payload.artistProfile));
 } catch (e) {}
 localStorage.removeItem('rivani_open_call_draft');
+recordArtistLead(emailVal, phoneVal, { status: 'SUBMITTED' });
+logArtistActivityToSupabase('application_submitted', 'Submitted application ' + generatedRefId, { ref_id: generatedRefId });
 showSuccessScreen(artistNameVal, emailVal, processedArtworks.length, generatedRefId);
 } catch (err) {
 console.error('Submission upload error:', err);
