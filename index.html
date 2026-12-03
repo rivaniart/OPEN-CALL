@@ -843,20 +843,129 @@
       border: 1px solid rgba(255,255,255,0.2);
     }
 
-    /* Optional Email OTP Overlay Over Moving Artwork Wall */
+    /* Optional Email OTP Overlay Over Moving Artwork Wall (Top-Left Aligned with Login Card) */
     .landing-otp-overlay {
       position: absolute;
       inset: 0;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 2.25rem 2rem;
       z-index: 6;
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
       transform: translateY(10px) scale(0.98);
       transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1), transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.4s ease;
+    }
+
+    @media (max-width: 900px) {
+      .landing-otp-overlay {
+        align-items: center;
+        justify-content: center;
+        padding: 1.25rem;
+      }
+    }
+
+    /* Privacy & Cookies (India DPDPA 2023) Consent Popup */
+    .dpdpa-banner {
+      position: fixed;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      z-index: 10050;
+      width: calc(100% - 2.5rem);
+      max-width: 440px;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(20px) saturate(160%);
+      -webkit-backdrop-filter: blur(20px) saturate(160%);
+      border: 1px solid rgba(128, 128, 128, 0.24);
+      border-radius: 16px;
+      padding: 1.15rem 1.25rem;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.22);
+      color: #161619;
+      display: none;
+      animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html:not(.light-mode) .dpdpa-banner {
+      background: rgba(24, 24, 28, 0.9);
+      border-color: rgba(255, 255, 255, 0.16);
+      color: #F5F5F7;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .dpdpa-banner.visible {
+      display: block;
+    }
+
+    .dpdpa-kicker {
+      font-family: var(--font-heading);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 0.4rem;
+    }
+
+    .dpdpa-text {
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      margin: 0 0 0.9rem 0;
+    }
+
+    .dpdpa-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .dpdpa-links {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .dpdpa-link-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+
+    .dpdpa-link-btn:hover {
+      color: var(--accent-red);
+    }
+
+    .dpdpa-accept-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-red);
+      background: var(--accent-red);
+      color: #FFFFFF;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+
+    .dpdpa-accept-btn:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
     }
 
     .landing-otp-overlay.visible {
@@ -4679,8 +4788,8 @@
           <li>To exercise any of these rights, contact us at <a href="mailto:grevience@rivaniart.com" style="color: var(--text-primary); font-weight: 600;">grevience@rivaniart.com</a>. We will acknowledge your request within 15 business days.</li>
         </ol>
 
-        <h3 style="font-family: var(--font-heading); color: var(--text-primary); margin-top: 1.5rem; font-size: 1.05rem;">10. Cookies & Analytics</h3>
-        <p style="margin-bottom: 1rem;">23. Our website may use cookies and similar technologies, along with analytics tools such as Google Analytics and advertising tools such as Meta Pixel, to understand how our site is used and to measure the effectiveness of our promotion of the Open Call. You can control or disable cookies through your browser settings; doing so may affect some website functionality.</p>
+        <h3 style="font-family: var(--font-heading); color: var(--text-primary); margin-top: 1.5rem; font-size: 1.05rem;">10. Cookies, Essential Browser Storage &amp; Analytics (India DPDPA 2023)</h3>
+        <p style="margin-bottom: 1rem;">23. Under India's Digital Personal Data Protection Act, 2023 (DPDPA 2023), we use essential browser storage (such as <code>localStorage</code> and functional language/session cookies) strictly to retain your application shortlist, inquiry preferences, draft progress, and selected display language, alongside analytics tools such as Google Analytics and Meta Pixel where enabled. You can control or clear browser storage and cookies anytime through your browser settings; doing so may affect saved draft or language preferences.</p>
 
         <h3 style="font-family: var(--font-heading); color: var(--text-primary); margin-top: 1.5rem; font-size: 1.05rem;">11. Children's Data</h3>
         <p style="margin-bottom: 1rem;">24. The Open Call is intended for applicants aged 18 and above (see Terms & Conditions, Section 2). We do not knowingly collect personal data from minors, and if we become aware that we have inadvertently done so, we will take steps to delete it.</p>
@@ -4690,7 +4799,7 @@
         <p style="margin-bottom: 0.75rem;">Rivani is not responsible for technical submission errors, failed or incomplete uploads, or loss of data caused by internet network disruptions, browser or device issues, or third-party server or platform outages (including but not limited to our cloud storage provider, website host, or payment processors) that are beyond our reasonable control. Applicants are strongly advised to keep their own local backup copies of all submitted documents and artwork files.</p>
 
         <h4 style="color: var(--text-primary); font-size: 0.95rem; margin-top: 0.75rem; font-weight: 600;">12.2 No Warranty & No Guarantee Disclaimer</h4>
-        <p style="margin-bottom: 0.75rem;">Our website, enrollment portal, and the Rivani Artist's Inner Circle program are provided on an "as is" and "as available" basis. **Rivani Arts does not guarantee selection, acceptance, scholarships, grants, sales, or financial compensation to any applicant.** Participation and selection for the Inner Circle, grants, exhibitions, or scholarships are based purely on curatorial merit, portfolio review, and the future execution of these programs at Rivani's sole discretion.</p>
+        <p style="margin-bottom: 0.75rem;">Our website, enrollment portal, and the Rivani Artist's Inner Circle program are provided on an "as is" and "as available" basis. <strong>Rivani Arts does not guarantee selection, acceptance, scholarships, grants, sales, or financial compensation to any applicant.</strong> Participation and selection for the Inner Circle, grants, exhibitions, or scholarships are based purely on curatorial merit, portfolio review, and the future execution of these programs at Rivani's sole discretion.</p>
 
         <h4 style="color: var(--text-primary); font-size: 0.95rem; margin-top: 0.75rem; font-weight: 600;">12.3 Limitation of Liability</h4>
         <p style="margin-bottom: 0.75rem;">To the maximum extent permitted by applicable law, Rivani Arts, its founders, employees, and partners shall not be liable for any indirect, incidental, or consequential loss or damage arising from your use of our website, your submission of an application, or your participation in the Open Call, including loss of data, income, or opportunity. This Privacy Policy & Disclaimer should be read together with our Terms & Conditions, which set out an overall cap on our liability to Applicants.</p>
@@ -7583,7 +7692,41 @@ if (initialLangCode && initialLangCode !== 'en') {
   setGoogleTransCookie(initialLangCode);
 }
 updateLangSwitcherUI(initialLangCode);
+
+// Privacy & Cookies (India DPDPA 2023) Consent Popup
+(function initDpdpaConsentBanner() {
+  const banner = document.getElementById('dpdpaConsentBanner');
+  const acceptBtn = document.getElementById('dpdpaAcceptBtn');
+  if (!banner || !acceptBtn) return;
+  try {
+    if (!localStorage.getItem('rivani_dpdpa_consent')) {
+      banner.classList.add('visible');
+    }
+  } catch (e) {
+    banner.classList.add('visible');
+  }
+  acceptBtn.addEventListener('click', () => {
+    try {
+      localStorage.setItem('rivani_dpdpa_consent', JSON.stringify({ accepted: true, timestamp: new Date().toISOString() }));
+    } catch (e) {}
+    banner.classList.remove('visible');
+  });
+})();
 </script>
+<div id="dpdpaConsentBanner" class="dpdpa-banner" role="dialog" aria-live="polite" aria-label="Privacy and Cookies Notice">
+  <div class="dpdpa-kicker">Privacy &amp; Cookies (India DPDPA 2023)</div>
+  <p class="dpdpa-text">
+    We use essential browser storage for your shortlist and inquiry preferences. By clicking &ldquo;Accept All&rdquo;, you consent to our Privacy Policy &amp; Terms.
+  </p>
+  <div class="dpdpa-actions">
+    <div class="dpdpa-links">
+      <button type="button" class="dpdpa-link-btn" onclick="openModal('privacyModal')">Privacy Policy</button>
+      <button type="button" class="dpdpa-link-btn" onclick="openModal('termsModal')">Terms</button>
+    </div>
+    <button type="button" id="dpdpaAcceptBtn" class="dpdpa-accept-btn">Accept All</button>
+  </div>
+</div>
+
 <div id="google_translate_element" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;"></div>
 <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
