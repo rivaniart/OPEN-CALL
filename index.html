@@ -3256,7 +3256,7 @@
             <h3 class="landing-otp-title">Verify with Email OTP</h3>
             <button type="button" id="sendOtpBtn" class="landing-otp-btn landing-otp-btn-secondary">SEND OTP TO EMAIL</button>
             <div class="landing-otp-row">
-              <input type="text" id="gateOtpInput" class="landing-otp-input" inputmode="numeric" maxlength="6" placeholder="000000" aria-label="Email OTP Code">
+              <input type="text" id="gateOtpInput" class="landing-otp-input" inputmode="numeric" maxlength="10" placeholder="ENTER OTP" aria-label="Email OTP Code">
               <button type="button" id="verifyOtpBtn" class="landing-otp-btn">VERIFY</button>
             </div>
             <div id="landingOtpStatus" class="landing-otp-status"></div>
@@ -5357,8 +5357,8 @@ verifyOtpBtn.addEventListener('click', async () => {
 const emailVal = gateEmail.value.trim().toLowerCase();
 const phoneVal = gatePhone.value.trim();
 const token = (gateOtpInput?.value || '').trim();
-if (!token || token.length < 6) {
-if (landingOtpStatus) landingOtpStatus.textContent = 'Please enter the 6-digit OTP from your email.';
+if (!token || token.length < 4) {
+if (landingOtpStatus) landingOtpStatus.textContent = 'Please enter the OTP code from your email.';
 return;
 }
 if (!supabaseClient) {
