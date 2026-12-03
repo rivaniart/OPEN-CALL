@@ -968,6 +968,33 @@
       transform: translateY(-1px);
     }
 
+    .dpdpa-btn-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .dpdpa-essential-btn {
+      padding: 0.5rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(128, 128, 128, 0.35);
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+    }
+
+    .dpdpa-essential-btn:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      transform: translateY(-1px);
+    }
+
     .landing-otp-overlay.visible {
       opacity: 1;
       visibility: visible;
@@ -4981,7 +5008,10 @@
         <button type="button" class="dpdpa-link-btn" onclick="openModal('privacyModal')">Privacy Policy</button>
         <button type="button" class="dpdpa-link-btn" onclick="openModal('termsModal')">Terms</button>
       </div>
-      <button type="button" id="dpdpaAcceptBtn" class="dpdpa-accept-btn">Accept All</button>
+      <div class="dpdpa-btn-group">
+        <button type="button" id="dpdpaEssentialBtn" class="dpdpa-essential-btn">Essential Only</button>
+        <button type="button" id="dpdpaAcceptBtn" class="dpdpa-accept-btn">Accept All</button>
+      </div>
     </div>
   </div>
 
@@ -4990,8 +5020,8 @@
 // Google Apps Script Web App Endpoint (replace with your published /exec URL)
 const APPS_SCRIPT_URL = "";
 // Supabase Project Credentials (replace with your Supabase URL and public anon key)
-const SUPABASE_URL = "https://snhegkedgnrtifilpfhv.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_swhOIv9aw70abC3pC4SSbA_sCeScTy4";
+const SUPABASE_URL = "https://ayuycqyrzywvldkjjled.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_uSoP7CpsgxRf6KmRAMgS_A_t-7NcY6F";
 const supabaseClient = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase && typeof window.supabase.createClient === 'function')
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
@@ -7787,6 +7817,7 @@ updateLangSwitcherUI(initialLangCode);
 (function initDpdpaConsentBanner() {
   const banner = document.getElementById('dpdpaConsentBanner');
   const acceptBtn = document.getElementById('dpdpaAcceptBtn');
+  const essentialBtn = document.getElementById('dpdpaEssentialBtn');
   if (!banner || !acceptBtn) return;
   try {
     if (!localStorage.getItem('rivani_dpdpa_consent')) {
@@ -7795,12 +7826,20 @@ updateLangSwitcherUI(initialLangCode);
   } catch (e) {
     banner.classList.add('visible');
   }
-  acceptBtn.addEventListener('click', () => {
+  function saveConsent(mode) {
     try {
-      localStorage.setItem('rivani_dpdpa_consent', JSON.stringify({ accepted: true, timestamp: new Date().toISOString() }));
+      localStorage.setItem('rivani_dpdpa_consent', JSON.stringify({
+        accepted: mode,
+        analytics: mode === 'all',
+        timestamp: new Date().toISOString()
+      }));
     } catch (e) {}
     banner.classList.remove('visible');
-  });
+  }
+  acceptBtn.addEventListener('click', () => saveConsent('all'));
+  if (essentialBtn) {
+    essentialBtn.addEventListener('click', () => saveConsent('essential'));
+  }
 })();
 </script>
 <div id="google_translate_element" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;"></div>
