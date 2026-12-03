@@ -4806,9 +4806,6 @@
                 <span style="color: var(--text-muted); font-size: 0.7rem;">(Optional: Potential Sale / Representation)</span>
               </label>
               <input type="text" id="artPrice_{INDEX}" class="art-price" placeholder="e.g. ₹50,000 or $600 (Approximate estimated price)" style="margin-top: 0.25rem;">
-              <div class="pramana-valuation-banner" style="display: none; opacity: 0; margin-top: 0.5rem; background: var(--bg-secondary); border-left: 3px solid var(--accent-red); padding: 0.55rem 0.85rem; font-size: 0.775rem; color: var(--text-primary); transition: opacity 0.3s ease;">
-                Need assistance valuing your artwork accurately? <a href="https://www.Pramanavaluation.com" target="_blank" rel="noopener" style="color: var(--accent-red); font-weight: 700; text-decoration: underline;">Visit www.Pramanavaluation.com &rarr;</a>
-              </div>
             </div>
           </div>
         </div>
@@ -6291,22 +6288,6 @@ newCard.remove();
 updateArtworkNumbers();
 saveDraft();
 });
-const priceInput = newCard.querySelector('.art-price');
-const pramanaBanner = newCard.querySelector('.pramana-valuation-banner');
-let pramanaTimer = null;
-if (priceInput && pramanaBanner) {
-priceInput.addEventListener('input', () => {
-if (priceInput.value.trim().length > 0) {
-pramanaBanner.style.display = 'block';
-setTimeout(() => { pramanaBanner.style.opacity = '1'; }, 20);
-if (pramanaTimer) clearTimeout(pramanaTimer);
-pramanaTimer = setTimeout(() => {
-pramanaBanner.style.opacity = '0';
-setTimeout(() => { pramanaBanner.style.display = 'none'; }, 400);
-}, 5000);
-}
-});
-}
 ['art-title', 'art-year', 'art-medium', 'art-length', 'art-breadth', 'art-price'].forEach(cls => {
 const inputEl = newCard.querySelector(`.${cls}`);
 if (inputEl) {
