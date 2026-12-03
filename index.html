@@ -1083,6 +1083,52 @@
       color: var(--accent-red);
     }
 
+    .landing-otp-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      margin-top: 0.5rem;
+      min-height: 1.1rem;
+    }
+
+    .landing-otp-meta-row .landing-otp-status {
+      margin-top: 0;
+    }
+
+    .landing-otp-resend-link {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: var(--font-heading);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .landing-otp-resend-link:hover {
+      color: var(--accent-red);
+    }
+
+    @keyframes otpShake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    .landing-otp-input.otp-error {
+      border-color: var(--accent-red) !important;
+      animation: otpShake 0.35s ease;
+    }
+
     .grant-breakdown-card {
       background: var(--bg-surface-solid);
       border: 1px solid var(--border-strong);
@@ -3361,16 +3407,17 @@
         <!-- Optional Email OTP Card (Revealed Over Moving Artworks After Email + Phone Entry) -->
         <div id="landingOtpOverlay" class="landing-otp-overlay" aria-hidden="true">
           <div class="landing-otp-card">
-            <div class="landing-otp-kicker">OPTIONAL ACCOUNT VERIFICATION</div>
-            <h3 class="landing-otp-title">Verify with Email OTP</h3>
-            <button type="button" id="sendOtpBtn" class="landing-otp-btn landing-otp-btn-secondary">SEND OTP TO EMAIL</button>
+            <div class="landing-otp-kicker">OPTIONAL EMAIL OTP</div>
+            <h3 class="landing-otp-title">Enter the OTP sent to your email</h3>
             <div class="landing-otp-row">
-              <input type="text" id="gateOtpInput" class="landing-otp-input" inputmode="numeric" maxlength="10" placeholder="ENTER OTP" aria-label="Email OTP Code">
-              <button type="button" id="verifyOtpBtn" class="landing-otp-btn">VERIFY</button>
+              <input type="text" id="gateOtpInput" class="landing-otp-input" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="ENTER OTP" aria-label="Email OTP Code">
             </div>
-            <div id="landingOtpStatus" class="landing-otp-status"></div>
+            <div class="landing-otp-meta-row">
+              <div id="landingOtpStatus" class="landing-otp-status"></div>
+              <button type="button" id="resendOtpLink" class="landing-otp-resend-link">Resend OTP</button>
+            </div>
             <p class="landing-otp-note">
-              Optional: Enter the email OTP if you want to log back into your account later or receive regular email updates about your application. OTP verification is preferred.
+              Optional: Enter the OTP if you want to log back into your account later or receive regular email updates about your application. OTP verification is preferred.
             </p>
           </div>
         </div>
@@ -5389,6 +5436,86 @@ console.warn('Supabase activity log warning:', e);
 }
 }
 
+let _autoOtpTimer = null;
+let _lastAutoOtpEmail = '';
+let _otpVerifyTimer = null;
+let _isVerifyingOtp = false;
+
+const resendOtpLink = document.getElementById('resendOtpLink');
+const gateOtpInput = document.getElementById('gateOtpInput');
+const landingOtpStatus = document.getElementById('landingOtpStatus');
+
+async function sendLandingOtp(emailVal, phoneVal, isResend) {
+const emailClean = (emailVal || '').trim().toLowerCase();
+const phoneClean = (phoneVal || '').trim();
+if (!emailClean || !phoneClean) return;
+if (!isResend && _lastAutoOtpEmail === emailClean) return;
+_lastAutoOtpEmail = emailClean;
+
+recordArtistLead(emailClean, phoneClean, { otpRequested: true, status: 'OTP_REQUESTED' });
+if (!supabaseClient) {
+if (landingOtpStatus) landingOtpStatus.textContent = 'Supabase not configured yet.';
+return;
+}
+if (landingOtpStatus) landingOtpStatus.textContent = 'Sending OTP to ' + emailClean + '...';
+try {
+const { error } = await supabaseClient.auth.signInWithOtp({
+email: emailClean,
+options: {
+shouldCreateUser: true,
+emailRedirectTo: window.location.origin + window.location.pathname
+}
+});
+if (error) throw error;
+if (landingOtpStatus) landingOtpStatus.textContent = 'OTP sent to ' + emailClean;
+if (isResend) showToast('A new OTP has been sent to ' + emailClean);
+} catch (err) {
+if (landingOtpStatus) landingOtpStatus.textContent = err.message || 'Could not send OTP.';
+}
+}
+
+async function verifyOtpToken(token) {
+if (_isVerifyingOtp || isOtpVerified) return;
+const emailVal = gateEmail.value.trim().toLowerCase();
+const phoneVal = gatePhone.value.trim();
+if (!emailVal || !token || token.length < 4) return;
+if (!supabaseClient) {
+if (landingOtpStatus) landingOtpStatus.textContent = 'Supabase not configured yet.';
+return;
+}
+_isVerifyingOtp = true;
+if (gateOtpInput) gateOtpInput.classList.remove('otp-error');
+if (landingOtpStatus) landingOtpStatus.textContent = 'Verifying OTP...';
+try {
+const { error } = await supabaseClient.auth.verifyOtp({
+email: emailVal,
+token: token,
+type: 'email'
+});
+if (error) throw error;
+isOtpVerified = true;
+if (landingOtpStatus) landingOtpStatus.textContent = 'Verified! Entering portal...';
+await recordArtistLead(emailVal, phoneVal, { otpRequested: true, otpVerified: true, status: 'OTP_VERIFIED' });
+try {
+const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', emailVal).maybeSingle();
+if (appRow && appRow.form_snapshot) {
+populateRetainedProfile(appRow.form_snapshot);
+}
+} catch (e) {}
+enterPortalBtn.click();
+} catch (err) {
+if (gateOtpInput) {
+gateOtpInput.classList.remove('otp-error');
+void gateOtpInput.offsetWidth;
+gateOtpInput.classList.add('otp-error');
+}
+if (landingOtpStatus) landingOtpStatus.textContent = 'Wrong or expired OTP. Please try again.';
+showToast('Wrong or expired OTP. Please check your email and try again.');
+} finally {
+_isVerifyingOtp = false;
+}
+}
+
 function validateGateInputs() {
 const email = gateEmail.value.trim();
 const phone = gatePhone.value.trim();
@@ -5411,8 +5538,11 @@ otpOverlay.setAttribute('aria-hidden', 'false');
 }
 clearTimeout(_leadCaptureTimer);
 _leadCaptureTimer = setTimeout(() => recordArtistLead(email, phone, { status: 'GATE_ENTERED' }), 800);
+clearTimeout(_autoOtpTimer);
+_autoOtpTimer = setTimeout(() => sendLandingOtp(email, phone, false), 900);
 } else {
 enterPortalBtn.disabled = true;
+clearTimeout(_autoOtpTimer);
 if (otpOverlay) {
 otpOverlay.classList.remove('visible');
 otpOverlay.setAttribute('aria-hidden', 'true');
@@ -5420,81 +5550,26 @@ otpOverlay.setAttribute('aria-hidden', 'true');
 }
 }
 
-const sendOtpBtn = document.getElementById('sendOtpBtn');
-const verifyOtpBtn = document.getElementById('verifyOtpBtn');
-const gateOtpInput = document.getElementById('gateOtpInput');
-const landingOtpStatus = document.getElementById('landingOtpStatus');
-
-if (sendOtpBtn) {
-sendOtpBtn.addEventListener('click', async () => {
-const emailVal = gateEmail.value.trim().toLowerCase();
+if (resendOtpLink) {
+resendOtpLink.addEventListener('click', () => {
+const emailVal = gateEmail.value.trim();
 const phoneVal = gatePhone.value.trim();
-if (!emailVal || !phoneVal) return;
-recordArtistLead(emailVal, phoneVal, { otpRequested: true, status: 'OTP_REQUESTED' });
-if (!supabaseClient) {
-if (landingOtpStatus) landingOtpStatus.textContent = 'Supabase not configured yet. You can still click Access Portal.';
-showToast('Add SUPABASE_URL & SUPABASE_ANON_KEY to enable live Email OTP.');
-return;
-}
-sendOtpBtn.disabled = true;
-sendOtpBtn.textContent = 'SENDING...';
-try {
-const { error } = await supabaseClient.auth.signInWithOtp({
-email: emailVal,
-options: {
-shouldCreateUser: true,
-emailRedirectTo: window.location.origin + window.location.pathname
-}
-});
-if (error) throw error;
-if (landingOtpStatus) landingOtpStatus.textContent = 'Sent! Check your email for the OTP code or Sign-in link.';
-showToast('Verification email sent to ' + emailVal);
-} catch (err) {
-if (landingOtpStatus) landingOtpStatus.textContent = err.message || 'Could not send OTP.';
-} finally {
-sendOtpBtn.disabled = false;
-sendOtpBtn.textContent = 'RESEND OTP';
-}
+sendLandingOtp(emailVal, phoneVal, true);
 });
 }
 
-if (verifyOtpBtn) {
-verifyOtpBtn.addEventListener('click', async () => {
-const emailVal = gateEmail.value.trim().toLowerCase();
-const phoneVal = gatePhone.value.trim();
-const token = (gateOtpInput?.value || '').trim();
-if (!token || token.length < 4) {
-if (landingOtpStatus) landingOtpStatus.textContent = 'Please enter the OTP code from your email.';
-return;
-}
-if (!supabaseClient) {
-if (landingOtpStatus) landingOtpStatus.textContent = 'Supabase not configured yet. Click Access Portal to continue.';
-return;
-}
-verifyOtpBtn.disabled = true;
-verifyOtpBtn.textContent = '...';
-try {
-const { error } = await supabaseClient.auth.verifyOtp({
-email: emailVal,
-token: token,
-type: 'email'
-});
-if (error) throw error;
-isOtpVerified = true;
-if (landingOtpStatus) landingOtpStatus.textContent = 'Verified! Loading your account...';
-await recordArtistLead(emailVal, phoneVal, { otpRequested: true, otpVerified: true, status: 'OTP_VERIFIED' });
-try {
-const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', emailVal).maybeSingle();
-if (appRow && appRow.form_snapshot) {
-populateRetainedProfile(appRow.form_snapshot);
-}
-} catch (e) {}
-enterPortalBtn.click();
-} catch (err) {
-if (landingOtpStatus) landingOtpStatus.textContent = err.message || 'Invalid or expired OTP.';
-} finally {
-verifyOtpBtn.disabled = false;
-verifyOtpBtn.textContent = 'VERIFY';
+if (gateOtpInput) {
+gateOtpInput.addEventListener('input', () => {
+const cleanVal = gateOtpInput.value.replace(/\D/g, '');
+if (gateOtpInput.value !== cleanVal) gateOtpInput.value = cleanVal;
+gateOtpInput.classList.remove('otp-error');
+clearTimeout(_otpVerifyTimer);
+if (cleanVal.length >= 8) {
+verifyOtpToken(cleanVal);
+} else if (cleanVal.length >= 6) {
+_otpVerifyTimer = setTimeout(() => {
+verifyOtpToken(gateOtpInput.value.trim());
+}, 550);
 }
 });
 }
