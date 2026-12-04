@@ -4109,7 +4109,7 @@
                 <h4>BULK UPLOAD FOLDER / ARCHIVE</h4>
                 <p>Quickly drag &amp; drop a folder, ZIP file, or select multiple artwork files in 1 click.</p>
               </div>
-              <div class="method-action">FASTEST METHOD &rarr;</div>
+              <div class="method-action">QUICK ARCHIVE UPLOAD &rarr;</div>
             </div>
 
             <div class="upload-method-card active" id="methodCardIndividual" role="button" tabindex="0" onclick="selectUploadChoice('individual')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('individual');}">
@@ -5246,25 +5246,25 @@
     </div>
   </div>
 
-  <!-- POST-STEP-1 OPTIONAL OTP REMINDER MODAL -->
+  <!-- POST-STEP-1 & FINAL SAVE OTP REMINDER MODAL -->
   <div id="postStep1OtpModal" class="modal-overlay">
     <div class="modal-card" style="max-width: 480px; border-radius: 18px; overflow: hidden;">
       <div class="modal-header">
-        <div class="modal-title" style="font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Save &amp; Unlock Anytime Login</div>
+        <div class="modal-title" style="font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Come Back &amp; Modify Anytime</div>
         <button type="button" class="modal-close-btn" onclick="closeModal('postStep1OtpModal')">&times;</button>
       </div>
       <div class="modal-body" style="padding: 1.5rem 1.65rem;">
         <p id="postStep1OtpText" style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 1rem 0;">
-          Verify your email with a one-time code so your application is saved on our servers and you can log back in anytime using the same email ID to add more images or make updates.
+          If you want to come back later to modify your application, add more images, or update details using the same email ID, verify with your email OTP below.
         </p>
         <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
-          <input type="text" id="step1OtpInput" class="landing-otp-input" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="ENTER OTP">
+          <input type="text" id="step1OtpInput" class="landing-otp-input" inputmode="numeric" maxlength="10" autocomplete="one-time-code" placeholder="ENTER OTP">
           <button type="button" id="step1SendOtpBtn" class="btn-secondary" style="padding: 0.55rem 0.9rem; font-size: 0.72rem; white-space: nowrap;">SEND / RESEND</button>
         </div>
         <div id="step1OtpStatus" style="font-size: 0.76rem; font-weight: 600; min-height: 1.1rem; color: var(--accent-red); margin-bottom: 1rem;"></div>
         <div style="display: flex; gap: 0.6rem; flex-direction: column;">
-          <button type="button" id="step1VerifyOtpBtn" class="btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.76rem;">VERIFY &amp; CONTINUE TO PORTFOLIO &rarr;</button>
-          <button type="button" id="step1SkipOtpBtn" class="btn-secondary" style="width: 100%; padding: 0.68rem; font-size: 0.74rem;">CONTINUE WITHOUT OTP FOR NOW &rarr;</button>
+          <button type="button" id="step1VerifyOtpBtn" class="btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.76rem;">VERIFY OTP &amp; CONTINUE &rarr;</button>
+          <button type="button" id="step1SkipOtpBtn" class="btn-secondary" style="width: 100%; padding: 0.68rem; font-size: 0.74rem;">CONTINUE &amp; SAVE WITHOUT OTP &rarr;</button>
         </div>
       </div>
     </div>
@@ -5890,6 +5890,24 @@ if (landingOtpStatus) landingOtpStatus.textContent = 'Unable to send OTP right n
 }
 }
 
+async function verifySupabaseOtpWithFallback(emailVal, rawToken) {
+const token = String(rawToken || '').replace(/\s+/g, '').trim();
+const typesToTry = ['email', 'signup', 'magiclink'];
+let lastError = null;
+for (const otpType of typesToTry) {
+const { data, error } = await supabaseClient.auth.verifyOtp({
+email: emailVal,
+token: token,
+type: otpType
+});
+if (!error && data) {
+return data;
+}
+lastError = error;
+}
+throw lastError || new Error('Invalid or expired OTP');
+}
+
 async function verifyOtpToken(token) {
 if (_isVerifyingOtp || isOtpVerified) return;
 const emailVal = gateEmail.value.trim().toLowerCase();
@@ -5903,12 +5921,7 @@ _isVerifyingOtp = true;
 if (gateOtpInput) gateOtpInput.classList.remove('otp-error');
 if (landingOtpStatus) landingOtpStatus.textContent = 'Verifying OTP...';
 try {
-const { error } = await supabaseClient.auth.verifyOtp({
-email: emailVal,
-token: token,
-type: 'email'
-});
-if (error) throw error;
+await verifySupabaseOtpWithFallback(emailVal, token);
 isOtpVerified = true;
 verifiedOtpEmail = emailVal;
 if (landingOtpStatus) landingOtpStatus.textContent = 'Verified! Entering portal...';
@@ -6524,6 +6537,7 @@ goToStep(3);
 let hasShownPostStep1Otp = false;
 let _pendingFinalSubmitAfterOtp = false;
 
+let _skipFinalOtpOnce = false;
 function openPostStep1OtpReminder(forFinalSubmit) {
   _pendingFinalSubmitAfterOtp = !!forFinalSubmit;
   const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim().toLowerCase();
@@ -6535,12 +6549,12 @@ function openPostStep1OtpReminder(forFinalSubmit) {
   if (statusEl) statusEl.textContent = '';
 
   if (forFinalSubmit) {
-    if (textEl) textEl.textContent = 'Final step: Verify your email with a one-time OTP so your submission is locked in, saved on our servers, and you can log back in anytime using the same email ID to add more images or make updates.';
+    if (textEl) textEl.textContent = 'If you want to come back anytime to modify your application, add more images, or update details using the same email ID, verify with your email OTP below. Otherwise, you can continue & save without OTP.';
     if (verifyBtn) verifyBtn.innerHTML = 'VERIFY OTP &amp; SUBMIT &rarr;';
-    if (skipBtn) skipBtn.style.display = 'none';
+    if (skipBtn) skipBtn.style.display = 'block';
   } else {
-    if (textEl) textEl.textContent = 'Verify your email with a one-time OTP so your application is saved on our servers and you can log back in anytime using the same email ID to add more images or make modifications.';
-    if (verifyBtn) verifyBtn.innerHTML = 'VERIFY &amp; CONTINUE TO PORTFOLIO &rarr;';
+    if (textEl) textEl.textContent = 'If you want to come back later to modify your application, add more images, or update details using the same email ID, verify with your email OTP below.';
+    if (verifyBtn) verifyBtn.innerHTML = 'VERIFY OTP &amp; CONTINUE &rarr;';
     if (skipBtn) skipBtn.style.display = 'block';
   }
 
@@ -6553,7 +6567,9 @@ function openPostStep1OtpReminder(forFinalSubmit) {
 
 document.getElementById('toStep2Btn').addEventListener('click', () => {
 if (validateStep1()) {
-if (!isOtpVerified && supabaseClient && !hasShownPostStep1Otp) {
+const emailNow = (document.getElementById('email')?.value || '').trim().toLowerCase();
+const isEmailVerifiedNow = isOtpVerified && verifiedOtpEmail === emailNow;
+if (!isEmailVerifiedNow && supabaseClient && !hasShownPostStep1Otp) {
 hasShownPostStep1Otp = true;
 openPostStep1OtpReminder(false);
 return;
@@ -6588,8 +6604,7 @@ if (step1VerifyOtpBtn) {
     if (!supabaseClient) return;
     step1VerifyOtpBtn.disabled = true;
     try {
-      const { error } = await supabaseClient.auth.verifyOtp({ email: emailVal, token: token, type: 'email' });
-      if (error) throw error;
+      await verifySupabaseOtpWithFallback(emailVal, token);
       isOtpVerified = true;
       verifiedOtpEmail = emailVal;
       await recordArtistLead(emailVal, phoneVal, { otpRequested: true, otpVerified: true, status: 'OTP_VERIFIED' });
@@ -6615,8 +6630,14 @@ const step1SkipOtpBtn = document.getElementById('step1SkipOtpBtn');
 if (step1SkipOtpBtn) {
   step1SkipOtpBtn.addEventListener('click', () => {
     closeModal('postStep1OtpModal');
-    playLevelSound();
-    goToStep(2);
+    if (_pendingFinalSubmitAfterOtp) {
+      _pendingFinalSubmitAfterOtp = false;
+      _skipFinalOtpOnce = true;
+      preSubmitBtn.click();
+    } else {
+      playLevelSound();
+      goToStep(2);
+    }
   });
 }
 let hasConfirmedBulkPreference = false;
@@ -7158,7 +7179,22 @@ showToast('Audio recording is not supported in this browser. You can upload an a
 return;
 }
 try {
-const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+let stream = null;
+try {
+stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+} catch (firstErr) {
+if (navigator.mediaDevices.enumerateDevices) {
+const devices = await navigator.mediaDevices.enumerateDevices();
+const audioIn = devices.find(d => d.kind === 'audioinput' && d.deviceId);
+if (audioIn) {
+stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: audioIn.deviceId } } });
+} else {
+throw firstErr;
+}
+} else {
+throw firstErr;
+}
+}
 audioChunks = [];
 const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
 mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
@@ -7193,7 +7229,7 @@ recordAudioBtn.innerHTML = `&#9632; STOP (${m}:${s})`;
 }, 1000);
 } catch (err) {
 if (err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError')) {
-showToast('No microphone detected. Please connect a mic or upload an audio file.');
+showToast('Microphone not accessible — check macOS System Settings > Privacy > Microphone for your browser, or upload an audio file.');
 } else {
 showToast('Microphone blocked — click the site icon in your browser address bar to Allow Microphone, or upload an audio file.');
 }
@@ -7728,10 +7764,13 @@ console.warn('Sparkle audio error:', e);
 preSubmitBtn.addEventListener('click', () => {
 playSparkleSound();
 if (!validateStep1() || !validateStep2()) return;
-if (!isOtpVerified && supabaseClient) {
+const emailNow = (document.getElementById('email')?.value || '').trim().toLowerCase();
+const isEmailVerifiedNow = isOtpVerified && verifiedOtpEmail === emailNow;
+if (!isEmailVerifiedNow && supabaseClient && !_skipFinalOtpOnce) {
 openPostStep1OtpReminder(true);
 return;
 }
+_skipFinalOtpOnce = false;
 const tips = [];
 const artCount = document.querySelectorAll('.artwork-card').length;
 const optSales = optSalesRepresentation.checked;
