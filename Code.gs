@@ -507,7 +507,7 @@ function doPost(e) {
         var mime = file.getMimeType() || "application/octet-stream";
         var sizeBytes = file.getSize();
         var dataUrl = null;
-        if (sizeBytes <= 8 * 1024 * 1024 && (mime.indexOf("image/") === 0 || mime === "application/pdf")) {
+        if (sizeBytes <= 8 * 1024 * 1024 && (mime.indexOf("image/") === 0 || mime.indexOf("audio/") === 0 || mime === "application/pdf")) {
           dataUrl = "data:" + mime + ";base64," + Utilities.base64Encode(file.getBlob().getBytes());
         }
         driveFiles.push({
@@ -700,7 +700,15 @@ function doPost(e) {
       var size = art.size || "N/A";
       var price = art.price ? (" | Valuation/Price: " + art.price) : "";
 
-      artworkSummaryList.push(artNum + '. "' + title + '" (' + year + ') - ' + medium + ', ' + size + price);
+      var audioNoteTag = "";
+      if (art.audio && art.audio.base64) {
+        var audioExt = getExtensionFromMime(art.audio.mimeType) || "webm";
+        var audioFilename = "Audio_Artwork" + artNum + "_" + sanitizeFilename(title) + "_" + sanitizedName + "." + audioExt;
+        saveBase64File(artistFolder, art.audio, audioFilename);
+        audioNoteTag = " | Audio: " + audioFilename;
+      }
+
+      artworkSummaryList.push(artNum + '. "' + title + '" (' + year + ') - ' + medium + ', ' + size + price + audioNoteTag);
 
       var artFiles = (art.files && art.files.length > 0) ? art.files : (art.file ? [art.file] : []);
       for (var fIdx = 0; fIdx < artFiles.length; fIdx++) {
@@ -826,6 +834,11 @@ function getExtensionFromMime(mimeType) {
   if (mimeType.indexOf("png") !== -1) return "png";
   if (mimeType.indexOf("jpeg") !== -1 || mimeType.indexOf("jpg") !== -1) return "jpg";
   if (mimeType.indexOf("webp") !== -1) return "webp";
+  if (mimeType.indexOf("audio/webm") !== -1 || mimeType.indexOf("webm") !== -1) return "webm";
+  if (mimeType.indexOf("mpeg") !== -1 || mimeType.indexOf("mp3") !== -1) return "mp3";
+  if (mimeType.indexOf("mp4") !== -1 || mimeType.indexOf("m4a") !== -1) return "m4a";
+  if (mimeType.indexOf("wav") !== -1) return "wav";
+  if (mimeType.indexOf("ogg") !== -1) return "ogg";
   if (mimeType.indexOf("pdf") !== -1) return "pdf";
   if (mimeType.indexOf("zip") !== -1 || mimeType.indexOf("x-zip") !== -1) return "zip";
   if (mimeType.indexOf("rar") !== -1) return "rar";

@@ -1216,6 +1216,67 @@
       border-radius: 999px;
     }
 
+    /* Per-Artwork Optional Audio Note Recorder */
+    .art-audio-group {
+      margin-top: 0.75rem;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .art-audio-controls {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-top: 0.4rem;
+    }
+
+    .art-audio-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .art-audio-btn:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+    }
+
+    .art-audio-btn.recording {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #FFFFFF;
+      animation: artPriceGlow 1.4s ease-in-out infinite;
+    }
+
+    .art-audio-preview {
+      display: none;
+      align-items: center;
+      gap: 0.6rem;
+      margin-top: 0.6rem;
+      padding: 0.5rem 0.7rem;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .art-audio-preview audio {
+      flex: 1;
+      height: 32px;
+      min-width: 0;
+    }
+
     .grant-breakdown-card {
       background: var(--bg-surface-solid);
       border: 1px solid var(--border-strong);
@@ -5073,6 +5134,23 @@
               <input type="text" id="artPrice_{INDEX}" class="art-price" placeholder="e.g. ₹50,000 or $600 (Approximate estimated price)" style="margin-top: 0.25rem;">
             </div>
 
+            <!-- OPTIONAL ARTIST AUDIO NOTE (For NewVoices & Curatorial Review) -->
+            <div class="field-group art-audio-group">
+              <label>
+                <span>ARTIST AUDIO NOTE / STORY BEHIND THE WORK</span>
+                <span style="color: var(--text-muted); font-size: 0.7rem;">(Optional &bull; Saved for Curators &amp; NewVoices)</span>
+              </label>
+              <div class="art-audio-controls">
+                <button type="button" class="art-audio-btn art-audio-record-btn">&#9679; RECORD AUDIO</button>
+                <button type="button" class="art-audio-btn art-audio-upload-btn">UPLOAD AUDIO FILE</button>
+                <input type="file" class="art-audio-file" accept="audio/*" style="display: none;">
+              </div>
+              <div class="art-audio-preview">
+                <audio class="art-audio-player" controls></audio>
+                <button type="button" class="btn-text-link art-audio-remove-btn" style="color: var(--accent-red); font-size: 0.72rem; font-weight: 700; text-decoration: none;">&times; REMOVE</button>
+              </div>
+            </div>
+
             <!-- INLINE NEXT-ARTWORK PROMPT CARD -->
             <div class="inline-next-artwork-card" style="display: none;">
               <div class="inline-next-artwork-kicker">ENTRY COMPLETE</div>
@@ -6688,6 +6766,104 @@ inlineContBtn.addEventListener('click', () => {
 goToStep(3);
 });
 }
+
+// Per-Artwork Optional Audio Recording & Upload
+const recordAudioBtn = newCard.querySelector('.art-audio-record-btn');
+const uploadAudioBtn = newCard.querySelector('.art-audio-upload-btn');
+const audioFileInput = newCard.querySelector('.art-audio-file');
+const audioPreviewBox = newCard.querySelector('.art-audio-preview');
+const audioPlayer = newCard.querySelector('.art-audio-player');
+const removeAudioBtn = newCard.querySelector('.art-audio-remove-btn');
+let mediaRecorder = null;
+let audioChunks = [];
+let recordTimer = null;
+let recordSeconds = 0;
+
+function setCardAudio(base64, mimeType, fileName, dataUrl) {
+newCard._audioData = { base64, mimeType, name: fileName };
+if (audioPlayer) audioPlayer.src = dataUrl;
+if (audioPreviewBox) audioPreviewBox.style.display = 'flex';
+}
+
+if (recordAudioBtn) {
+recordAudioBtn.addEventListener('click', async () => {
+if (mediaRecorder && mediaRecorder.state === 'recording') {
+mediaRecorder.stop();
+return;
+}
+if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+showToast('Audio recording is not supported in this browser. You can upload an audio file instead.');
+return;
+}
+try {
+const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+audioChunks = [];
+const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+mediaRecorder.ondataavailable = (ev) => {
+if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
+};
+mediaRecorder.onstop = () => {
+clearInterval(recordTimer);
+recordAudioBtn.classList.remove('recording');
+recordAudioBtn.innerHTML = '&#9679; RECORD AUDIO';
+stream.getTracks().forEach(t => t.stop());
+const finalMime = mediaRecorder.mimeType || 'audio/webm';
+const blob = new Blob(audioChunks, { type: finalMime });
+const reader = new FileReader();
+reader.onloadend = () => {
+const dataUrl = reader.result;
+const b64 = dataUrl.split(',')[1];
+setCardAudio(b64, finalMime, 'recorded_audio.webm', dataUrl);
+showToast('Audio note recorded and attached.');
+};
+reader.readAsDataURL(blob);
+};
+mediaRecorder.start();
+recordSeconds = 0;
+recordAudioBtn.classList.add('recording');
+recordAudioBtn.innerHTML = '&#9632; STOP (0:00)';
+recordTimer = setInterval(() => {
+recordSeconds++;
+const m = Math.floor(recordSeconds / 60);
+const s = String(recordSeconds % 60).padStart(2, '0');
+recordAudioBtn.innerHTML = `&#9632; STOP (${m}:${s})`;
+}, 1000);
+} catch (err) {
+showToast('Microphone access denied. You can upload an audio file instead.');
+}
+});
+}
+
+if (uploadAudioBtn && audioFileInput) {
+uploadAudioBtn.addEventListener('click', () => audioFileInput.click());
+audioFileInput.addEventListener('change', (e) => {
+const file = e.target.files[0];
+if (!file) return;
+if (file.size > 15 * 1024 * 1024) {
+showToast('Audio file exceeds 15 MB limit.');
+return;
+}
+const reader = new FileReader();
+reader.onloadend = () => {
+const dataUrl = reader.result;
+const b64 = dataUrl.split(',')[1];
+setCardAudio(b64, file.type || 'audio/mpeg', file.name, dataUrl);
+showToast('Audio file attached: ' + file.name);
+};
+reader.readAsDataURL(file);
+});
+}
+
+if (removeAudioBtn) {
+removeAudioBtn.addEventListener('click', () => {
+newCard._audioData = null;
+if (audioPlayer) audioPlayer.src = '';
+if (audioPreviewBox) audioPreviewBox.style.display = 'none';
+if (audioFileInput) audioFileInput.value = '';
+showToast('Audio note removed.');
+});
+}
 updateArtworkNumbers();
 setupTooltipTouchSupport();
 }
@@ -7294,7 +7470,8 @@ medium: medium || 'N/A',
 size: size,
 price: price,
 file: imagesSrc[0] || null,
-files: imagesSrc
+files: imagesSrc,
+audio: card._audioData || null
 });
 }
 
@@ -8410,6 +8587,12 @@ if (f.dataUrl && f.mimeType && f.mimeType.startsWith('image/')) {
 return `<div style="border:1px solid var(--border-subtle); border-radius:8px; overflow:hidden; background:var(--bg-surface-solid); cursor:pointer;" onclick="openLightbox('${f.dataUrl}', '${escapeHtml(f.name)}')">` +
 `<img src="${f.dataUrl}" alt="${escapeHtml(f.name)}" style="width:100%; height:110px; object-fit:cover; display:block;">` +
 `<div style="padding:0.4rem 0.5rem; font-size:0.72rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</div>` +
+`</div>`;
+}
+if (f.dataUrl && f.mimeType && f.mimeType.startsWith('audio/')) {
+return `<div style="grid-column:1 / -1; padding:0.7rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-surface-solid); display:flex; flex-direction:column; gap:0.4rem;">` +
+`<strong style="font-size:0.74rem; word-break:break-word;">&#9835; ${escapeHtml(f.name)} (${sizeKb} KB)</strong>` +
+`<audio controls src="${f.dataUrl}" style="width:100%; height:34px;"></audio>` +
 `</div>`;
 }
 if (f.dataUrl) {
