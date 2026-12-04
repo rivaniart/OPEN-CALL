@@ -4800,7 +4800,7 @@
             <p style="margin: 0 0 1.5rem 0; font-size: 0.725rem; color: #C7C7C7; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.04em;">
               QUICKLY DRAG &amp; DROP A FOLDER, ZIP FILE, OR SELECT MULTIPLE ARTWORK FILES IN 1 CLICK.
             </p>
-            <div style="border-top: 1px solid #454545; padding-top: 0.95rem; color: #FF4055; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase;">FASTEST METHOD &rarr;</div>
+            <div style="border-top: 1px solid #454545; padding-top: 0.95rem; color: #FF4055; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase;">QUICK ARCHIVE UPLOAD &rarr;</div>
           </div>
 
           <!-- Choice 2: Light Panel (#F5F5F5) -->
@@ -5965,8 +5965,8 @@ return 'Please enter a valid email address (e.g. artist@domain.com).';
 }
 if (!phone) return 'Please enter your phone number.';
 const digitCount = (phone.match(/\d/g) || []).length;
-if (digitCount < 7) return 'Your phone number must include at least 7 digits.';
-if (!/^[\+\d\s\-\(\)]{7,20}$/.test(phone)) return 'Please enter a valid phone number using digits, +, spaces, or dashes.';
+if (digitCount < 10) return 'Your phone number must include at least 10 digits.';
+if (!/^[\+\d\s\-\(\)]{10,20}$/.test(phone)) return 'Please enter a valid phone number using digits, +, spaces, or dashes.';
 return null;
 }
 
