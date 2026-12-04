@@ -866,10 +866,44 @@
 
     @media (max-width: 900px) {
       .landing-otp-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 9998;
+        background: rgba(10, 10, 14, 0.52);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
         align-items: center;
         justify-content: center;
         padding: 1.25rem;
       }
+    }
+
+    .landing-enter-btn.is-disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .landing-otp-close-btn {
+      position: absolute;
+      top: 0.9rem;
+      right: 0.9rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(128, 128, 128, 0.25);
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 1rem;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .landing-otp-close-btn:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
     }
 
     /* Privacy & Cookies (India DPDPA 2023) Consent Popup */
@@ -3610,7 +3644,7 @@
                 <input type="tel" id="gatePhone" placeholder="+91 98200 00000" required>
               </div>
 
-              <button type="button" id="enterPortalBtn" class="btn-primary landing-enter-btn" disabled>
+              <button type="button" id="enterPortalBtn" class="btn-primary landing-enter-btn is-disabled" aria-disabled="true">
                 ACCESS PORTAL &rarr;
               </button>
             </form>
@@ -3643,7 +3677,8 @@
 
         <!-- Optional Email OTP Card (Revealed Over Moving Artworks After Email + Phone Entry) -->
         <div id="landingOtpOverlay" class="landing-otp-overlay" aria-hidden="true">
-          <div class="landing-otp-card">
+          <div class="landing-otp-card" style="position: relative;">
+            <button type="button" id="closeOtpOverlayBtn" class="landing-otp-close-btn" aria-label="Skip OTP and close" title="Skip OTP">&times;</button>
             <div class="landing-otp-kicker">OPTIONAL EMAIL OTP</div>
             <h3 class="landing-otp-title">Enter the OTP sent to your email</h3>
             <div class="landing-otp-row">
@@ -5752,7 +5787,16 @@ awards: document.getElementById('awards')?.value || '',
 socialLinks: document.getElementById('socialLinks')?.value || '',
 artistStatement: artistStatement ? artistStatement.value : '',
 salesRepresentation: optSalesRepresentation ? optSalesRepresentation.checked : false,
-cloudLink: document.getElementById('cloudLinkInput')?.value || '',
+cloudLinkInput: document.getElementById('cloudLinkInput')?.value || '',
+artworks: Array.from(document.querySelectorAll('.artwork-card')).map(card => ({
+title: card.querySelector('.art-title')?.value || '',
+year: card.querySelector('.art-year')?.value || '',
+medium: card.querySelector('.art-medium')?.value || '',
+length: card.querySelector('.art-length')?.value || '',
+breadth: card.querySelector('.art-breadth')?.value || '',
+unit: card.querySelector('.unit-btn.active')?.getAttribute('data-unit') || 'in',
+price: card.querySelector('.art-price')?.value || ''
+})),
 artworksCount: document.querySelectorAll('.artwork-card').length
 };
 
@@ -5864,15 +5908,38 @@ _isVerifyingOtp = false;
 }
 }
 
+function getGateValidationError(email, phone) {
+if (!email) return 'Please enter your email address.';
+if (/\s/.test(email)) return 'Your email address cannot contain spaces.';
+if (!email.includes('@')) return 'Your email address is missing an "@" symbol (e.g. artist@domain.com).';
+const parts = email.split('@');
+if (parts.length !== 2 || !parts[0] || !parts[1]) return 'Please enter a valid email address (e.g. artist@domain.com).';
+if (!parts[1].includes('.') || parts[1].startsWith('.') || parts[1].endsWith('.')) {
+return 'Your email address is missing a domain extension such as .com, .in, or .org.';
+}
+const tld = parts[1].split('.').pop();
+if (!tld || tld.length < 2) {
+return 'Your email address must end with a valid domain extension like .com, .in, or .org.';
+}
+if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+return 'Please enter a valid email address (e.g. artist@domain.com).';
+}
+if (!phone) return 'Please enter your phone number.';
+const digitCount = (phone.match(/\d/g) || []).length;
+if (digitCount < 7) return 'Your phone number must include at least 7 digits.';
+if (!/^[\+\d\s\-\(\)]{7,20}$/.test(phone)) return 'Please enter a valid phone number using digits, +, spaces, or dashes.';
+return null;
+}
+
 function validateGateInputs() {
 const email = gateEmail.value.trim();
 const phone = gatePhone.value.trim();
 const otpOverlay = document.getElementById('landingOtpOverlay');
-const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-const phoneValid = /^[\+\d\s\-\(\)]{7,20}$/.test(phone) && (phone.match(/\d/g) || []).length >= 7;
-if (emailValid && phoneValid) {
-enterPortalBtn.disabled = false;
-if (otpOverlay) {
+const err = getGateValidationError(email, phone);
+if (!err) {
+enterPortalBtn.classList.remove('is-disabled');
+enterPortalBtn.setAttribute('aria-disabled', 'false');
+if (otpOverlay && otpOverlay.dataset.dismissed !== 'true') {
 otpOverlay.classList.add('visible');
 otpOverlay.setAttribute('aria-hidden', 'false');
 }
@@ -5881,13 +5948,26 @@ _leadCaptureTimer = setTimeout(() => recordArtistLead(email, phone, { status: 'G
 clearTimeout(_autoOtpTimer);
 _autoOtpTimer = setTimeout(() => sendLandingOtp(email, phone, false), 900);
 } else {
-enterPortalBtn.disabled = true;
+enterPortalBtn.classList.add('is-disabled');
+enterPortalBtn.setAttribute('aria-disabled', 'true');
 clearTimeout(_autoOtpTimer);
 if (otpOverlay) {
 otpOverlay.classList.remove('visible');
 otpOverlay.setAttribute('aria-hidden', 'true');
 }
 }
+}
+
+const closeOtpOverlayBtn = document.getElementById('closeOtpOverlayBtn');
+if (closeOtpOverlayBtn) {
+closeOtpOverlayBtn.addEventListener('click', () => {
+const otpOverlay = document.getElementById('landingOtpOverlay');
+if (otpOverlay) {
+otpOverlay.dataset.dismissed = 'true';
+otpOverlay.classList.remove('visible');
+otpOverlay.setAttribute('aria-hidden', 'true');
+}
+});
 }
 
 if (resendOtpLink) {
@@ -5959,8 +6039,34 @@ showToast('Email verified! Welcome back to Rivani Artist Connect.');
 }
 });
 }
-gateEmail.addEventListener('input', validateGateInputs);
+gateEmail.addEventListener('input', () => {
+const otpOv = document.getElementById('landingOtpOverlay');
+if (otpOv) otpOv.dataset.dismissed = 'false';
+validateGateInputs();
+});
+gateEmail.addEventListener('blur', () => {
+const email = gateEmail.value.trim();
+if (email) {
+const err = getGateValidationError(email, '9999999999');
+if (err) showToast(err);
+}
+});
 gatePhone.addEventListener('input', validateGateInputs);
+gatePhone.addEventListener('blur', () => {
+const phone = gatePhone.value.trim();
+if (phone) {
+const err = getGateValidationError('artist@domain.com', phone);
+if (err) showToast(err);
+}
+});
+[gateEmail, gatePhone].forEach(el => {
+el.addEventListener('keydown', (e) => {
+if (e.key === 'Enter') {
+e.preventDefault();
+enterPortalBtn.click();
+}
+});
+});
 let isEditUpdateMode = false;
 let portalSessionStartTime = Date.now();
 let portalLoginTimeFormatted = new Date().toLocaleString();
@@ -5972,10 +6078,16 @@ localStorage.setItem(key, count.toString());
 return count;
 }
 let currentArtistLoginCount = 1;
-enterPortalBtn.addEventListener('click', () => {
-if (enterPortalBtn.disabled) return;
+enterPortalBtn.addEventListener('click', async () => {
 const emailVal = gateEmail.value.trim();
 const phoneVal = gatePhone.value.trim();
+const gateErr = getGateValidationError(emailVal, phoneVal);
+if (gateErr) {
+showToast(gateErr);
+if (gateErr.toLowerCase().includes('email')) gateEmail.focus();
+else gatePhone.focus();
+return;
+}
 if (emailVal.toLowerCase() === 'curator@rivaniart.com') {
 if (!isOtpVerified || verifiedOtpEmail !== 'curator@rivaniart.com') {
 if (landingOtpStatus) landingOtpStatus.textContent = 'OTP required for Curator Portal access.';
@@ -5996,6 +6108,18 @@ if (otpOv) {
 otpOv.classList.remove('visible');
 otpOv.setAttribute('aria-hidden', 'true');
 }
+
+let restoredCrossDevice = false;
+if (supabaseClient) {
+try {
+const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', emailVal.toLowerCase()).maybeSingle();
+if (appRow && appRow.form_snapshot && typeof applyFormSnapshot === 'function') {
+applyFormSnapshot(appRow.form_snapshot);
+restoredCrossDevice = true;
+}
+} catch (e) {}
+}
+
 const savedProfileJSON = localStorage.getItem('rivani_artist_profile_' + emailVal.toLowerCase());
 if (savedProfileJSON) {
 try {
@@ -6005,6 +6129,8 @@ showToast('Welcome back, ' + (profile.fullName || 'Artist') + '! Your profile ha
 } catch (e) {
 console.warn('Profile parse error:', e);
 }
+} else if (restoredCrossDevice) {
+showToast('Welcome back! Restored your saved progress across devices.');
 } else {
 showToast('Welcome to Rivani Artist Connect!');
 }
@@ -6766,11 +6892,6 @@ badgePill.style.color = '#38bdf8';
 badgePill.innerHTML = '✓ Entry Complete';
 }
 }
-if (wasIncomplete && !isRestoringDraft) {
-setTimeout(() => {
-newCard.classList.add('collapsed');
-}, 600);
-}
 } else {
 newCard.dataset.completed = 'false';
 if (badgePill) badgePill.style.display = 'none';
@@ -7349,36 +7470,33 @@ _activityLogTimer = setTimeout(() => {
 logArtistActivityToSupabase('form_change', 'Updated fields on step ' + currentStep);
 }, 1500);
 }
-function checkDraft() {
-const saved = localStorage.getItem('rivani_open_call_draft');
-if (saved) {
-draftBanner.classList.add('active');
-document.getElementById('restoreDraftBtn').onclick = () => {
+function applyFormSnapshot(data) {
+if (!data) return;
 isRestoringDraft = true;
-const data = JSON.parse(saved);
-document.getElementById('fullName').value = data.fullName || '';
-document.getElementById('email').value = data.email || '';
-document.getElementById('phone').value = data.phone || '';
-if (document.getElementById('locationPracticeBirth')) {
-document.getElementById('locationPracticeBirth').value = data.locationPracticeBirth || '';
+if (document.getElementById('fullName') && data.fullName) document.getElementById('fullName').value = data.fullName;
+if (document.getElementById('email') && data.email) document.getElementById('email').value = data.email;
+if (document.getElementById('phone') && data.phone) document.getElementById('phone').value = data.phone;
+if (document.getElementById('locationPracticeBirth') && data.locationPracticeBirth) {
+document.getElementById('locationPracticeBirth').value = data.locationPracticeBirth;
 }
-if (document.getElementById('birthDate')) {
-document.getElementById('birthDate').value = data.birthDate || '';
+if (document.getElementById('birthDate') && data.birthDate) {
+document.getElementById('birthDate').value = data.birthDate;
 }
-if (document.getElementById('education')) {
-document.getElementById('education').value = data.education || '';
+if (document.getElementById('education') && data.education) {
+document.getElementById('education').value = data.education;
 }
-document.getElementById('practiceYears').value = data.practiceYears || '';
-document.getElementById('artGenre').value = data.artGenre || '';
-document.getElementById('galleryRep').value = data.galleryRep || '';
-document.getElementById('exhibitions').value = data.exhibitions || '';
-if (document.getElementById('awards')) {
-document.getElementById('awards').value = data.awards || '';
+if (data.practiceYears) document.getElementById('practiceYears').value = data.practiceYears;
+if (data.artGenre) document.getElementById('artGenre').value = data.artGenre;
+if (data.galleryRep) document.getElementById('galleryRep').value = data.galleryRep;
+if (data.exhibitions) document.getElementById('exhibitions').value = data.exhibitions;
+if (document.getElementById('awards') && data.awards) {
+document.getElementById('awards').value = data.awards;
 }
-document.getElementById('socialLinks').value = data.socialLinks || '';
-artistStatement.value = data.artistStatement || '';
-if (document.getElementById('cloudLinkInput') && data.cloudLinkInput) {
-document.getElementById('cloudLinkInput').value = data.cloudLinkInput;
+if (data.socialLinks) document.getElementById('socialLinks').value = data.socialLinks;
+if (artistStatement && data.artistStatement) artistStatement.value = data.artistStatement;
+const cLink = data.cloudLinkInput || data.cloudLink || '';
+if (document.getElementById('cloudLinkInput') && cLink) {
+document.getElementById('cloudLinkInput').value = cLink;
 document.getElementById('cloudLinkContainer').style.display = 'block';
 }
 if (data.salesRepresentation) {
@@ -7438,10 +7556,29 @@ checkArtworkCompletion(card);
 }
 });
 }
+if (typeof updateMoreInfoHighlight === 'function') updateMoreInfoHighlight();
 isRestoringDraft = false;
+}
+
+function checkDraft() {
+const saved = localStorage.getItem('rivani_open_call_draft');
+if (saved) {
+try {
+const data = JSON.parse(saved);
+applyFormSnapshot(data);
+if (data.email && gateEmail && !gateEmail.value) gateEmail.value = data.email;
+if (data.phone && gatePhone && !gatePhone.value) gatePhone.value = data.phone;
+if (typeof validateGateInputs === 'function') validateGateInputs();
+} catch (e) {
+console.warn('Auto-restore draft warning:', e);
+}
+if (draftBanner) draftBanner.classList.remove('active');
+document.getElementById('restoreDraftBtn').onclick = () => {
+try {
+applyFormSnapshot(JSON.parse(localStorage.getItem('rivani_open_call_draft') || '{}'));
 draftBanner.classList.remove('active');
-goToStep(1);
-showToast('Draft & uploaded artworks restored successfully!');
+showToast('Draft & uploaded artworks restored!');
+} catch (e) {}
 };
 document.getElementById('clearDraftBtn').onclick = () => {
 localStorage.removeItem('rivani_open_call_draft');
@@ -7450,6 +7587,13 @@ showToast('Draft cleared.');
 };
 }
 }
+
+document.addEventListener('visibilitychange', () => {
+if (document.visibilityState === 'hidden') {
+saveDraft();
+}
+});
+window.addEventListener('pagehide', () => saveDraft());
 ['fullName', 'email', 'phone', 'locationPracticeBirth', 'birthDate', 'education', 'practiceYears', 'artGenre', 'galleryRep', 'exhibitions', 'awards', 'socialLinks'].forEach(id => {
 const el = document.getElementById(id);
 if (el) el.addEventListener('input', saveDraft);
