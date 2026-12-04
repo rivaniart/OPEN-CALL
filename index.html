@@ -268,6 +268,11 @@
       pointer-events: none;
     }
 
+    .landing-gate-overlay.hidden * {
+      pointer-events: none !important;
+      visibility: hidden !important;
+    }
+
     /* Top Micro Navigation Bar */
     .brutalist-topbar {
       display: flex;
@@ -5847,6 +5852,11 @@ return;
 document.getElementById('email').value = verifiedEmail;
 if (phoneVal) document.getElementById('phone').value = phoneVal;
 landingGate.classList.add('hidden');
+const otpOv = document.getElementById('landingOtpOverlay');
+if (otpOv) {
+otpOv.classList.remove('visible');
+otpOv.setAttribute('aria-hidden', 'true');
+}
 goToStep(1);
 showToast('Email verified! Welcome back to Rivani Artist Connect.');
 }
@@ -5885,6 +5895,11 @@ currentArtistLoginCount = getArtistLoginCount(emailVal);
 document.getElementById('email').value = emailVal;
 document.getElementById('phone').value = phoneVal;
 landingGate.classList.add('hidden');
+const otpOv = document.getElementById('landingOtpOverlay');
+if (otpOv) {
+otpOv.classList.remove('visible');
+otpOv.setAttribute('aria-hidden', 'true');
+}
 const savedProfileJSON = localStorage.getItem('rivani_artist_profile_' + emailVal.toLowerCase());
 if (savedProfileJSON) {
 try {
