@@ -58,3 +58,57 @@ create policy "Allow portal insert logs" on public.artist_activity_logs
 drop policy if exists "Allow authenticated read own logs" on public.artist_activity_logs;
 create policy "Allow authenticated read own logs" on public.artist_activity_logs
   for select to authenticated using (auth.jwt() ->> 'email' = email);
+
+-- 4. Curator Roles Table (Main Curator assigns Subordinate Curators by email)
+create table if not exists public.curator_roles (
+  email text primary key,
+  role text not null check (role in ('main', 'subordinate')),
+  assigned_by text,
+  active boolean default true,
+  created_at timestamptz default now()
+);
+
+insert into public.curator_roles (email, role, assigned_by, active)
+values ('curator@rivaniart.com', 'main', 'system', true)
+on conflict (email) do nothing;
+
+-- 5. Curator Evaluations Table (1-5 Rating, Rivani Main vs NewVoices, Notes)
+create table if not exists public.curator_evaluations (
+  id bigint generated always as identity primary key,
+  ref_id text not null,
+  curator_email text not null,
+  rating integer check (rating between 1 and 5),
+  destination text default 'undecided',
+  notes text default '',
+  updated_at timestamptz default now(),
+  unique(ref_id, curator_email)
+);
+
+-- 6. Website Publications Log (Rivani Main & NewVoices auto-upload log)
+create table if not exists public.site_publications (
+  id bigint generated always as identity primary key,
+  ref_id text not null,
+  artist_email text,
+  target_site text not null,
+  published_by text not null,
+  status text default 'queued',
+  response_summary text,
+  payload_json jsonb default '{}'::jsonb,
+  published_at timestamptz default now()
+);
+
+alter table public.curator_roles enable row level security;
+alter table public.curator_evaluations enable row level security;
+alter table public.site_publications enable row level security;
+
+drop policy if exists "Allow portal manage curator_roles" on public.curator_roles;
+create policy "Allow portal manage curator_roles" on public.curator_roles
+  for all to anon, authenticated using (true) with check (true);
+
+drop policy if exists "Allow portal manage curator_evaluations" on public.curator_evaluations;
+create policy "Allow portal manage curator_evaluations" on public.curator_evaluations
+  for all to anon, authenticated using (true) with check (true);
+
+drop policy if exists "Allow portal manage site_publications" on public.site_publications;
+create policy "Allow portal manage site_publications" on public.site_publications
+  for all to anon, authenticated using (true) with check (true);

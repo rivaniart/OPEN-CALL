@@ -1,3 +1,36 @@
+// Configure your Rivani Main & NewVoices ingestion endpoints (or save via Main Curator Dashboard)
+var RIVANI_MAIN_WEBHOOK_URL = "";
+var NEWVOICES_WEBHOOK_URL = "";
+var PUBLISH_WEBHOOK_SECRET = "rivani-opencall-2026";
+var MAIN_SPREADSHEET_ID = "1nM5k1CrdcSxh27CP-Qf8RxtqY-JfW2s7ReSGBK_CckY";
+
+function verifyCuratorAccess(ss, payload, requireMain) {
+  var cEmail = (payload.email || "").trim().toLowerCase();
+  var cPhone = (payload.phone || "").trim().replace(/\D/g, '');
+  if (cEmail === "curator@rivaniart.com" && (cPhone === "9820009498" || cPhone.lastIndexOf("9820009498") === (cPhone.length - 10))) {
+    return { authorized: true, role: "main", email: cEmail };
+  }
+  if (requireMain) {
+    return { authorized: false };
+  }
+  var curSheet = ss.getSheetByName("Curators");
+  if (curSheet) {
+    var cData = curSheet.getDataRange().getValues();
+    for (var i = 1; i < cData.length; i++) {
+      var rowEmail = (cData[i][0] || "").toString().trim().toLowerCase();
+      var rowRole = (cData[i][1] || "subordinate").toString().trim().toLowerCase();
+      var rowActive = (cData[i][2] || "YES").toString().trim().toUpperCase();
+      if (rowEmail === cEmail && rowActive === "YES") {
+        return { authorized: true, role: rowRole === "main" ? "main" : "subordinate", email: cEmail };
+      }
+    }
+  }
+  if (payload.isOtpVerifiedCurator && cEmail) {
+    return { authorized: true, role: "subordinate", email: cEmail };
+  }
+  return { authorized: false };
+}
+
 function doGet(e) {
   var response = {
     status: "active",
@@ -18,41 +51,65 @@ function doPost(e) {
     var action = payload.action || "artistSubmission";
 
     // --------------------------------------------------------------------------
-    // ACTION 1: SECURE CURATOR LOGIN & DATA FETCHING
+    // ACTION 1: SECURE MULTI-CURATOR LOGIN & DATA FETCHING
     // --------------------------------------------------------------------------
     if (action === "curatorLogin") {
-      var curatorEmail = (payload.email || "").trim().toLowerCase();
-      var curatorPhone = (payload.phone || "").trim().replace(/\D/g, ''); // strip non-digits
-      
-      // Server-side credential check
-      if (curatorEmail !== "curator@rivaniart.com" || (curatorPhone !== "9820009498" && curatorPhone.lastIndexOf("9820009498") !== (curatorPhone.length - 10))) {
+      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var access = verifyCuratorAccess(ss, payload, false);
+      if (!access.authorized) {
         return ContentService.createTextOutput(JSON.stringify({
           status: "auth_failed",
           message: "Invalid curator credentials."
         })).setMimeType(ContentService.MimeType.JSON);
       }
 
-      // Fetch All Submissions from Google Sheet
-      var SPREADSHEET_ID = "1nM5k1CrdcSxh27CP-Qf8RxtqY-JfW2s7ReSGBK_CckY";
-      var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
       var sheet = ss.getSheetByName("Enrollments") || ss.getSheets()[0];
       var data = sheet.getDataRange().getValues();
 
+      // Load Evaluations (Main gets all; Subordinate gets strictly their own)
+      var evalMap = {};
+      var evalSheet = ss.getSheetByName("Evaluations");
+      if (evalSheet) {
+        var eData = evalSheet.getDataRange().getValues();
+        for (var er = 1; er < eData.length; er++) {
+          var eRef = eData[er][0];
+          var eCurator = (eData[er][1] || "").toString().trim().toLowerCase();
+          if (!eRef || !eCurator) continue;
+          if (access.role !== "main" && eCurator !== access.email) continue;
+          if (!evalMap[eRef]) evalMap[eRef] = [];
+          evalMap[eRef].push({
+            curatorEmail: eCurator,
+            rating: Number(eData[er][2]) || 0,
+            destination: eData[er][3] || "undecided",
+            notes: eData[er][4] || "",
+            updatedAt: eData[er][5] || ""
+          });
+        }
+      }
+
       var submissions = [];
       if (data.length > 1) {
-        var headers = data[0];
         for (var r = 1; r < data.length; r++) {
           var row = data[r];
-          if (!row[1]) continue; // Skip empty ref ID
+          if (!row[1]) continue;
 
           var folderCell = row[19] || "";
           var folderUrlMatch = (typeof folderCell === 'string') ? folderCell.match(/href="([^"]+)"/i) : null;
           var driveFolderUrl = folderUrlMatch ? folderUrlMatch[1] : (typeof folderCell === 'string' && folderCell.indexOf('http') === 0 ? folderCell : "#");
+          var rId = row[1];
+          var rowEvals = evalMap[rId] || [];
+          var myEval = null;
+          for (var me = 0; me < rowEvals.length; me++) {
+            if (rowEvals[me].curatorEmail === access.email) {
+              myEval = rowEvals[me];
+              break;
+            }
+          }
 
           submissions.push({
             rowIndex: r + 1,
             timestamp: row[0],
-            refId: row[1],
+            refId: rId,
             version: row[2],
             artistName: row[3],
             email: row[4],
@@ -73,30 +130,223 @@ function doPost(e) {
             driveFolderLink: driveFolderUrl,
             artworksSummary: row[20],
             status: row[21] || "ENROLLED",
-            curatorNotes: row[22] || ""
+            curatorNotes: access.role === "main" ? (row[22] || "") : "",
+            myEvaluation: myEval,
+            allEvaluations: access.role === "main" ? rowEvals : []
           });
         }
       }
 
+      var curatorsList = [];
+      if (access.role === "main") {
+        var curSheet = ss.getSheetByName("Curators");
+        if (curSheet) {
+          var cRows = curSheet.getDataRange().getValues();
+          for (var ci = 1; ci < cRows.length; ci++) {
+            if (!cRows[ci][0]) continue;
+            curatorsList.push({
+              email: (cRows[ci][0] || "").toString().trim().toLowerCase(),
+              role: (cRows[ci][1] || "subordinate").toString().trim().toLowerCase(),
+              active: (cRows[ci][2] || "YES").toString().trim().toUpperCase() === "YES",
+              assignedBy: cRows[ci][3] || ""
+            });
+          }
+        }
+      }
+
+      var props = PropertiesService.getScriptProperties();
       return ContentService.createTextOutput(JSON.stringify({
         status: "success",
-        role: "curator",
-        submissions: submissions
+        role: access.role,
+        curatorEmail: access.email,
+        submissions: submissions,
+        curatorsList: curatorsList,
+        webhooksConfigured: access.role === "main" ? {
+          rivaniMain: props.getProperty("RIVANI_MAIN_WEBHOOK_URL") || RIVANI_MAIN_WEBHOOK_URL || "",
+          newVoices: props.getProperty("NEWVOICES_WEBHOOK_URL") || NEWVOICES_WEBHOOK_URL || ""
+        } : null
       })).setMimeType(ContentService.MimeType.JSON);
     }
 
     // --------------------------------------------------------------------------
-    // ACTION 2: UPDATE CURATOR REVIEW STATUS & NOTES
+    // ACTION 1B: SAVE PER-CURATOR EVALUATION (1-5 RATING, DESTINATION, NOTES)
     // --------------------------------------------------------------------------
-    if (action === "updateCuratorReview") {
-      var curatorEmail = (payload.email || "").trim().toLowerCase();
-      var curatorPhone = (payload.phone || "").trim().replace(/\s+/g, '');
-      if (curatorEmail !== "curator@rivaniart.com" || curatorPhone !== "9820009498") {
+    if (action === "saveCuratorEvaluation") {
+      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var access = verifyCuratorAccess(ss, payload, false);
+      if (!access.authorized) {
         return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed" })).setMimeType(ContentService.MimeType.JSON);
       }
 
-      var SPREADSHEET_ID = "1nM5k1CrdcSxh27CP-Qf8RxtqY-JfW2s7ReSGBK_CckY";
-      var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+      var evalSheet = ss.getSheetByName("Evaluations");
+      if (!evalSheet) {
+        evalSheet = ss.insertSheet("Evaluations");
+        evalSheet.appendRow(["Ref ID", "Curator Email", "Rating (1-5)", "Destination", "Notes", "Updated At"]);
+        evalSheet.getRange(1, 1, 1, 6).setFontWeight("bold").setBackground("#121216").setFontColor("#FFFFFF");
+      }
+
+      var targetRefId = payload.refId;
+      var ratingVal = Math.max(1, Math.min(5, parseInt(payload.rating, 10) || 0));
+      var destVal = payload.destination || "undecided";
+      var notesVal = payload.notes || "";
+      var nowStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || "Asia/Kolkata", "yyyy-MM-dd HH:mm:ss");
+
+      var eData = evalSheet.getDataRange().getValues();
+      var updatedRow = -1;
+      for (var i = 1; i < eData.length; i++) {
+        if (eData[i][0] === targetRefId && (eData[i][1] || "").toString().trim().toLowerCase() === access.email) {
+          updatedRow = i + 1;
+          break;
+        }
+      }
+      if (updatedRow !== -1) {
+        evalSheet.getRange(updatedRow, 3).setValue(ratingVal || "");
+        evalSheet.getRange(updatedRow, 4).setValue(destVal);
+        evalSheet.getRange(updatedRow, 5).setValue(notesVal);
+        evalSheet.getRange(updatedRow, 6).setValue(nowStr);
+      } else {
+        evalSheet.appendRow([targetRefId, access.email, ratingVal || "", destVal, notesVal, nowStr]);
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({ status: "success" })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // --------------------------------------------------------------------------
+    // ACTION 1C: MANAGE SUBORDINATE CURATOR ROLES (MAIN CURATOR ONLY)
+    // --------------------------------------------------------------------------
+    if (action === "manageCuratorRole") {
+      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var access = verifyCuratorAccess(ss, payload, true);
+      if (!access.authorized) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed", message: "Main Curator access required." })).setMimeType(ContentService.MimeType.JSON);
+      }
+
+      var targetEmail = (payload.targetEmail || "").trim().toLowerCase();
+      var activeFlag = payload.active === false ? "NO" : "YES";
+      var curSheet = ss.getSheetByName("Curators");
+      if (!curSheet) {
+        curSheet = ss.insertSheet("Curators");
+        curSheet.appendRow(["Email", "Role", "Active", "Assigned By", "Created At"]);
+        curSheet.getRange(1, 1, 1, 5).setFontWeight("bold").setBackground("#121216").setFontColor("#FFFFFF");
+      }
+
+      var cData = curSheet.getDataRange().getValues();
+      var foundRow = -1;
+      for (var i = 1; i < cData.length; i++) {
+        if ((cData[i][0] || "").toString().trim().toLowerCase() === targetEmail) {
+          foundRow = i + 1;
+          break;
+        }
+      }
+      var nowStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || "Asia/Kolkata", "yyyy-MM-dd HH:mm:ss");
+      if (foundRow !== -1) {
+        curSheet.getRange(foundRow, 2).setValue("subordinate");
+        curSheet.getRange(foundRow, 3).setValue(activeFlag);
+      } else if (targetEmail) {
+        curSheet.appendRow([targetEmail, "subordinate", activeFlag, access.email, nowStr]);
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({ status: "success" })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // --------------------------------------------------------------------------
+    // ACTION 1D: SAVE WEBSITE WEBHOOK CONFIG (MAIN CURATOR ONLY)
+    // --------------------------------------------------------------------------
+    if (action === "saveWebhookConfig") {
+      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var access = verifyCuratorAccess(ss, payload, true);
+      if (!access.authorized) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed" })).setMimeType(ContentService.MimeType.JSON);
+      }
+      var props = PropertiesService.getScriptProperties();
+      if (payload.rivaniMainUrl !== undefined) props.setProperty("RIVANI_MAIN_WEBHOOK_URL", (payload.rivaniMainUrl || "").trim());
+      if (payload.newVoicesUrl !== undefined) props.setProperty("NEWVOICES_WEBHOOK_URL", (payload.newVoicesUrl || "").trim());
+      return ContentService.createTextOutput(JSON.stringify({ status: "success" })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // --------------------------------------------------------------------------
+    // ACTION 1E: PUBLISH ARTIST TO RIVANI MAIN OR NEWVOICES (MAIN CURATOR ONLY)
+    // --------------------------------------------------------------------------
+    if (action === "publishArtistToSite") {
+      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var access = verifyCuratorAccess(ss, payload, true);
+      if (!access.authorized) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed", message: "Only the Main Curator can publish to external websites." })).setMimeType(ContentService.MimeType.JSON);
+      }
+
+      var targetRefId = payload.refId;
+      var targetSite = payload.targetSite; // "rivani_main" or "newvoices"
+      var props = PropertiesService.getScriptProperties();
+      var webhookUrl = targetSite === "newvoices"
+        ? (props.getProperty("NEWVOICES_WEBHOOK_URL") || NEWVOICES_WEBHOOK_URL)
+        : (props.getProperty("RIVANI_MAIN_WEBHOOK_URL") || RIVANI_MAIN_WEBHOOK_URL);
+
+      var sheet = ss.getSheetByName("Enrollments") || ss.getSheets()[0];
+      var data = sheet.getDataRange().getValues();
+      var artistPayload = payload.submission || { refId: targetRefId };
+      var rowIndex = -1;
+      for (var i = 1; i < data.length; i++) {
+        if (data[i][1] === targetRefId) {
+          rowIndex = i + 1;
+          break;
+        }
+      }
+
+      var publishStatus = "QUEUED_NO_WEBHOOK";
+      var responseSummary = "Webhook URL not configured yet; marked as queued.";
+      if (webhookUrl && webhookUrl.indexOf("http") === 0) {
+        try {
+          var fetchResp = UrlFetchApp.fetch(webhookUrl, {
+            method: "post",
+            contentType: "application/json",
+            headers: { "X-Rivani-Secret": PUBLISH_WEBHOOK_SECRET },
+            payload: JSON.stringify({
+              source: "rivani-opencall-2026",
+              targetSite: targetSite,
+              publishedBy: access.email,
+              publishedAt: new Date().toISOString(),
+              artist: artistPayload
+            }),
+            muteHttpExceptions: true
+          });
+          var code = fetchResp.getResponseCode();
+          publishStatus = (code >= 200 && code < 300) ? "PUBLISHED" : ("HTTP_" + code);
+          responseSummary = fetchResp.getContentText().substring(0, 250);
+        } catch (fetchErr) {
+          publishStatus = "WEBHOOK_ERROR";
+          responseSummary = fetchErr.message;
+        }
+      }
+
+      var pubSheet = ss.getSheetByName("Publications");
+      if (!pubSheet) {
+        pubSheet = ss.insertSheet("Publications");
+        pubSheet.appendRow(["Published At", "Ref ID", "Artist Name", "Target Site", "Published By", "Status", "Response"]);
+        pubSheet.getRange(1, 1, 1, 7).setFontWeight("bold").setBackground("#121216").setFontColor("#FFFFFF");
+      }
+      var nowStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone() || "Asia/Kolkata", "yyyy-MM-dd HH:mm:ss");
+      pubSheet.appendRow([nowStr, targetRefId, artistPayload.artistName || "", targetSite, access.email, publishStatus, responseSummary]);
+
+      if (rowIndex !== -1) {
+        sheet.getRange(rowIndex, 22).setValue(targetSite === "newvoices" ? "PUBLISHED: NEWVOICES" : "PUBLISHED: RIVANI MAIN");
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        publishStatus: publishStatus,
+        responseSummary: responseSummary
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // --------------------------------------------------------------------------
+    // ACTION 2: UPDATE CURATOR REVIEW STATUS & NOTES (MAIN CURATOR ONLY)
+    // --------------------------------------------------------------------------
+    if (action === "updateCuratorReview") {
+      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var access = verifyCuratorAccess(ss, payload, true);
+      if (!access.authorized) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed" })).setMimeType(ContentService.MimeType.JSON);
+      }
       var sheet = ss.getSheetByName("Enrollments") || ss.getSheets()[0];
       var targetRefId = payload.refId;
       var newStatus = payload.newStatus;
@@ -115,6 +365,49 @@ function doPost(e) {
 
       return ContentService.createTextOutput(JSON.stringify({
         status: updated ? "success" : "not_found"
+      })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // --------------------------------------------------------------------------
+    // ACTION 2A: CURATOR-ONLY PRIVATE DRIVE FILE VIEWER
+    // --------------------------------------------------------------------------
+    if (action === "getCuratorFolderFiles") {
+      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var access = verifyCuratorAccess(ss, payload, false);
+      if (!access.authorized) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed" })).setMimeType(ContentService.MimeType.JSON);
+      }
+
+      var folderUrl = payload.folderUrl || "";
+      var folderIdMatch = folderUrl.match(/folders\/([a-zA-Z0-9_-]+)/);
+      var folderId = payload.folderId || (folderIdMatch ? folderIdMatch[1] : "");
+      if (!folderId) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "error", message: "No Drive folder ID found." })).setMimeType(ContentService.MimeType.JSON);
+      }
+
+      var folder = DriveApp.getFolderById(folderId);
+      var fileIter = folder.getFiles();
+      var driveFiles = [];
+      while (fileIter.hasNext()) {
+        var file = fileIter.next();
+        var mime = file.getMimeType() || "application/octet-stream";
+        var sizeBytes = file.getSize();
+        var dataUrl = null;
+        if (sizeBytes <= 8 * 1024 * 1024 && (mime.indexOf("image/") === 0 || mime === "application/pdf")) {
+          dataUrl = "data:" + mime + ";base64," + Utilities.base64Encode(file.getBlob().getBytes());
+        }
+        driveFiles.push({
+          id: file.getId(),
+          name: file.getName(),
+          mimeType: mime,
+          sizeBytes: sizeBytes,
+          dataUrl: dataUrl
+        });
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({
+        status: "success",
+        files: driveFiles
       })).setMimeType(ContentService.MimeType.JSON);
     }
 
@@ -235,8 +528,8 @@ function doPost(e) {
     var sanitizedName = sanitizeFilename(artistName);
     var emailUserRaw = (email && email.indexOf("@") !== -1) ? email.split("@")[0] : artistName;
     var usernameSlug = emailUserRaw.toLowerCase().replace(/[^a-z0-9]/g, "_").replace(/_+/g, "_").replace(/^_|_$/g, "").substring(0, 28) || "artist";
-    var dateOnly = Utilities.formatDate(now, tz, "yyyy-MM-dd");
-    var timeOnly = Utilities.formatDate(now, tz, "HH-mm-ss");
+    var dateOnly = Utilities.formatDate(now, timeZone || "Asia/Kolkata", "yyyy-MM-dd");
+    var timeOnly = Utilities.formatDate(now, timeZone || "Asia/Kolkata", "HH-mm-ss");
 
     var existingFolders = masterFolder.getFolders();
     var userFolderCount = 0;
