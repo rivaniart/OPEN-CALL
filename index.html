@@ -5045,6 +5045,7 @@ const supabaseClient = (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase && 
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
   : null;
 let isOtpVerified = false;
+let verifiedOtpEmail = '';
 const MAX_FILE_SIZE_BYTES = 500 * 1024 * 1024;
 let currentStep = 1;
 let artworkCounter = 0;
@@ -5558,6 +5559,7 @@ type: 'email'
 });
 if (error) throw error;
 isOtpVerified = true;
+verifiedOtpEmail = emailVal;
 if (landingOtpStatus) landingOtpStatus.textContent = 'Verified! Entering portal...';
 await recordArtistLead(emailVal, phoneVal, { otpRequested: true, otpVerified: true, status: 'OTP_VERIFIED' });
 try {
@@ -5585,14 +5587,6 @@ function validateGateInputs() {
 const email = gateEmail.value.trim();
 const phone = gatePhone.value.trim();
 const otpOverlay = document.getElementById('landingOtpOverlay');
-if (email.toLowerCase() === 'curator@rivaniart.com' || phone.includes('9820009498')) {
-enterPortalBtn.disabled = false;
-if (otpOverlay) {
-otpOverlay.classList.remove('visible');
-otpOverlay.setAttribute('aria-hidden', 'true');
-}
-return;
-}
 const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 const phoneValid = /^[\+\d\s\-\(\)]{7,20}$/.test(phone) && (phone.match(/\d/g) || []).length >= 7;
 if (emailValid && phoneValid) {
@@ -5645,6 +5639,7 @@ supabaseClient.auth.onAuthStateChange(async (event, session) => {
 if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session && session.user && session.user.email) {
 const verifiedEmail = session.user.email.toLowerCase();
 isOtpVerified = true;
+verifiedOtpEmail = verifiedEmail;
 if (gateEmail && !gateEmail.value) gateEmail.value = verifiedEmail;
 let phoneVal = gatePhone ? gatePhone.value.trim() : '';
 if (!phoneVal) {
@@ -5665,6 +5660,10 @@ populateRetainedProfile(appRow.form_snapshot);
 } catch (e) {}
 await checkAndEnableCuratorRole(verifiedEmail);
 if (landingGate && !landingGate.classList.contains('hidden')) {
+if (verifiedEmail === 'curator@rivaniart.com') {
+loginCurator(verifiedEmail, phoneVal, true);
+return;
+}
 document.getElementById('email').value = verifiedEmail;
 if (phoneVal) document.getElementById('phone').value = phoneVal;
 landingGate.classList.add('hidden');
@@ -5692,7 +5691,12 @@ if (enterPortalBtn.disabled) return;
 const emailVal = gateEmail.value.trim();
 const phoneVal = gatePhone.value.trim();
 if (emailVal.toLowerCase() === 'curator@rivaniart.com') {
-loginCurator(emailVal, phoneVal);
+if (!isOtpVerified || verifiedOtpEmail !== 'curator@rivaniart.com') {
+if (landingOtpStatus) landingOtpStatus.textContent = 'OTP required for Curator Portal access.';
+showToast('Curator access requires Email OTP verification. Enter the OTP sent to ' + emailVal);
+return;
+}
+loginCurator(emailVal, phoneVal, true);
 return;
 }
 portalSessionStartTime = Date.now();
@@ -7343,8 +7347,25 @@ loginCurator(assignedCuratorProfile.email, phoneVal, true);
 
 async function loginCurator(email, phone, isOtpVerifiedCurator) {
 const emailClean = (email || '').trim().toLowerCase();
+if (!isOtpVerified || verifiedOtpEmail !== emailClean) {
+showToast('Curator access requires Email OTP verification first.');
+return;
+}
+if (supabaseClient) {
+try {
+const { data: sessionData } = await supabaseClient.auth.getSession();
+const sessionEmail = sessionData?.session?.user?.email?.toLowerCase() || '';
+if (sessionEmail !== emailClean) {
+showToast('Please verify your Email OTP before accessing the Curator Portal.');
+return;
+}
+} catch (e) {
+showToast('Could not verify OTP session.');
+return;
+}
+}
 const isMainCreds = emailClean === 'curator@rivaniart.com' && (phone || '').replace(/\D/g, '').endsWith('9820009498');
-const inferredRole = isMainCreds ? 'main' : (assignedCuratorProfile?.role || 'subordinate');
+const inferredRole = (emailClean === 'curator@rivaniart.com' || isMainCreds) ? 'main' : (assignedCuratorProfile?.role || 'subordinate');
 
 if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) {
 activeCuratorAuth = { email: emailClean, phone: phone || '', role: inferredRole, isOtpVerifiedCurator: !!isOtpVerifiedCurator };
@@ -8154,6 +8175,14 @@ container.textContent = 'Could not load private Drive files: ' + (err.message ||
 }
 function logoutCurator() {
 curatorSubmissions = [];
+isOtpVerified = false;
+verifiedOtpEmail = '';
+assignedCuratorProfile = null;
+const switchBtn = document.getElementById('curatorPortalSwitchBtn');
+if (switchBtn) switchBtn.style.display = 'none';
+if (supabaseClient) {
+try { supabaseClient.auth.signOut(); } catch (e) {}
+}
 const dashboard = document.getElementById('curatorDashboard');
 if (dashboard) dashboard.style.display = 'none';
 const footer = document.querySelector('.footer');
