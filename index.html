@@ -2207,12 +2207,66 @@
 
     .artwork-card {
       background: var(--bg-surface-solid);
-      border: 1px solid var(--border-strong);
-      border-radius: 0;
+      border: 1px solid rgba(128, 128, 128, 0.24);
+      border-radius: 18px;
       padding: 1.75rem;
       position: relative;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);
       animation: cardSlideIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-      transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+      transition: background-color var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    html:not(.light-mode) .artwork-card {
+      border-color: rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .artwork-card .artwork-number {
+      display: inline-block;
+      font-family: var(--font-heading);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      background: rgba(168, 13, 24, 0.08);
+      border: 1px solid rgba(168, 13, 24, 0.2);
+      padding: 0.26rem 0.75rem;
+      border-radius: 999px;
+    }
+
+    html:not(.light-mode) .artwork-card .artwork-number {
+      background: rgba(255, 64, 85, 0.12);
+      border-color: rgba(255, 64, 85, 0.28);
+    }
+
+    .artwork-media-col .file-dropzone {
+      border-radius: 14px !important;
+      border: 1.5px dashed rgba(128, 128, 128, 0.35) !important;
+      background: rgba(128, 128, 128, 0.04) !important;
+    }
+
+    .artwork-media-col .art-image-frame {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .artwork-media-col .add-more-img-btn {
+      border-radius: 999px !important;
+    }
+
+    #addArtworkBtn {
+      border-radius: 14px !important;
+      border: 1.5px dashed rgba(128, 128, 128, 0.35) !important;
+      background: var(--bg-secondary) !important;
+      transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease !important;
+    }
+
+    #addArtworkBtn:hover {
+      border-color: var(--accent-red) !important;
+      color: var(--accent-red) !important;
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
     }
 
     .artwork-card.collapsed .card-expandable-body {
@@ -5122,7 +5176,7 @@
                 <div style="display: flex; align-items: center; gap: 0.5rem; width: 100%;">
                   <input type="number" class="art-length" placeholder="Length" step="any" min="0" required style="flex: 1; min-width: 0;">
                   <input type="number" class="art-breadth" placeholder="Breadth" step="any" min="0" required style="flex: 1; min-width: 0;">
-                  <div class="unit-toggle" style="display: flex; flex-direction: column; border: 1px solid var(--border-strong); background: var(--bg-surface-solid); font-size: 0.65rem; height: 42px; box-sizing: border-box; justify-content: center; flex-shrink: 0;">
+                  <div class="unit-toggle" style="display: flex; flex-direction: column; border: 1px solid rgba(128, 128, 128, 0.28); border-radius: 10px; overflow: hidden; background: var(--bg-surface-solid); font-size: 0.65rem; height: 42px; box-sizing: border-box; justify-content: center; flex-shrink: 0;">
                     <button type="button" class="unit-btn active" data-unit="in" style="background: var(--text-primary); color: var(--bg-main); border: none; padding: 3px 8px; font-size: 0.65rem; font-family: var(--font-heading); cursor: pointer; font-weight: 700; line-height: 1.1; display: flex; align-items: center; justify-content: center;">in</button>
                     <button type="button" class="unit-btn" data-unit="cm" style="background: transparent; color: var(--text-muted); border: none; padding: 3px 8px; font-size: 0.65rem; font-family: var(--font-heading); cursor: pointer; font-weight: 700; line-height: 1.1; display: flex; align-items: center; justify-content: center;">cm</button>
                   </div>
@@ -6814,6 +6868,10 @@ if (mediaRecorder && mediaRecorder.state === 'recording') {
 mediaRecorder.stop();
 return;
 }
+if (!window.isSecureContext) {
+showToast('Live recording requires HTTPS (https://opencall.rivaniart.co). You can upload an audio file instead.');
+return;
+}
 if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
 showToast('Audio recording is not supported in this browser. You can upload an audio file instead.');
 return;
@@ -6853,7 +6911,11 @@ const s = String(recordSeconds % 60).padStart(2, '0');
 recordAudioBtn.innerHTML = `&#9632; STOP (${m}:${s})`;
 }, 1000);
 } catch (err) {
-showToast('Microphone access denied. You can upload an audio file instead.');
+if (err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError')) {
+showToast('No microphone detected. Please connect a mic or upload an audio file.');
+} else {
+showToast('Microphone blocked — click the site icon in your browser address bar to Allow Microphone, or upload an audio file.');
+}
 }
 });
 }
