@@ -3953,6 +3953,9 @@
               <span style="font-weight: 700; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.06em;">BULK PORTFOLIO ARCHIVE / FOLDER UPLOAD</span>
               <span style="color: var(--text-muted); font-size: 0.75rem;">(Optional alternative to individual entries)</span>
             </label>
+            <div style="margin: 0.65rem 0 0.85rem; padding: 0.75rem 1rem; border-radius: 10px; border-left: 3px solid var(--accent-red); background: rgba(168, 13, 24, 0.06); font-size: 0.82rem; color: var(--text-primary); line-height: 1.55;">
+              <strong>PRICE REMINDER:</strong> Please ensure your artworks have their <strong>prices clearly mentioned</strong> on them, or include a <strong>separate price list</strong> inside your bulk upload.
+            </div>
             <div class="file-dropzone" id="bulkZipDropzone" style="position: relative; padding: 1.75rem 1rem;">
               <svg class="dropzone-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 11 15 14"/></svg>
               <div class="dropzone-text"><strong>Drag &amp; Drop Multiple Images, PDF Portfolio or Archive (.zip, .pdf, .rar)</strong></div>
@@ -5086,6 +5089,27 @@
     </div>
   </template>
 
+  <!-- BULK UPLOAD CURATORIAL PREFERENCE MODAL -->
+  <div id="bulkPreferenceModal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 580px; border-radius: 18px; overflow: hidden;">
+      <div class="modal-header">
+        <div class="modal-title" style="font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Curators Prefer Individual Artworks</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('bulkPreferenceModal')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.6rem 1.75rem;">
+        <p id="bulkPreferenceMessage" style="font-size: 0.92rem; color: var(--text-secondary); line-height: 1.65; margin: 0 0 1.35rem 0;"></p>
+        <div style="display: flex; flex-direction: column; gap: 0.65rem;">
+          <button type="button" id="bulkPrefGoIndividualBtn" class="btn-primary" style="width: 100%; padding: 0.85rem 1.25rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;">
+            GO BACK &amp; UPLOAD INDIVIDUAL ARTWORKS &rarr;
+          </button>
+          <button type="button" id="bulkPrefContinueBtn" class="btn-secondary" style="width: 100%; padding: 0.78rem 1.25rem; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase;">
+            SKIP &amp; MOVE TO NEXT STEP &rarr;
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PRIVACY & COOKIES (INDIA DPDPA 2023) CONSENT POPUP -->
   <div id="dpdpaConsentBanner" class="dpdpa-banner" role="dialog" aria-live="polite" aria-label="Privacy and Cookies Notice">
     <div class="dpdpa-kicker">Privacy &amp; Cookies (India DPDPA 2023)</div>
@@ -6154,13 +6178,66 @@ playLevelSound();
 goToStep(2);
 }
 });
+let hasConfirmedBulkPreference = false;
 document.getElementById('backToStep1Btn').addEventListener('click', () => goToStep(1));
 document.getElementById('toStep3Btn').addEventListener('click', () => {
 if (validateStep2()) {
+const bulkFileInput = document.getElementById('bulkZipFile');
+const bulkFolderInput = document.getElementById('bulkFolderFile');
+const cloudLinkVal = document.getElementById('cloudLinkInput') ? document.getElementById('cloudLinkInput').value.trim() : '';
+const hasBulk = (bulkFileInput && bulkFileInput.files && bulkFileInput.files.length > 0) ||
+  (bulkFolderInput && bulkFolderInput.files && bulkFolderInput.files.length > 0) ||
+  cloudLinkVal.length > 0;
+const cards = Array.from(document.querySelectorAll('.artwork-card'));
+const hasIndividual = cards.some(c => {
+  const t = c.querySelector('.art-title')?.value?.trim();
+  const img = c.querySelector('.frame-image')?.src;
+  return Boolean(t || (img && img.startsWith('data:image')));
+});
+if (hasBulk && !hasConfirmedBulkPreference) {
+  saveDraft();
+  const msgEl = document.getElementById('bulkPreferenceMessage');
+  const goIndBtn = document.getElementById('bulkPrefGoIndividualBtn');
+  if (hasIndividual) {
+    if (msgEl) msgEl.innerHTML = 'We noticed you uploaded both bulk files and individual artwork entries. When evaluating works for <strong>direct purchase</strong>, our curators strongly prefer seeing each artwork uploaded individually with complete details and pricing.<br><br>Would you like to upload more individual works, or skip and move to the next step?';
+    if (goIndBtn) goIndBtn.innerHTML = '+ UPLOAD MORE INDIVIDUAL WORKS &rarr;';
+  } else {
+    if (msgEl) msgEl.innerHTML = 'Your bulk upload is saved. Please note that our curators <strong>always prefer to see individual artworks</strong> — your chances of Rivani purchasing artworks directly from you increase significantly when works are uploaded individually with full information and pricing, rather than as PDFs or bulk archives.<br><br>Would you like to go back and upload individual artworks, or skip to the next step?';
+    if (goIndBtn) goIndBtn.innerHTML = 'GO BACK &amp; UPLOAD INDIVIDUAL ARTWORKS &rarr;';
+  }
+  openModal('bulkPreferenceModal');
+  return;
+}
 playLevelSound();
 goToStep(3);
 }
 });
+
+const bulkPrefGoIndBtn = document.getElementById('bulkPrefGoIndividualBtn');
+if (bulkPrefGoIndBtn) {
+  bulkPrefGoIndBtn.addEventListener('click', () => {
+    closeModal('bulkPreferenceModal');
+    if (typeof selectUploadChoice === 'function') selectUploadChoice('individual');
+    const cards = document.querySelectorAll('.artwork-card');
+    if (cards.length > 0 && addArtworkBtn) {
+      const lastCard = cards[cards.length - 1];
+      if (lastCard && lastCard.dataset.completed === 'true') {
+        lastCard.classList.add('collapsed');
+        addArtworkBtn.click();
+      }
+    }
+  });
+}
+
+const bulkPrefContinueBtn = document.getElementById('bulkPrefContinueBtn');
+if (bulkPrefContinueBtn) {
+  bulkPrefContinueBtn.addEventListener('click', () => {
+    hasConfirmedBulkPreference = true;
+    closeModal('bulkPreferenceModal');
+    playLevelSound();
+    goToStep(3);
+  });
+}
 document.getElementById('backToStep2Btn').addEventListener('click', () => goToStep(2));
 function validateStep1() {
 const missing = [];
