@@ -112,3 +112,22 @@ create policy "Allow portal manage curator_evaluations" on public.curator_evalua
 drop policy if exists "Allow portal manage site_publications" on public.site_publications;
 create policy "Allow portal manage site_publications" on public.site_publications
   for all to anon, authenticated using (true) with check (true);
+
+-- 7. Curator Sessions & Work Done Log
+create table if not exists public.curator_sessions (
+  session_id text primary key,
+  curator_email text not null,
+  role text not null,
+  login_time timestamptz default now(),
+  last_active_at timestamptz default now(),
+  duration_seconds integer default 0,
+  ratings_count integer default 0,
+  notes_count integer default 0,
+  work_summary text default ''
+);
+
+alter table public.curator_sessions enable row level security;
+
+drop policy if exists "Allow portal manage curator_sessions" on public.curator_sessions;
+create policy "Allow portal manage curator_sessions" on public.curator_sessions
+  for all to anon, authenticated using (true) with check (true);

@@ -154,11 +154,52 @@ function doPost(e) {
         }
       }
 
+      // Log Curator Login Session to dedicated "Curator Activity" Excel/Sheet tab
+      var curatorSessionId = "CSESS-" + new Date().getTime() + "-" + Math.floor(1000 + Math.random() * 9000);
+      try {
+        var actSheet = ss.getSheetByName("Curator Activity");
+        if (!actSheet) {
+          actSheet = ss.insertSheet("Curator Activity");
+          actSheet.appendRow([
+            "Session ID",
+            "Curator Email",
+            "Role",
+            "Login Time",
+            "Last Active / Logout Time",
+            "Duration",
+            "Duration (Seconds)",
+            "Ratings Submitted",
+            "Notes Written",
+            "Status Updates",
+            "Work Done Summary"
+          ]);
+          actSheet.getRange(1, 1, 1, 11).setFontWeight("bold").setBackground("#121216").setFontColor("#FFFFFF");
+        }
+        var tzLogin = Session.getScriptTimeZone() || "Asia/Kolkata";
+        var loginNowStr = Utilities.formatDate(new Date(), tzLogin, "yyyy-MM-dd HH:mm:ss");
+        actSheet.appendRow([
+          curatorSessionId,
+          access.email,
+          access.role.toUpperCase(),
+          loginNowStr,
+          loginNowStr,
+          "0m 0s",
+          0,
+          0,
+          0,
+          0,
+          "Logged into Curator Portal"
+        ]);
+      } catch (logErr) {
+        Logger.log("Curator activity log warning: " + logErr.message);
+      }
+
       var props = PropertiesService.getScriptProperties();
       return ContentService.createTextOutput(JSON.stringify({
         status: "success",
         role: access.role,
         curatorEmail: access.email,
+        sessionId: curatorSessionId,
         submissions: submissions,
         curatorsList: curatorsList,
         webhooksConfigured: access.role === "main" ? {
@@ -166,6 +207,79 @@ function doPost(e) {
           newVoices: props.getProperty("NEWVOICES_WEBHOOK_URL") || NEWVOICES_WEBHOOK_URL || ""
         } : null
       })).setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // --------------------------------------------------------------------------
+    // ACTION 1A: LOG CURATOR SESSION DURATION & WORK DONE ("Curator Activity" Sheet)
+    // --------------------------------------------------------------------------
+    if (action === "logCuratorSession") {
+      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var access = verifyCuratorAccess(ss, payload, false);
+      if (!access.authorized) {
+        return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed" })).setMimeType(ContentService.MimeType.JSON);
+      }
+      var actSheet = ss.getSheetByName("Curator Activity");
+      if (!actSheet) {
+        actSheet = ss.insertSheet("Curator Activity");
+        actSheet.appendRow([
+          "Session ID",
+          "Curator Email",
+          "Role",
+          "Login Time",
+          "Last Active / Logout Time",
+          "Duration",
+          "Duration (Seconds)",
+          "Ratings Submitted",
+          "Notes Written",
+          "Status Updates",
+          "Work Done Summary"
+        ]);
+        actSheet.getRange(1, 1, 1, 11).setFontWeight("bold").setBackground("#121216").setFontColor("#FFFFFF");
+      }
+
+      var targetSessionId = payload.sessionId || "";
+      var durSec = Math.max(0, parseInt(payload.durationSeconds, 10) || 0);
+      var durFmt = Math.floor(durSec / 60) + "m " + (durSec % 60) + "s";
+      var ratingsCnt = parseInt(payload.ratingsCount, 10) || 0;
+      var notesCnt = parseInt(payload.notesCount, 10) || 0;
+      var statusCnt = parseInt(payload.statusUpdatesCount, 10) || 0;
+      var workSummary = payload.workSummary || "Viewing submissions";
+      var tzAct = Session.getScriptTimeZone() || "Asia/Kolkata";
+      var nowActStr = Utilities.formatDate(new Date(), tzAct, "yyyy-MM-dd HH:mm:ss");
+
+      var actData = actSheet.getDataRange().getValues();
+      var foundSessRow = -1;
+      for (var ar = 1; ar < actData.length; ar++) {
+        if (actData[ar][0] === targetSessionId) {
+          foundSessRow = ar + 1;
+          break;
+        }
+      }
+      if (foundSessRow !== -1) {
+        actSheet.getRange(foundSessRow, 5).setValue(nowActStr);
+        actSheet.getRange(foundSessRow, 6).setValue(durFmt);
+        actSheet.getRange(foundSessRow, 7).setValue(durSec);
+        actSheet.getRange(foundSessRow, 8).setValue(ratingsCnt);
+        actSheet.getRange(foundSessRow, 9).setValue(notesCnt);
+        actSheet.getRange(foundSessRow, 10).setValue(statusCnt);
+        actSheet.getRange(foundSessRow, 11).setValue(workSummary);
+      } else if (targetSessionId) {
+        actSheet.appendRow([
+          targetSessionId,
+          access.email,
+          access.role.toUpperCase(),
+          nowActStr,
+          nowActStr,
+          durFmt,
+          durSec,
+          ratingsCnt,
+          notesCnt,
+          statusCnt,
+          workSummary
+        ]);
+      }
+
+      return ContentService.createTextOutput(JSON.stringify({ status: "success" })).setMimeType(ContentService.MimeType.JSON);
     }
 
     // --------------------------------------------------------------------------

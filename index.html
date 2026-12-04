@@ -1156,6 +1156,66 @@
       animation: otpShake 0.35s ease;
     }
 
+    @keyframes artPriceGlow {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(168, 13, 24, 0.18), 0 0 12px rgba(255, 64, 85, 0.22);
+      }
+      50% {
+        box-shadow: 0 0 0 4px rgba(168, 13, 24, 0.32), 0 0 22px rgba(255, 64, 85, 0.42);
+      }
+    }
+
+    .art-price.art-price-glow {
+      border-color: var(--accent-red) !important;
+      animation: artPriceGlow 2s ease-in-out infinite;
+    }
+
+    .inline-next-artwork-card {
+      margin-top: 0.85rem;
+      padding: 0.95rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(168, 13, 24, 0.28);
+      background: rgba(168, 13, 24, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      animation: fadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    html:not(.light-mode) .inline-next-artwork-card {
+      background: rgba(255, 64, 85, 0.08);
+      border-color: rgba(255, 64, 85, 0.3);
+    }
+
+    .inline-next-artwork-kicker {
+      font-family: var(--font-heading);
+      font-size: 0.65rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 0.25rem;
+    }
+
+    .inline-next-artwork-title {
+      font-family: var(--font-heading);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.7rem;
+    }
+
+    .inline-next-artwork-actions {
+      display: flex;
+      gap: 0.55rem;
+      flex-wrap: wrap;
+    }
+
+    .inline-next-artwork-actions button {
+      padding: 0.48rem 0.9rem;
+      font-size: 0.7rem;
+      border-radius: 999px;
+    }
+
     .grant-breakdown-card {
       background: var(--bg-surface-solid);
       border: 1px solid var(--border-strong);
@@ -5009,6 +5069,16 @@
               </label>
               <input type="text" id="artPrice_{INDEX}" class="art-price" placeholder="e.g. ₹50,000 or $600 (Approximate estimated price)" style="margin-top: 0.25rem;">
             </div>
+
+            <!-- INLINE NEXT-ARTWORK PROMPT CARD -->
+            <div class="inline-next-artwork-card" style="display: none;">
+              <div class="inline-next-artwork-kicker">ENTRY COMPLETE</div>
+              <div class="inline-next-artwork-title">Would you like to add another artwork?</div>
+              <div class="inline-next-artwork-actions">
+                <button type="button" class="btn-primary inline-add-another-btn">+ YES, ADD ANOTHER ARTWORK</button>
+                <button type="button" class="btn-secondary inline-continue-step-btn">DONE / CONTINUE &rarr;</button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -6378,6 +6448,13 @@ cap.textContent = `${title || 'Untitled'} (${year || '2026'})`;
 });
 refreshArtworkGalleryGridMode(newCard);
 newCard.classList.remove('pastel-mint', 'pastel-lavender', 'pastel-amber', 'pastel-cyan');
+if (priceInput) {
+priceInput.classList.toggle('art-price-glow', Boolean(isComplete && !priceInput.value.trim()));
+}
+const inlineNextCard = newCard.querySelector('.inline-next-artwork-card');
+if (inlineNextCard) {
+inlineNextCard.style.display = isComplete ? 'block' : 'none';
+}
 if (isComplete) {
 const wasIncomplete = newCard.dataset.completed !== 'true';
 newCard.dataset.completed = 'true';
@@ -6390,12 +6467,6 @@ badgePill.style.background = 'rgba(52, 211, 153, 0.2)';
 badgePill.style.color = '#34d399';
 badgePill.innerHTML = '✓ Entry Complete';
 }
-if (!hasShownArtwork1Popup && !isRestoringDraft) {
-hasShownArtwork1Popup = true;
-setTimeout(() => {
-openModal('artworkNextModal');
-}, 400);
-}
 } else if (idx === 2) {
 newCard.classList.add('pastel-lavender');
 if (badgePill) {
@@ -6404,12 +6475,6 @@ badgePill.style.background = 'rgba(168, 85, 247, 0.2)';
 badgePill.style.color = '#c084fc';
 badgePill.innerHTML = '✓ Entry Complete';
 }
-if (!hasShownArtwork2Popup && !isRestoringDraft) {
-hasShownArtwork2Popup = true;
-setTimeout(() => {
-openModal('artwork2NextModal');
-}, 400);
-}
 } else if (idx === 3) {
 newCard.classList.add('pastel-amber');
 if (badgePill) {
@@ -6417,12 +6482,6 @@ badgePill.style.display = 'inline-flex';
 badgePill.style.background = 'rgba(245, 158, 11, 0.2)';
 badgePill.style.color = '#fbbf24';
 badgePill.innerHTML = '✓ Entry Complete';
-}
-if (!hasShownArtwork3Popup && !isRestoringDraft) {
-hasShownArtwork3Popup = true;
-setTimeout(() => {
-openModal('artwork3BulkModal');
-}, 400);
 }
 } else {
 newCard.classList.add('pastel-cyan');
@@ -6539,6 +6598,19 @@ saveDraft();
 });
 }
 });
+const inlineAddBtn = newCard.querySelector('.inline-add-another-btn');
+if (inlineAddBtn) {
+inlineAddBtn.addEventListener('click', () => {
+newCard.classList.add('collapsed');
+if (addArtworkBtn) addArtworkBtn.click();
+});
+}
+const inlineContBtn = newCard.querySelector('.inline-continue-step-btn');
+if (inlineContBtn) {
+inlineContBtn.addEventListener('click', () => {
+goToStep(3);
+});
+}
 updateArtworkNumbers();
 setupTooltipTouchSupport();
 }
@@ -7308,6 +7380,101 @@ let curatorSubmissions = [];
 let activeCuratorAuth = { email: '', phone: '', role: 'subordinate', isOtpVerifiedCurator: false };
 let assignedCuratorProfile = null;
 let curatorTeamList = [];
+let curatorSessionMetrics = {
+  sessionId: '',
+  loginAtMs: 0,
+  ratingsCount: 0,
+  notesCount: 0,
+  statusUpdatesCount: 0,
+  workItems: [],
+  heartbeatTimer: null
+};
+
+function startCuratorSessionTracking(serverSessionId) {
+  if (curatorSessionMetrics.heartbeatTimer) {
+    clearInterval(curatorSessionMetrics.heartbeatTimer);
+  }
+  curatorSessionMetrics = {
+    sessionId: serverSessionId || ('CSESS-' + Date.now() + '-' + Math.floor(1000 + Math.random() * 9000)),
+    loginAtMs: Date.now(),
+    ratingsCount: 0,
+    notesCount: 0,
+    statusUpdatesCount: 0,
+    workItems: ['Logged in'],
+    heartbeatTimer: null
+  };
+  syncCuratorSessionLog(false);
+  curatorSessionMetrics.heartbeatTimer = setInterval(() => {
+    const dashboard = document.getElementById('curatorDashboard');
+    if (dashboard && dashboard.style.display === 'block') {
+      syncCuratorSessionLog(false);
+    }
+  }, 45000);
+}
+
+function recordCuratorWorkItem(kind, description) {
+  if (!curatorSessionMetrics.sessionId) return;
+  if (kind === 'rating') curatorSessionMetrics.ratingsCount++;
+  if (kind === 'note') curatorSessionMetrics.notesCount++;
+  if (kind === 'status') curatorSessionMetrics.statusUpdatesCount++;
+  if (description) {
+    curatorSessionMetrics.workItems.push(description);
+    if (curatorSessionMetrics.workItems.length > 25) {
+      curatorSessionMetrics.workItems = curatorSessionMetrics.workItems.slice(-25);
+    }
+  }
+}
+
+async function syncCuratorSessionLog(useKeepalive) {
+  if (!curatorSessionMetrics.sessionId || !activeCuratorAuth.email) return;
+  const durSec = Math.max(0, Math.round((Date.now() - curatorSessionMetrics.loginAtMs) / 1000));
+  const summaryText = curatorSessionMetrics.workItems.join(' | ').slice(0, 480);
+
+  if (supabaseClient) {
+    try {
+      await supabaseClient.from('curator_sessions').upsert({
+        session_id: curatorSessionMetrics.sessionId,
+        curator_email: activeCuratorAuth.email,
+        role: activeCuratorAuth.role,
+        last_active_at: new Date().toISOString(),
+        duration_seconds: durSec,
+        ratings_count: curatorSessionMetrics.ratingsCount,
+        notes_count: curatorSessionMetrics.notesCount,
+        work_summary: summaryText
+      }, { onConflict: 'session_id' });
+    } catch (e) {}
+  }
+
+  if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+    const bodyStr = JSON.stringify({
+      action: 'logCuratorSession',
+      email: activeCuratorAuth.email,
+      phone: activeCuratorAuth.phone,
+      isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
+      sessionId: curatorSessionMetrics.sessionId,
+      durationSeconds: durSec,
+      ratingsCount: curatorSessionMetrics.ratingsCount,
+      notesCount: curatorSessionMetrics.notesCount,
+      statusUpdatesCount: curatorSessionMetrics.statusUpdatesCount,
+      workSummary: summaryText
+    });
+    try {
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: bodyStr,
+        keepalive: !!useKeepalive
+      }).catch(() => {});
+    } catch (e) {}
+  }
+}
+
+window.addEventListener('beforeunload', () => {
+  const dashboard = document.getElementById('curatorDashboard');
+  if (dashboard && dashboard.style.display === 'block') {
+    syncCuratorSessionLog(true);
+  }
+});
 
 async function checkAndEnableCuratorRole(verifiedEmail) {
 const btn = document.getElementById('curatorPortalSwitchBtn');
@@ -7410,6 +7577,7 @@ if (rmIn && data.webhooksConfigured.rivaniMain) rmIn.value = data.webhooksConfig
 if (nvIn && data.webhooksConfigured.newVoices) nvIn.value = data.webhooksConfigured.newVoices;
 }
 enterCuratorDashboardView();
+startCuratorSessionTracking(data.sessionId);
 showToast('Welcome, ' + (activeCuratorAuth.role === 'main' ? 'Main Curator' : 'Curator') + '! Loaded ' + curatorSubmissions.length + ' submissions.');
 } else if (data.status === 'auth_failed') {
 showToast('Authentication Failed: Invalid curator credentials.');
@@ -7479,6 +7647,7 @@ allEvaluations: []
 }
 await mergeSupabaseEvaluationsAndRoles();
 enterCuratorDashboardView();
+startCuratorSessionTracking('');
 showToast('Loaded Curator Portal (' + (activeCuratorAuth.role === 'main' ? 'Main Curator' : 'Curator') + ').');
 }
 
@@ -7902,12 +8071,20 @@ async function saveMyCuratorEvaluation(refId, ratingOpt, destOpt, notesOpt, reRe
 const sub = curatorSubmissions.find(s => s.refId === refId);
 if (!sub) return;
 if (!sub.myEvaluation) sub.myEvaluation = { curatorEmail: activeCuratorAuth.email, rating: 0, destination: 'undecided', notes: '' };
-if (ratingOpt !== undefined) sub.myEvaluation.rating = ratingOpt;
-if (destOpt !== undefined) sub.myEvaluation.destination = destOpt;
+if (ratingOpt !== undefined) {
+  sub.myEvaluation.rating = ratingOpt;
+  recordCuratorWorkItem('rating', refId + ': ' + ratingOpt + '/5');
+}
+if (destOpt !== undefined) {
+  sub.myEvaluation.destination = destOpt;
+  recordCuratorWorkItem('status', refId + ' -> ' + destOpt);
+}
 if (notesOpt !== undefined) {
 if (sub.myEvaluation.notes === notesOpt && ratingOpt === undefined && destOpt === undefined) return;
 sub.myEvaluation.notes = notesOpt;
+recordCuratorWorkItem('note', refId + ' note updated');
 }
+syncCuratorSessionLog(false);
 
 if (activeCuratorAuth.role === 'main') {
 if (!Array.isArray(sub.allEvaluations)) sub.allEvaluations = [];
@@ -8174,6 +8351,13 @@ container.textContent = 'Could not load private Drive files: ' + (err.message ||
 }
 }
 function logoutCurator() {
+if (curatorSessionMetrics.heartbeatTimer) {
+clearInterval(curatorSessionMetrics.heartbeatTimer);
+curatorSessionMetrics.heartbeatTimer = null;
+}
+recordCuratorWorkItem('', 'Logged out');
+syncCuratorSessionLog(true);
+curatorSessionMetrics.sessionId = '';
 curatorSubmissions = [];
 isOtpVerified = false;
 verifiedOtpEmail = '';
