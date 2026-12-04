@@ -4,6 +4,33 @@ var NEWVOICES_WEBHOOK_URL = "";
 var PUBLISH_WEBHOOK_SECRET = "rivani-opencall-2026";
 var MAIN_SPREADSHEET_ID = "1nM5k1CrdcSxh27CP-Qf8RxtqY-JfW2s7ReSGBK_CckY";
 
+function getOrCreateMasterSpreadsheet() {
+  var props = PropertiesService.getScriptProperties();
+  var cachedId = props.getProperty("AUTO_SPREADSHEET_ID");
+  if (cachedId) {
+    try {
+      return SpreadsheetApp.openById(cachedId);
+    } catch (e) {}
+  }
+  if (MAIN_SPREADSHEET_ID) {
+    try {
+      return SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+    } catch (e) {}
+  }
+  var sheetName = "Rivani Artist Connect — Master Database";
+  var existing = DriveApp.getFilesByName(sheetName);
+  var ss;
+  if (existing.hasNext()) {
+    ss = SpreadsheetApp.openById(existing.next().getId());
+  } else {
+    ss = SpreadsheetApp.create(sheetName);
+    var firstSheet = ss.getSheets()[0];
+    if (firstSheet) firstSheet.setName("Enrollments");
+  }
+  props.setProperty("AUTO_SPREADSHEET_ID", ss.getId());
+  return ss;
+}
+
 function verifyCuratorAccess(ss, payload, requireMain) {
   var cEmail = (payload.email || "").trim().toLowerCase();
   var cPhone = (payload.phone || "").trim().replace(/\D/g, '');
@@ -54,7 +81,7 @@ function doPost(e) {
     // ACTION 1: SECURE MULTI-CURATOR LOGIN & DATA FETCHING
     // --------------------------------------------------------------------------
     if (action === "curatorLogin") {
-      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var ss = getOrCreateMasterSpreadsheet();
       var access = verifyCuratorAccess(ss, payload, false);
       if (!access.authorized) {
         return ContentService.createTextOutput(JSON.stringify({
@@ -213,7 +240,7 @@ function doPost(e) {
     // ACTION 1A: LOG CURATOR SESSION DURATION & WORK DONE ("Curator Activity" Sheet)
     // --------------------------------------------------------------------------
     if (action === "logCuratorSession") {
-      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var ss = getOrCreateMasterSpreadsheet();
       var access = verifyCuratorAccess(ss, payload, false);
       if (!access.authorized) {
         return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed" })).setMimeType(ContentService.MimeType.JSON);
@@ -286,7 +313,7 @@ function doPost(e) {
     // ACTION 1B: SAVE PER-CURATOR EVALUATION (1-5 RATING, DESTINATION, NOTES)
     // --------------------------------------------------------------------------
     if (action === "saveCuratorEvaluation") {
-      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var ss = getOrCreateMasterSpreadsheet();
       var access = verifyCuratorAccess(ss, payload, false);
       if (!access.authorized) {
         return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed" })).setMimeType(ContentService.MimeType.JSON);
@@ -329,7 +356,7 @@ function doPost(e) {
     // ACTION 1C: MANAGE SUBORDINATE CURATOR ROLES (MAIN CURATOR ONLY)
     // --------------------------------------------------------------------------
     if (action === "manageCuratorRole") {
-      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var ss = getOrCreateMasterSpreadsheet();
       var access = verifyCuratorAccess(ss, payload, true);
       if (!access.authorized) {
         return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed", message: "Main Curator access required." })).setMimeType(ContentService.MimeType.JSON);
@@ -367,7 +394,7 @@ function doPost(e) {
     // ACTION 1D: SAVE WEBSITE WEBHOOK CONFIG (MAIN CURATOR ONLY)
     // --------------------------------------------------------------------------
     if (action === "saveWebhookConfig") {
-      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var ss = getOrCreateMasterSpreadsheet();
       var access = verifyCuratorAccess(ss, payload, true);
       if (!access.authorized) {
         return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed" })).setMimeType(ContentService.MimeType.JSON);
@@ -382,7 +409,7 @@ function doPost(e) {
     // ACTION 1E: PUBLISH ARTIST TO RIVANI MAIN OR NEWVOICES (MAIN CURATOR ONLY)
     // --------------------------------------------------------------------------
     if (action === "publishArtistToSite") {
-      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var ss = getOrCreateMasterSpreadsheet();
       var access = verifyCuratorAccess(ss, payload, true);
       if (!access.authorized) {
         return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed", message: "Only the Main Curator can publish to external websites." })).setMimeType(ContentService.MimeType.JSON);
@@ -456,7 +483,7 @@ function doPost(e) {
     // ACTION 2: UPDATE CURATOR REVIEW STATUS & NOTES (MAIN CURATOR ONLY)
     // --------------------------------------------------------------------------
     if (action === "updateCuratorReview") {
-      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var ss = getOrCreateMasterSpreadsheet();
       var access = verifyCuratorAccess(ss, payload, true);
       if (!access.authorized) {
         return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed" })).setMimeType(ContentService.MimeType.JSON);
@@ -486,7 +513,7 @@ function doPost(e) {
     // ACTION 2A: CURATOR-ONLY PRIVATE DRIVE FILE VIEWER
     // --------------------------------------------------------------------------
     if (action === "getCuratorFolderFiles") {
-      var ss = SpreadsheetApp.openById(MAIN_SPREADSHEET_ID);
+      var ss = getOrCreateMasterSpreadsheet();
       var access = verifyCuratorAccess(ss, payload, false);
       if (!access.authorized) {
         return ContentService.createTextOutput(JSON.stringify({ status: "auth_failed" })).setMimeType(ContentService.MimeType.JSON);
@@ -534,8 +561,7 @@ function doPost(e) {
       if (!leadEmail && !leadPhone) {
         return ContentService.createTextOutput(JSON.stringify({ status: "ignored" })).setMimeType(ContentService.MimeType.JSON);
       }
-      var SPREADSHEET_ID = "1nM5k1CrdcSxh27CP-Qf8RxtqY-JfW2s7ReSGBK_CckY";
-      var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+      var ss = getOrCreateMasterSpreadsheet();
       var leadSheet = ss.getSheetByName("Leads");
       if (!leadSheet) {
         leadSheet = ss.insertSheet("Leads");
@@ -726,8 +752,7 @@ function doPost(e) {
     var artworksSummaryText = artworkSummaryList.length > 0 ? artworkSummaryList.join("\n\n") : (hasBulkUploaded ? "Uploaded via Bulk Archive / Cloud Link" : "No individual artwork logged");
 
     // 2. Setup Comprehensive Google Sheet Logging
-    var SPREADSHEET_ID = "1nM5k1CrdcSxh27CP-Qf8RxtqY-JfW2s7ReSGBK_CckY";
-    var ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+    var ss = getOrCreateMasterSpreadsheet();
     var sheet = ss.getSheetByName("Enrollments");
     if (!sheet) {
       sheet = ss.getSheets()[0];

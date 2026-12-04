@@ -4005,43 +4005,51 @@
           </div>
 
           <!-- Section 2: Bulk Archive Upload Target Anchor -->
-          <div id="bulkSectionAnchor" class="field-group" style="position: relative; scroll-margin-top: 20px; background: var(--bg-secondary); padding: 1.5rem; border: 1px solid var(--border-subtle); margin-top: 2rem;">
-            <div id="bulkRedArrow" class="red-pointer-arrow" style="display: none; align-items: center; gap: 0.6rem; background: var(--accent-red); color: #ffffff; padding: 0.6rem 1.1rem; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem;">
+          <div id="bulkSectionAnchor" class="field-group" style="position: relative; scroll-margin-top: 20px; background: var(--bg-secondary); padding: 1.75rem; border: 1px solid rgba(128, 128, 128, 0.24); border-radius: 18px; margin-top: 2.25rem; box-shadow: 0 14px 36px rgba(0, 0, 0, 0.06);">
+            <div id="bulkRedArrow" class="red-pointer-arrow" style="display: none; align-items: center; gap: 0.6rem; background: var(--accent-red); color: #ffffff; padding: 0.6rem 1.1rem; border-radius: 10px; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1rem;">
               <span>02 / UPLOAD YOUR BULK PORTFOLIO FOLDER OR ZIP FILE BELOW</span>
             </div>
 
-            <label style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
-              <span style="font-weight: 700; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.06em;">BULK PORTFOLIO ARCHIVE / FOLDER UPLOAD</span>
-              <span style="color: var(--text-muted); font-size: 0.75rem;">(Optional alternative to individual entries)</span>
-            </label>
-            <div style="margin: 0.65rem 0 0.85rem; padding: 0.75rem 1rem; border-radius: 10px; border-left: 3px solid var(--accent-red); background: rgba(168, 13, 24, 0.06); font-size: 0.82rem; color: var(--text-primary); line-height: 1.55;">
-              <strong>PRICE REMINDER:</strong> Please ensure your artworks have their <strong>prices clearly mentioned</strong> on them, or include a <strong>separate price list</strong> inside your bulk upload.
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 0.9rem;">
+              <div>
+                <span style="display: inline-block; font-family: var(--font-heading); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-red); background: rgba(168, 13, 24, 0.08); border: 1px solid rgba(168, 13, 24, 0.2); padding: 0.22rem 0.65rem; border-radius: 999px; margin-bottom: 0.45rem;">ALTERNATIVE UPLOAD</span>
+                <div style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 700; color: var(--text-primary); text-transform: uppercase; letter-spacing: 0.04em;">
+                  BULK PORTFOLIO ARCHIVE / FOLDER UPLOAD
+                </div>
+              </div>
+              <span style="color: var(--text-muted); font-size: 0.75rem; padding-top: 0.25rem;">(Optional alternative to individual entries)</span>
             </div>
-            <div class="file-dropzone" id="bulkZipDropzone" style="position: relative; padding: 1.75rem 1rem;">
+
+            <div style="margin: 0 0 1rem; padding: 0.85rem 1.1rem; border-radius: 12px; border: 1px solid rgba(168, 13, 24, 0.25); background: rgba(168, 13, 24, 0.06); font-size: 0.83rem; color: var(--text-primary); line-height: 1.55; display: flex; align-items: flex-start; gap: 0.65rem;">
+              <span style="display: inline-block; flex-shrink: 0; background: var(--accent-red); color: #FFFFFF; font-family: var(--font-heading); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.22rem 0.55rem; border-radius: 999px; margin-top: 0.1rem;">PRICE REMINDER</span>
+              <span>Please ensure your artworks have their <strong>prices clearly mentioned</strong> on them, or include a <strong>separate price list</strong> inside your bulk upload.</span>
+            </div>
+
+            <div class="file-dropzone" id="bulkZipDropzone" style="position: relative; padding: 2rem 1.25rem; border-radius: 14px; border: 1.5px dashed rgba(128, 128, 128, 0.35); background: rgba(128, 128, 128, 0.04);">
               <svg class="dropzone-icon" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/><line x1="12" y1="11" x2="12" y2="17"/><polyline points="9 14 12 11 15 14"/></svg>
-              <div class="dropzone-text"><strong>Drag &amp; Drop Multiple Images, PDF Portfolio or Archive (.zip, .pdf, .rar)</strong></div>
-              <div class="dropzone-hint" style="display: flex; gap: 0.6rem; margin-top: 0.75rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 5;">
-                <button type="button" class="btn-text-link" id="triggerFileBtn" style="background: var(--bg-surface-solid); border: 1px solid var(--border-strong); padding: 0.55rem 1.15rem; color: var(--text-primary); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">SELECT FILES / ARCHIVE (.ZIP, .PDF)</button>
-                <button type="button" class="btn-text-link" id="triggerFolderBtn" style="background: var(--bg-surface-solid); border: 1px solid var(--border-strong); padding: 0.55rem 1.15rem; color: var(--text-primary); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">SELECT ENTIRE FOLDER</button>
+              <div class="dropzone-text" style="font-size: 0.92rem;"><strong>Drag &amp; Drop Multiple Images, PDF Portfolio or Archive (.zip, .pdf, .rar)</strong></div>
+              <div class="dropzone-hint" style="display: flex; gap: 0.65rem; margin-top: 0.9rem; justify-content: center; flex-wrap: wrap; position: relative; z-index: 5;">
+                <button type="button" class="btn-text-link" id="triggerFileBtn" style="background: var(--text-primary); border: 1px solid var(--text-primary); border-radius: 999px; padding: 0.62rem 1.3rem; color: var(--bg-main); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">SELECT FILES / ARCHIVE (.ZIP, .PDF)</button>
+                <button type="button" class="btn-text-link" id="triggerFolderBtn" style="background: var(--bg-surface-solid); border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 999px; padding: 0.62rem 1.3rem; color: var(--text-primary); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">SELECT ENTIRE FOLDER</button>
               </div>
               <input type="file" id="bulkZipFile" data-dropzone="bulkZipDropzone" multiple accept="image/*,.pdf,.zip,.rar,.tar" style="display: none;">
               <input type="file" id="bulkFolderFile" webkitdirectory directory multiple style="display: none;">
             </div>
-            <div class="file-preview-badge" id="bulkZipBadge">
+            <div class="file-preview-badge" id="bulkZipBadge" style="border-radius: 10px; margin-top: 0.75rem;">
               <span class="file-name">portfolio_archive</span>
               <button type="button" class="btn-text-link remove-file-btn" data-target="bulkZipFile" style="color:var(--accent-danger)">&times;</button>
             </div>
 
-            <div id="cloudLinkContainer" class="field-group" style="display: block; margin-top: 1.25rem; background: var(--bg-secondary); padding: 1rem; border: 1px dashed var(--border-strong);">
-              <label for="cloudLinkInput" style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; display: block; text-transform: uppercase; font-size: 0.75rem;">
+            <div id="cloudLinkContainer" class="field-group" style="display: block; margin-top: 1.25rem; background: rgba(128, 128, 128, 0.04); padding: 1.15rem 1.25rem; border: 1px solid rgba(128, 128, 128, 0.22); border-radius: 14px;">
+              <label for="cloudLinkInput" style="font-weight: 700; color: var(--text-primary); margin-bottom: 0.5rem; display: block; text-transform: uppercase; font-size: 0.72rem; letter-spacing: 0.08em;">
                 OR PASTE GOOGLE DRIVE / DROPBOX / PORTFOLIO LINK:
               </label>
               <input type="url" id="cloudLinkInput" placeholder="https://drive.google.com/drive/folders/..." style="width: 100%;">
-              <span style="font-size: 0.775rem; color: var(--text-muted); display: block; margin-top: 0.4rem;">Optional: share a cloud folder link instead of uploading files directly.</span>
+              <span style="font-size: 0.775rem; color: var(--text-muted); display: block; margin-top: 0.45rem;">Optional: share a cloud folder link instead of uploading files directly.</span>
             </div>
           </div>
 
-          <div style="margin-top: 1.5rem; padding: 0.95rem 1.25rem; background: var(--bg-secondary); border-left: 3px solid var(--accent-red); font-size: 0.85rem; color: var(--text-secondary); line-height: 1.55;">
+          <div style="margin-top: 1.5rem; padding: 1rem 1.25rem; background: var(--bg-secondary); border: 1px solid rgba(128, 128, 128, 0.2); border-left: 3px solid var(--accent-red); border-radius: 12px; font-size: 0.85rem; color: var(--text-secondary); line-height: 1.55;">
             <strong>CURATORIAL RECOMMENDATION:</strong> Submitting 5 or more artworks with detailed images gives our curators a comprehensive view of your artistic practice and strengthens your evaluation.
           </div>
 
@@ -5209,7 +5217,7 @@
   <!-- JAVASCRIPT LOGIC -->
   <script>
 // Google Apps Script Web App Endpoint (replace with your published /exec URL)
-const APPS_SCRIPT_URL = "";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxw8CTfqSVpLoFs3F_09o0oUo3D_-XsvJioFtqRSsqxuUbJ-0I-hUBoVa9qy-RxXvj1/exec";
 // Supabase Project Credentials (replace with your Supabase URL and public anon key)
 const SUPABASE_URL = "https://ayuycqyrzywvldkjjled.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_uSoP7CpsgxRf6KmRAMgS_A_t-7NcY6F";
