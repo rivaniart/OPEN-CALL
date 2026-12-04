@@ -1,4 +1,4 @@
--- Rivani Artist Connect: Supabase Schema & Policies
+-- Rivani Artist Connect: Hardened Supabase Schema & Strict RLS Policies
 -- Paste and run this in your Supabase Dashboard -> SQL Editor
 
 -- 1. Leads Table (Captures Email + Phone even if application is incomplete)
@@ -36,28 +36,6 @@ create table if not exists public.artist_activity_logs (
   snapshot_json jsonb default '{}'::jsonb,
   created_at timestamptz default now()
 );
-
--- Enable Row Level Security (RLS)
-alter table public.artist_leads enable row level security;
-alter table public.artist_applications enable row level security;
-alter table public.artist_activity_logs enable row level security;
-
--- Public Portal Policies (Allows anonymous/authenticated portal inserts & upserts)
-drop policy if exists "Allow portal upsert leads" on public.artist_leads;
-create policy "Allow portal upsert leads" on public.artist_leads
-  for all to anon, authenticated using (true) with check (true);
-
-drop policy if exists "Allow portal upsert applications" on public.artist_applications;
-create policy "Allow portal upsert applications" on public.artist_applications
-  for all to anon, authenticated using (true) with check (true);
-
-drop policy if exists "Allow portal insert logs" on public.artist_activity_logs;
-create policy "Allow portal insert logs" on public.artist_activity_logs
-  for insert to anon, authenticated with check (true);
-
-drop policy if exists "Allow authenticated read own logs" on public.artist_activity_logs;
-create policy "Allow authenticated read own logs" on public.artist_activity_logs
-  for select to authenticated using (auth.jwt() ->> 'email' = email);
 
 -- 4. Curator Roles Table (Main Curator assigns Subordinate Curators by email)
 create table if not exists public.curator_roles (
@@ -97,22 +75,6 @@ create table if not exists public.site_publications (
   published_at timestamptz default now()
 );
 
-alter table public.curator_roles enable row level security;
-alter table public.curator_evaluations enable row level security;
-alter table public.site_publications enable row level security;
-
-drop policy if exists "Allow portal manage curator_roles" on public.curator_roles;
-create policy "Allow portal manage curator_roles" on public.curator_roles
-  for all to anon, authenticated using (true) with check (true);
-
-drop policy if exists "Allow portal manage curator_evaluations" on public.curator_evaluations;
-create policy "Allow portal manage curator_evaluations" on public.curator_evaluations
-  for all to anon, authenticated using (true) with check (true);
-
-drop policy if exists "Allow portal manage site_publications" on public.site_publications;
-create policy "Allow portal manage site_publications" on public.site_publications
-  for all to anon, authenticated using (true) with check (true);
-
 -- 7. Curator Sessions & Work Done Log
 create table if not exists public.curator_sessions (
   session_id text primary key,
@@ -126,8 +88,101 @@ create table if not exists public.curator_sessions (
   work_summary text default ''
 );
 
+-- Enable Row Level Security (RLS) on ALL tables
+alter table public.artist_leads enable row level security;
+alter table public.artist_applications enable row level security;
+alter table public.artist_activity_logs enable row level security;
+alter table public.curator_roles enable row level security;
+alter table public.curator_evaluations enable row level security;
+alter table public.site_publications enable row level security;
 alter table public.curator_sessions enable row level security;
 
+-- Drop any legacy permissive policies
+drop policy if exists "Allow portal upsert leads" on public.artist_leads;
+drop policy if exists "Allow portal upsert applications" on public.artist_applications;
+drop policy if exists "Allow portal insert logs" on public.artist_activity_logs;
+drop policy if exists "Allow authenticated read own logs" on public.artist_activity_logs;
+drop policy if exists "Allow portal manage curator_roles" on public.curator_roles;
+drop policy if exists "Allow portal manage curator_evaluations" on public.curator_evaluations;
+drop policy if exists "Allow portal manage site_publications" on public.site_publications;
 drop policy if exists "Allow portal manage curator_sessions" on public.curator_sessions;
-create policy "Allow portal manage curator_sessions" on public.curator_sessions
-  for all to anon, authenticated using (true) with check (true);
+
+-- STRICT POLICIES:
+-- Leads: Anonymous gate can insert/upsert lead; only owner (after OTP) or Main Curator can read
+create policy "Leads insert anon" on public.artist_leads
+  for insert to anon, authenticated with check (email <> '' and phone <> '');
+create policy "Leads read own or main" on public.artist_leads
+  for select to authenticated using (
+    (auth.jwt() ->> 'email') = email or (auth.jwt() ->> 'email') = 'curator@rivaniart.com'
+  );
+create policy "Leads update own" on public.artist_leads
+  for update to authenticated using ((auth.jwt() ->> 'email') = email)
+  with check ((auth.jwt() ->> 'email') = email);
+
+-- Applications: Only authenticated owner or active curator can read; only owner can write
+create policy "Apps read own or curator" on public.artist_applications
+  for select to authenticated using (
+    (auth.jwt() ->> 'email') = email
+    or (auth.jwt() ->> 'email') = 'curator@rivaniart.com'
+    or exists (
+      select 1 from public.curator_roles cr
+      where cr.email = (auth.jwt() ->> 'email') and cr.active = true
+    )
+  );
+create policy "Apps insert own" on public.artist_applications
+  for insert to authenticated with check ((auth.jwt() ->> 'email') = email);
+create policy "Apps update own" on public.artist_applications
+  for update to authenticated using ((auth.jwt() ->> 'email') = email)
+  with check ((auth.jwt() ->> 'email') = email);
+
+-- Activity Logs: Authenticated user inserts & reads own; Main Curator reads all
+create policy "Logs insert own" on public.artist_activity_logs
+  for insert to authenticated with check ((auth.jwt() ->> 'email') = email);
+create policy "Logs read own or main" on public.artist_activity_logs
+  for select to authenticated using (
+    (auth.jwt() ->> 'email') = email or (auth.jwt() ->> 'email') = 'curator@rivaniart.com'
+  );
+
+-- Curator Roles: Users can only read their own role; ONLY Main Curator can manage roles
+create policy "Roles read own or main" on public.curator_roles
+  for select to authenticated using (
+    (auth.jwt() ->> 'email') = email or (auth.jwt() ->> 'email') = 'curator@rivaniart.com'
+  );
+create policy "Roles manage main only" on public.curator_roles
+  for all to authenticated
+  using ((auth.jwt() ->> 'email') = 'curator@rivaniart.com')
+  with check ((auth.jwt() ->> 'email') = 'curator@rivaniart.com');
+
+-- Curator Evaluations: Subordinates ONLY read/write their own; Main Curator reads all
+create policy "Evals read own or main" on public.curator_evaluations
+  for select to authenticated using (
+    (auth.jwt() ->> 'email') = curator_email or (auth.jwt() ->> 'email') = 'curator@rivaniart.com'
+  );
+create policy "Evals write own active curator" on public.curator_evaluations
+  for insert to authenticated with check (
+    (auth.jwt() ->> 'email') = curator_email
+    and exists (
+      select 1 from public.curator_roles cr
+      where cr.email = (auth.jwt() ->> 'email') and cr.active = true
+    )
+  );
+create policy "Evals update own active curator" on public.curator_evaluations
+  for update to authenticated using ((auth.jwt() ->> 'email') = curator_email)
+  with check ((auth.jwt() ->> 'email') = curator_email);
+
+-- Site Publications: Strictly Main Curator only
+create policy "Publications main only" on public.site_publications
+  for all to authenticated
+  using ((auth.jwt() ->> 'email') = 'curator@rivaniart.com')
+  with check ((auth.jwt() ->> 'email') = 'curator@rivaniart.com');
+
+-- Curator Sessions: Curators write own; Main Curator reads all
+create policy "Sessions read own or main" on public.curator_sessions
+  for select to authenticated using (
+    (auth.jwt() ->> 'email') = curator_email or (auth.jwt() ->> 'email') = 'curator@rivaniart.com'
+  );
+create policy "Sessions insert own" on public.curator_sessions
+  for insert to authenticated with check ((auth.jwt() ->> 'email') = curator_email);
+create policy "Sessions update own" on public.curator_sessions
+  for update to authenticated using ((auth.jwt() ->> 'email') = curator_email)
+  with check ((auth.jwt() ->> 'email') = curator_email);

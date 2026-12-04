@@ -3580,7 +3580,7 @@
   <div id="landingGate" class="landing-gate-overlay">
     <!-- Top Micro Navigation Bar -->
     <div class="brutalist-topbar">
-      <span>OPEN CALL 2026, EDITION 01</span>
+      <span>OPEN CALL <span class="dynamic-year">2026</span>, EDITION 01</span>
       <div class="brutalist-topbar-links">
         <button type="button" onclick="openModal('aboutModal')">ABOUT</button>
         <button type="button" onclick="openModal('termsModal')">TERMS</button>
@@ -3707,7 +3707,7 @@
     
     <!-- HEADER -->
     <div class="portal-topbar">
-      <span>OPEN CALL 2026, ARTIST ENROLMENT PORTAL</span>
+      <span>OPEN CALL <span class="dynamic-year">2026</span>, ARTIST ENROLMENT PORTAL</span>
       <div class="portal-topbar-nav">
         <button type="button" id="curatorPortalSwitchBtn" style="display: none; color: var(--accent-red); font-weight: 700;" onclick="openAssignedCuratorPortal()">CURATOR PORTAL &rarr;</button>
         <button type="button" onclick="goToStep(0)">HOME</button>
@@ -4511,7 +4511,7 @@
       </div>
 
       <div class="copyright-text" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; width: 100%;">
-        <span>&copy; 2026 Rivani Artist Open Call & Grant. Based in Mumbai, India. All rights reserved.</span>
+        <span>&copy; <span class="dynamic-year">2026</span> Rivani Artist Open Call & Grant. Based in Mumbai, India. All rights reserved.</span>
         <span>Designed by whyarestudios</span>
       </div>
     </footer>
@@ -4633,92 +4633,6 @@
           </button>
           <button type="button" id="confirmFinalSubmitBtn" class="btn-primary" style="flex: 1; min-width: 140px; justify-content: center;">
             Submit Application &rarr;
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- SOFT POPUP MODAL FOR ARTWORK #1 COMPLETE -->
-  <div id="artworkNextModal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 520px; text-align: center;">
-      <div class="modal-header" style="justify-content: center; border-bottom: none; padding-bottom: 0.5rem;">
-        <div style="width: 56px; height: 56px; background: rgba(52, 211, 153, 0.12); border: 1px solid var(--accent-success); color: var(--accent-success); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0.5rem auto 0;">
-          ✓
-        </div>
-      </div>
-      <div class="modal-body" style="padding-top: 0;">
-        <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--text-primary); margin-bottom: 0.4rem;">Artwork #1 Complete!</h3>
-        <p style="font-size: 0.925rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
-          Your first artwork entry has been saved with a pastel green indicator.
-        </p>
-
-        <div style="background: var(--bg-secondary); border-left: 3px solid var(--accent-red); padding: 1rem 1.15rem; margin-bottom: 1.5rem; text-align: left;">
-          <p style="font-size: 0.825rem; color: var(--text-primary); line-height: 1.5; margin: 0;">
-            <strong>CURATORIAL RECOMMENDATION:</strong> Artists are strongly encouraged to submit <strong>5 or more artwork entries</strong>. Presenting a cohesive body of work gives our selection committee a richer understanding of your practice and significantly improves your chance of selection!
-          </p>
-        </div>
-
-        <button type="button" class="btn-accent-green" onclick="closeModal('artworkNextModal'); triggerAddArtwork2();" style="margin-bottom: 0; width: 100%; justify-content: center;">
-          + Upload Artwork #2 Now &rarr;
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SOFT POPUP MODAL FOR ARTWORK #2 COMPLETE -->
-  <div id="artwork2NextModal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 520px; text-align: center;">
-      <div class="modal-header" style="justify-content: center; border-bottom: none; padding-bottom: 0.5rem;">
-        <div style="width: 56px; height: 56px; background: rgba(168, 85, 247, 0.12); border: 1px solid #c084fc; color: #c084fc; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem; margin: 0.5rem auto 0;">
-          ✓
-        </div>
-      </div>
-      <div class="modal-body" style="padding-top: 0;">
-        <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--text-primary); margin-bottom: 0.4rem;">Artwork #2 Complete!</h3>
-        <p style="font-size: 0.925rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
-          Awesome! Your second artwork entry is saved with a lavender indicator.
-        </p>
-
-        <div style="background: var(--bg-secondary); border-left: 3px solid var(--accent-red); padding: 1rem 1.15rem; margin-bottom: 1.5rem; text-align: left;">
-          <p style="font-size: 0.825rem; color: var(--text-primary); line-height: 1.5; margin: 0;">
-            <strong>CURATORIAL RECOMMENDATION:</strong> Artists are strongly encouraged to submit <strong>5 or more artwork entries</strong>. Presenting a cohesive body of work gives our selection committee a richer understanding of your practice and significantly improves your chance of selection!
-          </p>
-        </div>
-
-        <button type="button" class="btn-accent-green" onclick="closeModal('artwork2NextModal'); triggerAddArtwork3();" style="margin-bottom: 0; width: 100%; justify-content: center;">
-          + Upload Artwork #3 Now &rarr;
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <!-- SOFT POPUP MODAL FOR ARTWORK #3 COMPLETE & BULK ARCHIVE OPTION -->
-  <div id="artwork3BulkModal" class="modal-overlay">
-    <div class="modal-card" style="max-width: 520px; text-align: center;">
-      <div class="modal-header" style="justify-content: center; border-bottom: none; padding-bottom: 0.5rem;">
-        <div style="width: 52px; height: 52px; background: var(--accent-red); border: 1px solid var(--accent-red); color: #FFFFFF; display: flex; align-items: center; justify-content: center; font-family: var(--font-heading); font-weight: 800; font-size: 1.1rem; margin: 0.5rem auto 0;">
-          03
-        </div>
-      </div>
-      <div class="modal-body" style="padding-top: 0;">
-        <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--text-primary); margin-bottom: 0.4rem; text-transform: uppercase;">Artwork Saved</h3>
-        <p style="font-size: 0.925rem; color: var(--text-secondary); margin-bottom: 1.25rem;">
-          Artists are strongly encouraged to submit <strong>5 or more artwork entries</strong>. Presenting a cohesive body of work significantly improves your chance of winning!
-        </p>
-
-        <div style="background: var(--bg-secondary); border-left: 3px solid var(--accent-red); padding: 1rem 1.15rem; margin-bottom: 1.5rem; text-align: left;">
-          <p style="font-size: 0.825rem; color: var(--text-primary); line-height: 1.5; margin: 0;">
-            <strong>WANT TO SUBMIT EVEN MORE?</strong> You can continue adding individual artwork cards or use the <strong>Bulk Portfolio Archive</strong> upload box below to attach a full portfolio folder containing all your works at once!
-          </p>
-        </div>
-
-        <div style="display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border-subtle); margin-top: 1rem;">
-          <button type="button" class="panel-light" onclick="closeModal('artwork3BulkModal'); triggerAddArtworkMore();" style="padding: 1.15rem 1rem; border: none; border-right: 1px solid var(--border-subtle); font-family: var(--font-heading); font-size: 0.775rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-align: center;">
-            + ADD ANOTHER CARD
-          </button>
-          <button type="button" class="panel-dark" onclick="closeModal('artwork3BulkModal'); scrollToBulkZip();" style="padding: 1.15rem 1rem; border: none; font-family: var(--font-heading); font-size: 0.775rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer; text-align: center; color: #FF4055;">
-            BULK ARCHIVE UPLOAD &rarr;
           </button>
         </div>
       </div>
@@ -4915,7 +4829,7 @@
   <div id="termsModal" class="modal-overlay">
     <div class="modal-card" style="max-width: 820px;">
       <div class="modal-header">
-        <div class="modal-title">Rivani Artist Open Call & Grant 2026: Terms & Conditions</div>
+        <div class="modal-title">Rivani Artist Open Call & Grant <span class="dynamic-year">2026</span>: Terms & Conditions</div>
         <div class="modal-header-actions">
           <div class="lang-switcher-wrap notranslate" translate="no">
             <button type="button" class="lang-switcher-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleLangMenu(this)" title="Change website language">
@@ -5069,7 +4983,7 @@
   <div id="privacyModal" class="modal-overlay">
     <div class="modal-card" style="max-width: 820px;">
       <div class="modal-header">
-        <div class="modal-title">Rivani Artist Open Call & Grant 2026: Privacy Policy & Disclaimer</div>
+        <div class="modal-title">Rivani Artist Open Call & Grant <span class="dynamic-year">2026</span>: Privacy Policy & Disclaimer</div>
         <div class="modal-header-actions">
           <div class="lang-switcher-wrap notranslate" translate="no">
             <button type="button" class="lang-switcher-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleLangMenu(this)" title="Change website language">
@@ -5332,6 +5246,97 @@
     </div>
   </div>
 
+  <!-- POST-STEP-1 OPTIONAL OTP REMINDER MODAL -->
+  <div id="postStep1OtpModal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 480px; border-radius: 18px; overflow: hidden;">
+      <div class="modal-header">
+        <div class="modal-title" style="font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Save &amp; Unlock Anytime Login</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('postStep1OtpModal')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem 1.65rem;">
+        <p id="postStep1OtpText" style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 1rem 0;">
+          Verify your email with a one-time code so your application is saved on our servers and you can log back in anytime using the same email ID to add more images or make updates.
+        </p>
+        <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
+          <input type="text" id="step1OtpInput" class="landing-otp-input" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="ENTER OTP">
+          <button type="button" id="step1SendOtpBtn" class="btn-secondary" style="padding: 0.55rem 0.9rem; font-size: 0.72rem; white-space: nowrap;">SEND / RESEND</button>
+        </div>
+        <div id="step1OtpStatus" style="font-size: 0.76rem; font-weight: 600; min-height: 1.1rem; color: var(--accent-red); margin-bottom: 1rem;"></div>
+        <div style="display: flex; gap: 0.6rem; flex-direction: column;">
+          <button type="button" id="step1VerifyOtpBtn" class="btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.76rem;">VERIFY &amp; CONTINUE TO PORTFOLIO &rarr;</button>
+          <button type="button" id="step1SkipOtpBtn" class="btn-secondary" style="width: 100%; padding: 0.68rem; font-size: 0.74rem;">CONTINUE WITHOUT OTP FOR NOW &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CURATOR PRE-PUBLISH CHECK MODAL -->
+  <div id="prePublishModal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 640px; border-radius: 18px; overflow: hidden;">
+      <div class="modal-header">
+        <div class="modal-title" id="prePublishTitle" style="font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Pre-Publish Review</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('prePublishModal')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem 1.75rem;">
+        <div id="prePublishConsensus" style="font-size: 0.8rem; color: var(--text-secondary); background: var(--bg-input); padding: 0.75rem 1rem; border-radius: 10px; border-left: 3px solid var(--accent-red); margin-bottom: 1rem;"></div>
+        <div class="grid-2" style="margin-bottom: 0.75rem;">
+          <div class="field-group">
+            <label>Artist Name</label>
+            <input type="text" id="prePubArtistName">
+          </div>
+          <div class="field-group">
+            <label>Primary Genre</label>
+            <input type="text" id="prePubGenre">
+          </div>
+        </div>
+        <div class="field-group" style="margin-bottom: 0.75rem;">
+          <label>Artist Statement</label>
+          <textarea id="prePubStatement" style="min-height: 75px;"></textarea>
+        </div>
+        <div class="field-group" style="margin-bottom: 1.15rem;">
+          <label>Artworks, Prices &amp; Audio Summary</label>
+          <textarea id="prePubArtworks" style="min-height: 95px;"></textarea>
+        </div>
+        <div style="display: flex; gap: 0.65rem; justify-content: flex-end;">
+          <button type="button" class="btn-secondary" onclick="closeModal('prePublishModal')">Cancel</button>
+          <button type="button" id="confirmPublishLiveBtn" class="btn-primary">CONFIRM &amp; PUSH LIVE &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN CURATOR DIRECT EMAIL COMPOSER MODAL -->
+  <div id="curatorEmailModal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 600px; border-radius: 18px; overflow: hidden;">
+      <div class="modal-header">
+        <div class="modal-title" style="font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Email Artist Directly</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('curatorEmailModal')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem 1.75rem;">
+        <div class="field-group" style="margin-bottom: 0.75rem;">
+          <label>To (Artist Email)</label>
+          <input type="email" id="curatorEmailTo" readonly>
+        </div>
+        <div class="field-group" style="margin-bottom: 0.75rem;">
+          <label>Subject</label>
+          <input type="text" id="curatorEmailSubject">
+        </div>
+        <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
+          <button type="button" class="btn-secondary" onclick="applyCuratorEmailPreset('missing')" style="padding: 0.32rem 0.7rem; font-size: 0.68rem; border-radius: 999px;">Preset: Request Missing Info / Prices</button>
+          <button type="button" class="btn-secondary" onclick="applyCuratorEmailPreset('selected_audio')" style="padding: 0.32rem 0.7rem; font-size: 0.68rem; border-radius: 999px;">Preset: Selected — Request 15s/30s Audio &amp; Photos</button>
+        </div>
+        <div class="field-group" style="margin-bottom: 1.15rem;">
+          <label>Message</label>
+          <textarea id="curatorEmailBody" style="min-height: 150px;"></textarea>
+        </div>
+        <div style="display: flex; gap: 0.65rem; justify-content: flex-end;">
+          <button type="button" class="btn-secondary" onclick="closeModal('curatorEmailModal')">Cancel</button>
+          <button type="button" id="sendCuratorEmailBtn" class="btn-primary">SEND EMAIL &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PRIVACY & COOKIES (INDIA DPDPA 2023) CONSENT POPUP -->
   <div id="dpdpaConsentBanner" class="dpdpa-banner" role="dialog" aria-live="polite" aria-label="Privacy and Cookies Notice">
     <div class="dpdpa-kicker">Privacy &amp; Cookies (India DPDPA 2023)</div>
@@ -5352,6 +5357,18 @@
 
   <!-- JAVASCRIPT LOGIC -->
   <script>
+const CURRENT_YEAR = new Date().getFullYear();
+document.title = `Rivani Artist Open Call & Grant ${CURRENT_YEAR}`;
+document.querySelectorAll('.dynamic-year').forEach(el => { el.textContent = CURRENT_YEAR; });
+const birthDateInputInit = document.getElementById('birthDate');
+if (birthDateInputInit) {
+  birthDateInputInit.max = String(CURRENT_YEAR);
+  birthDateInputInit.placeholder = String(CURRENT_YEAR);
+  if (!birthDateInputInit.value || birthDateInputInit.value === '2026') {
+    birthDateInputInit.value = String(CURRENT_YEAR);
+  }
+}
+
 // Google Apps Script Web App Endpoint (replace with your published /exec URL)
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxw8CTfqSVpLoFs3F_09o0oUo3D_-XsvJioFtqRSsqxuUbJ-0I-hUBoVa9qy-RxXvj1/exec";
 // Supabase Project Credentials (replace with your Supabase URL and public anon key)
@@ -5828,6 +5845,7 @@ console.warn('Supabase activity log warning:', e);
 
 let _autoOtpTimer = null;
 let _lastAutoOtpEmail = '';
+let _otpCooldownUntil = 0;
 let _otpVerifyTimer = null;
 let _isVerifyingOtp = false;
 
@@ -5840,11 +5858,18 @@ const emailClean = (emailVal || '').trim().toLowerCase();
 const phoneClean = (phoneVal || '').trim();
 if (!emailClean || !phoneClean) return;
 if (!isResend && _lastAutoOtpEmail === emailClean) return;
+const nowMs = Date.now();
+if (nowMs < _otpCooldownUntil) {
+const waitSec = Math.ceil((_otpCooldownUntil - nowMs) / 1000);
+if (landingOtpStatus) landingOtpStatus.textContent = `Please wait ${waitSec}s before requesting another OTP.`;
+return;
+}
 _lastAutoOtpEmail = emailClean;
+_otpCooldownUntil = nowMs + 60000;
 
 recordArtistLead(emailClean, phoneClean, { otpRequested: true, status: 'OTP_REQUESTED' });
 if (!supabaseClient) {
-if (landingOtpStatus) landingOtpStatus.textContent = 'Supabase not configured yet.';
+if (landingOtpStatus) landingOtpStatus.textContent = 'Verification service unavailable.';
 return;
 }
 if (landingOtpStatus) landingOtpStatus.textContent = 'Sending OTP to ' + emailClean + '...';
@@ -5860,7 +5885,8 @@ if (error) throw error;
 if (landingOtpStatus) landingOtpStatus.textContent = 'OTP sent to ' + emailClean;
 if (isResend) showToast('A new OTP has been sent to ' + emailClean);
 } catch (err) {
-if (landingOtpStatus) landingOtpStatus.textContent = err.message || 'Could not send OTP.';
+_otpCooldownUntil = 0;
+if (landingOtpStatus) landingOtpStatus.textContent = 'Unable to send OTP right now. Please try again shortly.';
 }
 }
 
@@ -6495,12 +6521,104 @@ goToStep(3);
 }
 });
 });
+let hasShownPostStep1Otp = false;
+let _pendingFinalSubmitAfterOtp = false;
+
+function openPostStep1OtpReminder(forFinalSubmit) {
+  _pendingFinalSubmitAfterOtp = !!forFinalSubmit;
+  const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim().toLowerCase();
+  const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
+  const textEl = document.getElementById('postStep1OtpText');
+  const verifyBtn = document.getElementById('step1VerifyOtpBtn');
+  const skipBtn = document.getElementById('step1SkipOtpBtn');
+  const statusEl = document.getElementById('step1OtpStatus');
+  if (statusEl) statusEl.textContent = '';
+
+  if (forFinalSubmit) {
+    if (textEl) textEl.textContent = 'Final step: Verify your email with a one-time OTP so your submission is locked in, saved on our servers, and you can log back in anytime using the same email ID to add more images or make updates.';
+    if (verifyBtn) verifyBtn.innerHTML = 'VERIFY OTP &amp; SUBMIT &rarr;';
+    if (skipBtn) skipBtn.style.display = 'none';
+  } else {
+    if (textEl) textEl.textContent = 'Verify your email with a one-time OTP so your application is saved on our servers and you can log back in anytime using the same email ID to add more images or make modifications.';
+    if (verifyBtn) verifyBtn.innerHTML = 'VERIFY &amp; CONTINUE TO PORTFOLIO &rarr;';
+    if (skipBtn) skipBtn.style.display = 'block';
+  }
+
+  if (emailVal && supabaseClient && _lastAutoOtpEmail !== emailVal) {
+    sendLandingOtp(emailVal, phoneVal, false);
+    if (statusEl) statusEl.textContent = 'OTP sent to ' + emailVal;
+  }
+  openModal('postStep1OtpModal');
+}
+
 document.getElementById('toStep2Btn').addEventListener('click', () => {
 if (validateStep1()) {
+if (!isOtpVerified && supabaseClient && !hasShownPostStep1Otp) {
+hasShownPostStep1Otp = true;
+openPostStep1OtpReminder(false);
+return;
+}
 playLevelSound();
 goToStep(2);
 }
 });
+
+const step1SendOtpBtn = document.getElementById('step1SendOtpBtn');
+if (step1SendOtpBtn) {
+  step1SendOtpBtn.addEventListener('click', () => {
+    const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim();
+    const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
+    const statusEl = document.getElementById('step1OtpStatus');
+    sendLandingOtp(emailVal, phoneVal, true);
+    if (statusEl) statusEl.textContent = 'OTP sent to ' + emailVal;
+  });
+}
+
+const step1VerifyOtpBtn = document.getElementById('step1VerifyOtpBtn');
+if (step1VerifyOtpBtn) {
+  step1VerifyOtpBtn.addEventListener('click', async () => {
+    const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim().toLowerCase();
+    const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
+    const token = (document.getElementById('step1OtpInput')?.value || '').trim();
+    const statusEl = document.getElementById('step1OtpStatus');
+    if (!token || token.length < 4) {
+      if (statusEl) statusEl.textContent = 'Please enter the OTP code from your email.';
+      return;
+    }
+    if (!supabaseClient) return;
+    step1VerifyOtpBtn.disabled = true;
+    try {
+      const { error } = await supabaseClient.auth.verifyOtp({ email: emailVal, token: token, type: 'email' });
+      if (error) throw error;
+      isOtpVerified = true;
+      verifiedOtpEmail = emailVal;
+      await recordArtistLead(emailVal, phoneVal, { otpRequested: true, otpVerified: true, status: 'OTP_VERIFIED' });
+      closeModal('postStep1OtpModal');
+      showToast('Email verified! Your progress is saved for anytime login.');
+      if (_pendingFinalSubmitAfterOtp) {
+        _pendingFinalSubmitAfterOtp = false;
+        preSubmitBtn.click();
+      } else {
+        playLevelSound();
+        goToStep(2);
+      }
+    } catch (err) {
+      if (statusEl) statusEl.textContent = 'Wrong or expired OTP. Please try again.';
+      showToast('Wrong or expired OTP. Please check your email and try again.');
+    } finally {
+      step1VerifyOtpBtn.disabled = false;
+    }
+  });
+}
+
+const step1SkipOtpBtn = document.getElementById('step1SkipOtpBtn');
+if (step1SkipOtpBtn) {
+  step1SkipOtpBtn.addEventListener('click', () => {
+    closeModal('postStep1OtpModal');
+    playLevelSound();
+    goToStep(2);
+  });
+}
 let hasConfirmedBulkPreference = false;
 document.getElementById('backToStep1Btn').addEventListener('click', () => goToStep(1));
 document.getElementById('toStep3Btn').addEventListener('click', () => {
@@ -6576,8 +6694,8 @@ if (!birthDate) {
 missing.push('Year of Birth');
 } else {
 const yrNum = parseInt(birthDate, 10);
-if (isNaN(yrNum) || yrNum > 2026) {
-showToast('Please enter a valid Year of Birth (up to 2026).');
+if (isNaN(yrNum) || yrNum > CURRENT_YEAR) {
+showToast(`Please enter a valid Year of Birth (up to ${CURRENT_YEAR}).`);
 return false;
 }
 }
@@ -6618,7 +6736,7 @@ let hasImage = false;
 imagePreviews.forEach(img => {
 if (img && img.src && img.src.startsWith('data:image')) hasImage = true;
 });
-const isCompletelyEmpty = !hasImage && !title && (!year || year === '2026') && !medium && !lengthVal && !breadthVal;
+const isCompletelyEmpty = !hasImage && !title && (!year || year === String(CURRENT_YEAR)) && !medium && !lengthVal && !breadthVal;
 if (hasBulkFile && isCompletelyEmpty) {
 return; // Allow bulk-only applicants without forcing deletion of empty card
 }
@@ -6788,7 +6906,7 @@ const dropzoneHtml = `
 <div class="frame-wrapper" title="Click to view high-res preview">
 <img src="" alt="Artwork Preview" class="frame-image" id="artImg_${imgId}">
 </div>
-<div class="frame-caption" id="artCaption_${imgId}">Untitled (2026)</div>
+<div class="frame-caption" id="artCaption_${imgId}">Untitled (${CURRENT_YEAR})</div>
 </div>
 </div>
 `;
@@ -6831,7 +6949,7 @@ const collapsedMedium = newCard.querySelector('.collapsed-medium');
 const collapsedThumb = newCard.querySelector('.collapsed-thumb');
 const collapsedBadge = newCard.querySelector('.collapsed-badge-pill');
 if (collapsedTitle) collapsedTitle.textContent = title || 'Untitled Artwork';
-if (collapsedYear) collapsedYear.textContent = year || '2026';
+if (collapsedYear) collapsedYear.textContent = year || String(CURRENT_YEAR);
 if (collapsedMedium) collapsedMedium.textContent = medium || 'Medium';
 const firstImg = newCard.querySelector('.frame-image');
 if (collapsedThumb) {
@@ -6844,7 +6962,7 @@ collapsedThumb.style.display = 'none';
 }
 }
 newCard.querySelectorAll('.frame-caption').forEach(cap => {
-cap.textContent = `${title || 'Untitled'} (${year || '2026'})`;
+cap.textContent = `${title || 'Untitled'} (${year || CURRENT_YEAR})`;
 });
 refreshArtworkGalleryGridMode(newCard);
 newCard.classList.remove('pastel-mint', 'pastel-lavender', 'pastel-amber', 'pastel-cyan');
@@ -7348,7 +7466,7 @@ const previewFrame = imgItem.querySelector('.framed-gallery-preview');
 const img = imgItem.querySelector('.frame-image');
 const caption = imgItem.querySelector('.frame-caption');
 const title = artworkCard.querySelector('.art-title').value.trim() || 'Untitled';
-const year = artworkCard.querySelector('.art-year').value.trim() || '2026';
+const year = artworkCard.querySelector('.art-year').value.trim() || String(CURRENT_YEAR);
 if (dropzone) dropzone.style.display = 'none';
 if (previewFrame && img) {
 img.src = e.target.result;
@@ -7542,7 +7660,7 @@ if (previewFrame && img) {
 img.src = src;
 previewFrame.classList.add('active');
 }
-if (caption) caption.textContent = `${art.title || 'Untitled'} (${art.year || '2026'})`;
+if (caption) caption.textContent = `${art.title || 'Untitled'} (${art.year || CURRENT_YEAR})`;
 setupArtworkImageItemEvents(newImgItem, card);
 });
 card.dataset.hasExistingFile = 'true';
@@ -7610,6 +7728,10 @@ console.warn('Sparkle audio error:', e);
 preSubmitBtn.addEventListener('click', () => {
 playSparkleSound();
 if (!validateStep1() || !validateStep2()) return;
+if (!isOtpVerified && supabaseClient) {
+openPostStep1OtpReminder(true);
+return;
+}
 const tips = [];
 const artCount = document.querySelectorAll('.artwork-card').length;
 const optSales = optSalesRepresentation.checked;
@@ -7797,7 +7919,7 @@ const resData = await resp.json();
 if (resData && resData.refId) generatedRefId = resData.refId;
 } catch (e) {}
 } else {
-console.log('Submission simulated (set APPS_SCRIPT_URL in index.html to connect live backend). Payload:', payload);
+showToast('Submission endpoint is not configured.');
 }
 
 try {
@@ -8056,8 +8178,7 @@ showToast('Could not verify OTP session.');
 return;
 }
 }
-const isMainCreds = emailClean === 'curator@rivaniart.com' && (phone || '').replace(/\D/g, '').endsWith('9820009498');
-const inferredRole = (emailClean === 'curator@rivaniart.com' || isMainCreds) ? 'main' : (assignedCuratorProfile?.role || 'subordinate');
+const inferredRole = (emailClean === 'curator@rivaniart.com') ? 'main' : (assignedCuratorProfile?.role || 'subordinate');
 
 if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) {
 activeCuratorAuth = { email: emailClean, phone: phone || '', role: inferredRole, isOtpVerifiedCurator: !!isOtpVerifiedCurator };
@@ -8348,73 +8469,6 @@ showToast('Could not save endpoints to Google Script.');
 showToast('Endpoints saved locally. Connect APPS_SCRIPT_URL for server-side dispatch.');
 }
 }
-function bypassCuratorLogin() {
-activeCuratorAuth = { email: 'curator@rivaniart.com', phone: '9820009498' };
-curatorSubmissions = [
-{
-rowIndex: 2,
-refId: "RIV-849201-260818",
-artistName: "Aarav Mehta",
-email: "aarav.m@artgallery.in",
-phone: "+91 98200 11223",
-artGenre: "Contemporary Oil & Mixed Media",
-practiceYears: "8 Years Professional",
-exhibitions: "Jehangir Art Gallery (2024), India Art Fair (2025)",
-socialLinks: "instagram.com/aaravmehta_art",
-website: "https://aaravmehta.art",
-salesPreference: "YES (Open for Gallery Sales & Representation)",
-artistStatement: "My practice explores urban architecture and identity in modern South Asia using multi-layered oils and industrial pigments.",
-driveFolderLink: "https://drive.google.com/drive/folders/16NDjg-zd226QJerO_v4v1P76xG1cnnG_",
-artworksSummary: "1. 'Cityscape 1' (2025) - Oil on Canvas, 48x60 in | Valuation: INR 2,50,000\n2. 'Monsoon Reflections' (2024) - Mixed Media, 36x48 in | Valuation: INR 1,80,000",
-status: "INNER CIRCLE APPROVED",
-curatorNotes: "Excellent commercial viability and strong exhibition track record. Qualified for Inner Circle priority placement.",
-submissionSize: "45.2 MB",
-loginTime: new Date().toLocaleString(),
-sessionDuration: "12m 45s",
-loginCount: "3",
-progressPercent: "100%"
-},
-{
-rowIndex: 3,
-refId: "RIV-392014-260818",
-artistName: "Priya Sharma",
-email: "priya.art@studio.org",
-phone: "+91 98765 43210",
-artGenre: "Sculpture & Bronze Castings",
-practiceYears: "5 Years",
-exhibitions: "Kala Ghoda Arts Festival (2023)",
-socialLinks: "instagram.com/priyasharma_sculpts",
-website: "https://priyasharma.studio",
-salesPreference: "YES (Open for Gallery Sales & Representation)",
-artistStatement: "Focusing on organic kinetic forms and bronze patinas depicting memory and transformation.",
-driveFolderLink: "https://drive.google.com/drive/folders/16NDjg-zd226QJerO_v4v1P76xG1cnnG_",
-artworksSummary: "1. 'Flight' (2024) - Bronze Sculpture, 24x12x12 in | Valuation: INR 3,20,000",
-status: "SHORTLISTED",
-curatorNotes: "High potential sculpture entry. Awaiting additional high-resolution detail photos.",
-submissionSize: "28.6 MB",
-loginTime: new Date().toLocaleString(),
-sessionDuration: "8m 10s",
-loginCount: "1",
-progressPercent: "100%"
-}
-];
-calculateSubmissionsGrades(curatorSubmissions);
-landingGate.classList.add('hidden');
-if (form) form.style.display = 'none';
-const header = document.querySelector('.header');
-if (header) header.style.display = 'none';
-const wizardSteps = document.querySelector('.wizard-steps');
-if (wizardSteps) wizardSteps.style.display = 'none';
-const breakdown = document.querySelector('.grant-breakdown-card');
-if (breakdown) breakdown.style.display = 'none';
-const footer = document.querySelector('.footer');
-if (footer) footer.style.display = 'none';
-const dashboard = document.getElementById('curatorDashboard');
-if (dashboard) dashboard.style.display = 'block';
-setupCuratorControls();
-renderCuratorGrid(curatorSubmissions);
-showToast('Entered Curator View (Testing Bypass Mode).');
-}
 function calculateSubmissionsGrades(list) {
 list.forEach(sub => {
 let score = 0;
@@ -8527,10 +8581,11 @@ const mainPublishHtml = isMain ? `
 <option value="ARCHIVED" ${sub.status === 'ARCHIVED' ? 'selected' : ''}>ARCHIVED</option>
 </select>
 </div>
-<div style="display: flex; gap: 0.45rem;">
-<button type="button" onclick="publishArtistToSite('${escapeHtml(sub.refId)}', 'rivani_main')" style="flex:1; padding:0.42rem 0.5rem; font-size:0.68rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; border-radius:6px; border:1px solid var(--accent-red); background:var(--accent-red); color:#FFFFFF; cursor:pointer;">PUSH TO RIVANI MAIN</button>
-<button type="button" onclick="publishArtistToSite('${escapeHtml(sub.refId)}', 'newvoices')" style="flex:1; padding:0.42rem 0.5rem; font-size:0.68rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; border-radius:6px; border:1px solid var(--text-primary); background:transparent; color:var(--text-primary); cursor:pointer;">PUSH TO NEWVOICES</button>
+<div style="display: flex; gap: 0.45rem; margin-bottom: 0.45rem;">
+<button type="button" onclick="openPrePublishModal('${escapeHtml(sub.refId)}', 'rivani_main')" style="flex:1; padding:0.42rem 0.5rem; font-size:0.68rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; border-radius:6px; border:1px solid var(--accent-red); background:var(--accent-red); color:#FFFFFF; cursor:pointer;">PUSH TO RIVANI MAIN</button>
+<button type="button" onclick="openPrePublishModal('${escapeHtml(sub.refId)}', 'newvoices')" style="flex:1; padding:0.42rem 0.5rem; font-size:0.68rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; border-radius:6px; border:1px solid var(--text-primary); background:transparent; color:var(--text-primary); cursor:pointer;">PUSH TO NEWVOICES</button>
 </div>
+<button type="button" onclick="openCuratorEmailModal('${escapeHtml(sub.refId)}')" style="width:100%; padding:0.4rem 0.5rem; font-size:0.68rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface-solid); color:var(--text-primary); cursor:pointer;">&#9993; EMAIL ARTIST (REQUEST INFO / AUDIO)</button>
 </div>
 ` : '';
 
@@ -8655,6 +8710,119 @@ notes: sub.myEvaluation.notes
 } catch (e) {}
 }
 showToast('Evaluation saved (' + (sub.myEvaluation.rating || '-') + '/5).');
+}
+
+let _activePrePublishContext = null;
+function openPrePublishModal(refId, targetSite) {
+  if (activeCuratorAuth.role !== 'main') return;
+  const sub = curatorSubmissions.find(s => s.refId === refId);
+  if (!sub) return;
+  _activePrePublishContext = { refId, targetSite };
+  const siteLabel = targetSite === 'newvoices' ? 'NewVoices' : 'Rivani Main Website';
+  document.getElementById('prePublishTitle').textContent = 'Pre-Publish Review → ' + siteLabel;
+  const evals = sub.allEvaluations || [];
+  const rated = evals.filter(e => e.rating > 0);
+  const avg = rated.length ? (rated.reduce((a, b) => a + b.rating, 0) / rated.length).toFixed(1) : 'N/A';
+  document.getElementById('prePublishConsensus').innerHTML =
+    `<strong>Team Consensus:</strong> ${evals.length} curator review(s), Average Score: <strong>${avg} / 5</strong>. Review and edit any details below before pushing live to <strong>${siteLabel}</strong>.`;
+  document.getElementById('prePubArtistName').value = sub.artistName || '';
+  document.getElementById('prePubGenre').value = sub.artGenre || '';
+  document.getElementById('prePubStatement').value = sub.artistStatement || '';
+  document.getElementById('prePubArtworks').value = sub.artworksSummary || '';
+  openModal('prePublishModal');
+}
+
+const confirmPublishLiveBtn = document.getElementById('confirmPublishLiveBtn');
+if (confirmPublishLiveBtn) {
+  confirmPublishLiveBtn.addEventListener('click', async () => {
+    if (!_activePrePublishContext) return;
+    const { refId, targetSite } = _activePrePublishContext;
+    const sub = curatorSubmissions.find(s => s.refId === refId);
+    if (sub) {
+      sub.artistName = document.getElementById('prePubArtistName').value.trim() || sub.artistName;
+      sub.artGenre = document.getElementById('prePubGenre').value.trim() || sub.artGenre;
+      sub.artistStatement = document.getElementById('prePubStatement').value.trim() || sub.artistStatement;
+      sub.artworksSummary = document.getElementById('prePubArtworks').value.trim() || sub.artworksSummary;
+    }
+    closeModal('prePublishModal');
+    await publishArtistToSite(refId, targetSite);
+  });
+}
+
+let _activeEmailSub = null;
+function openCuratorEmailModal(refId) {
+  if (activeCuratorAuth.role !== 'main') return;
+  const sub = curatorSubmissions.find(s => s.refId === refId);
+  if (!sub) return;
+  _activeEmailSub = sub;
+  document.getElementById('curatorEmailTo').value = sub.email || '';
+  document.getElementById('curatorEmailSubject').value = 'Rivani Artist Connect — Follow-Up on Your Submission (' + (sub.refId || '') + ')';
+  document.getElementById('curatorEmailBody').value =
+    'Thank you for your submission to Rivani Artist Connect.\n\nBefore our curatorial team finalizes our review, could you please share the missing artwork details (pricing / dimensions / additional images)?\n\nYou can also log back into your Open Call portal using this email ID and OTP to update your submission directly.';
+  openModal('curatorEmailModal');
+}
+
+function applyCuratorEmailPreset(presetKey) {
+  if (!_activeEmailSub) return;
+  const ref = _activeEmailSub.refId || '';
+  if (presetKey === 'selected_audio') {
+    document.getElementById('curatorEmailSubject').value = 'Selected Artwork — Audio & Detail Request (' + ref + ')';
+    document.getElementById('curatorEmailBody').value =
+      'Congratulations! Your artwork has been selected for review by the Rivani curatorial team.\n\nTo feature your work properly, could you please:\n1. Record a short 15-second audio clip introducing the artwork title.\n2. Record a 15–30 second audio note sharing your process, background, colours, and materials used.\n3. Share detailed close-up photos of the artwork.\n\nYou can log back into your Open Call portal using your email OTP to upload these directly, or reply to this email.';
+  } else {
+    document.getElementById('curatorEmailSubject').value = 'Rivani Artist Connect — Additional Information Requested (' + ref + ')';
+    document.getElementById('curatorEmailBody').value =
+      'Thank you for applying to Rivani Artist Connect.\n\nOur curators would love to see a few missing details (such as individual artwork pricing, dimensions, or clearer photos) to complete your evaluation.\n\nPlease log back into the Open Call portal with your email OTP to update your entry.';
+  }
+}
+
+const sendCuratorEmailBtn = document.getElementById('sendCuratorEmailBtn');
+if (sendCuratorEmailBtn) {
+  sendCuratorEmailBtn.addEventListener('click', async () => {
+    if (activeCuratorAuth.role !== 'main' || !_activeEmailSub) return;
+    const toEmail = document.getElementById('curatorEmailTo').value.trim();
+    const subject = document.getElementById('curatorEmailSubject').value.trim();
+    const messageBody = document.getElementById('curatorEmailBody').value.trim();
+    if (!toEmail || !messageBody) {
+      showToast('Please enter a recipient email and message.');
+      return;
+    }
+    sendCuratorEmailBtn.disabled = true;
+    sendCuratorEmailBtn.textContent = 'SENDING...';
+    try {
+      if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+        const resp = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'sendCuratorCustomEmail',
+            email: activeCuratorAuth.email,
+            phone: activeCuratorAuth.phone,
+            toEmail: toEmail,
+            artistName: _activeEmailSub.artistName || 'Artist',
+            subject: subject,
+            messageBody: messageBody
+          })
+        });
+        const data = await resp.json();
+        if (data && data.status === 'success') {
+          recordCuratorWorkItem('status', 'Emailed ' + toEmail);
+          syncCuratorSessionLog(false);
+          closeModal('curatorEmailModal');
+          showToast('Email sent to ' + toEmail);
+        } else {
+          showToast('Email error: ' + (data?.message || 'Check script deployment.'));
+        }
+      } else {
+        showToast('Connect APPS_SCRIPT_URL to send live emails.');
+      }
+    } catch (e) {
+      showToast('Could not send email: ' + (e.message || 'Network error'));
+    } finally {
+      sendCuratorEmailBtn.disabled = false;
+      sendCuratorEmailBtn.textContent = 'SEND EMAIL →';
+    }
+  });
 }
 
 async function publishArtistToSite(refId, targetSite) {
