@@ -6532,6 +6532,15 @@ if (gateEmail && !gateEmail.value) gateEmail.value = verifiedEmail;
 let phoneVal = gatePhone ? gatePhone.value.trim() : '';
 if (!phoneVal) {
 try {
+const savedCur = JSON.parse(localStorage.getItem('rivani_curator_session') || 'null');
+if (savedCur && savedCur.email === verifiedEmail && savedCur.phone) {
+phoneVal = savedCur.phone;
+if (gatePhone) gatePhone.value = phoneVal;
+}
+} catch (e0) {}
+}
+if (!phoneVal) {
+try {
 const { data: leadRow } = await supabaseClient.from('artist_leads').select('phone').eq('email', verifiedEmail).maybeSingle();
 if (leadRow && leadRow.phone) {
 phoneVal = leadRow.phone;
@@ -8940,6 +8949,14 @@ phone: phone || '',
 role: data.role === 'main' ? 'main' : inferredRole,
 isOtpVerifiedCurator: !!isOtpVerifiedCurator
 };
+try {
+localStorage.setItem('rivani_curator_session', JSON.stringify({
+email: emailClean,
+phone: phone || '',
+role: activeCuratorAuth.role,
+ts: Date.now()
+}));
+} catch (e) {}
 curatorSubmissions = data.submissions || [];
 curatorTeamList = data.curatorsList || [];
 await mergeSupabaseEvaluationsAndRoles();
@@ -10316,6 +10333,7 @@ curatorSubmissions = [];
 isOtpVerified = false;
 verifiedOtpEmail = '';
 assignedCuratorProfile = null;
+try { localStorage.removeItem('rivani_curator_session'); } catch (e) {}
 const switchBtn = document.getElementById('curatorPortalSwitchBtn');
 if (switchBtn) switchBtn.style.display = 'none';
 if (supabaseClient) {
