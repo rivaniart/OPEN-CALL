@@ -9443,17 +9443,39 @@ if (curatorSubView === 'gallery') {
 }
 loadCuratorThumbnailsBatch(filtered);
 }
+const _selectedAppByEmailGroup = {};
+function selectEmailGroupApp(groupKey, refId) {
+  _selectedAppByEmailGroup[groupKey] = refId;
+  applyCuratorFilters();
+}
+
 function renderCuratorGrid(list) {
 const grid = document.getElementById('curatorArtistGrid');
 const countTag = document.getElementById('curatorTotalCount');
-if (countTag) countTag.textContent = 'Showing ' + list.length + ' of ' + curatorSubmissions.length + ' Submissions';
 if (!grid) return;
 grid.innerHTML = '';
 if (list.length === 0) {
+if (countTag) countTag.textContent = 'Showing 0 of ' + curatorSubmissions.length + ' Applications';
 grid.innerHTML = '<div style="grid-column: 1/-1; text-align: center; padding: 4rem 1rem; color: var(--text-secondary); background: var(--bg-surface-solid); border: 1px dashed var(--border-subtle); border-radius: var(--radius-md);">No artist submissions match your filter criteria.</div>';
 return;
 }
-list.forEach(sub => {
+
+// Group submissions by normalized Email ID so multiple folders/applications appear on ONE artist card
+const groupMap = new Map();
+list.forEach(s => {
+  const emailKey = (s.email || '').trim().toLowerCase();
+  const gKey = (emailKey && emailKey.includes('@')) ? emailKey : ('ref:' + s.refId);
+  if (!groupMap.has(gKey)) groupMap.set(gKey, []);
+  groupMap.get(gKey).push(s);
+});
+const groupedList = Array.from(groupMap.entries());
+if (countTag) {
+  countTag.textContent = `Showing ${groupedList.length} Artist(s) (${list.length} Applications)`;
+}
+
+groupedList.forEach(([groupKey, apps]) => {
+const selectedRef = _selectedAppByEmailGroup[groupKey];
+const sub = apps.find(a => a.refId === selectedRef) || apps[0];
 const card = document.createElement('div');
 card.id = 'curatorCard_' + (sub.refId || '');
 card.className = 'form-card curator-artist-card';
@@ -9550,12 +9572,27 @@ const mainPublishHtml = isMain ? `
 </div>
 ` : '';
 
+const multiAppsHtml = apps.length > 1 ? `
+<div style="background: var(--bg-input); border: 1px solid rgba(163, 22, 33, 0.25); border-radius: 10px; padding: 0.55rem 0.65rem; margin-bottom: 0.75rem;">
+<div style="font-size: 0.66rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-red); margin-bottom: 0.4rem;">
+${apps.length} Applications / Drive Folders Under ${escapeHtml(sub.email || 'This Email')}
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 0.35rem;">
+${apps.map((appItem, appIdx) => {
+  const isAct = appItem.refId === sub.refId;
+  const labelName = (appItem.artistName || 'Artist').split(/\s+/)[0];
+  return `<button type="button" onclick="selectEmailGroupApp('${escapeHtml(groupKey)}', '${escapeHtml(appItem.refId)}')" style="padding: 0.26rem 0.55rem; font-size: 0.66rem; font-weight: 700; border-radius: 999px; cursor: pointer; border: 1px solid ${isAct ? 'var(--accent-red)' : 'var(--border-subtle)'}; background: ${isAct ? 'var(--accent-red)' : 'var(--bg-surface-solid)'}; color: ${isAct ? '#FFFFFF' : 'var(--text-primary)'};" title="${escapeHtml(appItem.artistName || '')} (${escapeHtml(appItem.refId)})">${escapeHtml(appItem.version || ('App ' + (appIdx + 1)))} &middot; ${escapeHtml(labelName)}</button>`;
+}).join('')}
+</div>
+</div>
+` : '';
+
 card.innerHTML = `
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.75rem;">
 <div>
 <span style="display: inline-block; background: ${gradeBg}; color: #060608; font-weight: 800; font-size: 0.725rem; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; margin-bottom: 0.35rem;">
 GRADE ${sub.grade} (${sub.gradeScore} pts)
-</span>${queueBadgeHtml}
+</span>${queueBadgeHtml}${apps.length > 1 ? `<span style="display:inline-block;background:var(--accent-red);color:#fff;font-weight:800;font-size:0.66rem;padding:2px 7px;border-radius:999px;margin-left:0.35rem;">${apps.length} APPS</span>` : ''}
 <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--text-primary); margin: 0; font-weight: 700;">
 ${escapeHtml(sub.artistName || 'Unknown Artist')}
 </h3>
@@ -9565,6 +9602,7 @@ ${escapeHtml(sub.artistName || 'Unknown Artist')}
 <span style="font-size: 0.72rem; color: var(--text-muted); font-family: monospace;">${escapeHtml(sub.refId || '')}</span>
 </div>
 </div>
+${multiAppsHtml}
 <!-- Instant Artwork Thumbnail Strip -->
 <div id="thumbStrip_${escapeHtml(sub.refId)}" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0.35rem; margin-bottom:0.8rem;">
 ${renderThumbStripHtml(sub.refId, sub.driveFolderLink)}
