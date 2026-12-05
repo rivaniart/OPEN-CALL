@@ -4064,6 +4064,7 @@
             <h3 class="landing-otp-title">Enter the OTP sent to your <span class="landing-otp-email-highlight">email</span></h3>
             <div class="landing-otp-row">
               <input type="text" id="gateOtpInput" class="landing-otp-input" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="ENTER OTP" aria-label="Email OTP Code">
+              <button type="button" id="gateOtpVerifyBtn" class="btn-primary" style="padding: 0 1rem; border-radius: 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap;">VERIFY &rarr;</button>
             </div>
             <div class="landing-otp-meta-row">
               <div id="landingOtpStatus" class="landing-otp-status"></div>
@@ -6419,7 +6420,16 @@ populateRetainedProfile(appRow.form_snapshot);
 }
 } catch (e) {}
 await checkAndEnableCuratorRole(emailVal);
-enterPortalBtn.click();
+const otpOvNow = document.getElementById('landingOtpOverlay');
+if (otpOvNow) {
+  otpOvNow.classList.remove('visible');
+  otpOvNow.setAttribute('aria-hidden', 'true');
+}
+if (emailVal === 'curator@rivaniart.com' || (assignedCuratorProfile && assignedCuratorProfile.email === emailVal)) {
+  await loginCurator(emailVal, phoneVal, true);
+} else {
+  enterPortalBtn.click();
+}
 } catch (err) {
 if (gateOtpInput) {
 gateOtpInput.classList.remove('otp-error');
@@ -6505,19 +6515,35 @@ sendLandingOtp(emailVal, phoneVal, true);
 }
 
 if (gateOtpInput) {
-gateOtpInput.addEventListener('input', () => {
-const cleanVal = gateOtpInput.value.replace(/\D/g, '');
-if (gateOtpInput.value !== cleanVal) gateOtpInput.value = cleanVal;
-gateOtpInput.classList.remove('otp-error');
-clearTimeout(_otpVerifyTimer);
-if (cleanVal.length >= 8) {
-verifyOtpToken(cleanVal);
-} else if (cleanVal.length >= 6) {
-_otpVerifyTimer = setTimeout(() => {
-verifyOtpToken(gateOtpInput.value.trim());
-}, 550);
-}
+const triggerOtpNow = () => {
+  const cleanVal = gateOtpInput.value.replace(/\D/g, '');
+  if (gateOtpInput.value !== cleanVal) gateOtpInput.value = cleanVal;
+  gateOtpInput.classList.remove('otp-error');
+  clearTimeout(_otpVerifyTimer);
+  if (cleanVal.length >= 6) {
+    verifyOtpToken(cleanVal);
+  }
+};
+gateOtpInput.addEventListener('input', triggerOtpNow);
+gateOtpInput.addEventListener('change', triggerOtpNow);
+gateOtpInput.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Enter') {
+    ev.preventDefault();
+    const cleanVal = gateOtpInput.value.replace(/\D/g, '');
+    if (cleanVal.length >= 4) verifyOtpToken(cleanVal);
+  }
 });
+}
+const gateOtpVerifyBtn = document.getElementById('gateOtpVerifyBtn');
+if (gateOtpVerifyBtn) {
+  gateOtpVerifyBtn.addEventListener('click', () => {
+    const cleanVal = (gateOtpInput?.value || '').replace(/\D/g, '');
+    if (cleanVal.length < 4) {
+      showToast('Please enter the OTP sent to your email.');
+      return;
+    }
+    verifyOtpToken(cleanVal);
+  });
 }
 
 // Auto-handle Supabase Magic Link callback (works with default Supabase email template without custom SMTP)
