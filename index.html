@@ -1207,15 +1207,15 @@
     /* Step 0 Human-Designed Editorial Glass Layout */
     .step0-hero-glass {
       position: relative;
-      background: linear-gradient(145deg, rgba(255, 255, 255, 0.86), rgba(248, 245, 239, 0.72));
+      background: linear-gradient(145deg, rgba(252, 249, 244, 0.96), rgba(239, 233, 223, 0.92));
       backdrop-filter: blur(22px) saturate(160%);
       -webkit-backdrop-filter: blur(22px) saturate(160%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(26, 25, 23, 0.14);
       border-top: 3px solid var(--accent-red);
       border-radius: 22px;
       padding: 2.35rem 2.25rem;
       margin-bottom: 1.5rem;
-      box-shadow: 0 20px 50px rgba(18, 18, 22, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      box-shadow: 0 20px 46px rgba(20, 18, 16, 0.09), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     }
 
     html:not(.light-mode) .step0-hero-glass {
@@ -1257,9 +1257,13 @@
     .step0-hero-sub {
       font-size: 0.96rem;
       line-height: 1.65;
-      color: var(--text-secondary);
+      color: #36332E;
       max-width: 640px;
       margin: 0 0 1.5rem 0;
+    }
+
+    html:not(.light-mode) .step0-hero-sub {
+      color: #D4D4D8;
     }
 
     .step0-hero-actions {
@@ -1313,10 +1317,10 @@
 
     .step0-channel-card {
       text-align: left;
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.78), rgba(246, 243, 237, 0.65));
+      background: linear-gradient(155deg, rgba(255, 253, 249, 0.96), rgba(240, 234, 224, 0.92));
       backdrop-filter: blur(18px) saturate(150%);
       -webkit-backdrop-filter: blur(18px) saturate(150%);
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(26, 25, 23, 0.14);
       border-radius: 18px;
       padding: 1.5rem 1.4rem;
       cursor: pointer;
@@ -1324,7 +1328,7 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 0.75rem;
-      box-shadow: 0 8px 24px rgba(18, 18, 22, 0.04), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow: 0 10px 26px rgba(20, 18, 16, 0.07), inset 0 1px 0 rgba(255, 255, 255, 0.9);
       transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
     }
 
@@ -1376,22 +1380,26 @@
     .step0-channel-desc {
       font-size: 0.85rem;
       line-height: 1.58;
-      color: var(--text-secondary);
+      color: #36332E;
       margin: 0;
     }
 
+    html:not(.light-mode) .step0-channel-desc {
+      color: #C9C9D1;
+    }
+
     .step0-channel-card.is-featured .step0-channel-desc {
-      color: #CFCFD4;
+      color: #DCDCE2;
     }
 
     .step0-editorial-card {
-      background: linear-gradient(155deg, rgba(255, 255, 255, 0.8), rgba(248, 245, 240, 0.68));
+      background: linear-gradient(155deg, rgba(252, 249, 244, 0.95), rgba(240, 234, 224, 0.9));
       backdrop-filter: blur(20px) saturate(155%);
       -webkit-backdrop-filter: blur(20px) saturate(155%);
-      border: 1px solid rgba(0, 0, 0, 0.08);
+      border: 1px solid rgba(26, 25, 23, 0.14);
       border-radius: 20px;
       padding: 2.2rem;
-      box-shadow: 0 14px 38px rgba(18, 18, 22, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+      box-shadow: 0 18px 42px rgba(20, 18, 16, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.9);
     }
 
     html:not(.light-mode) .step0-editorial-card {
@@ -1417,10 +1425,21 @@
     }
 
     .step0-process-item {
-      padding: 0.95rem 1.05rem;
+      padding: 1rem 1.1rem;
       border-radius: 14px;
-      background: rgba(255, 255, 255, 0.6);
-      border: 1px solid rgba(0, 0, 0, 0.06);
+      background: rgba(255, 255, 255, 0.92);
+      border: 1px solid rgba(26, 25, 23, 0.11);
+      box-shadow: 0 4px 12px rgba(20, 18, 16, 0.04);
+    }
+
+    .step0-process-item div:last-child,
+    .step0-editorial-card ul li {
+      color: #36332E !important;
+    }
+
+    html:not(.light-mode) .step0-process-item div:last-child,
+    html:not(.light-mode) .step0-editorial-card ul li {
+      color: #D4D4D8 !important;
     }
 
     html:not(.light-mode) .step0-process-item {
@@ -4479,7 +4498,7 @@
 
             <div style="margin: 0 0 1rem; padding: 0.85rem 1.1rem; border-radius: 12px; border: 1px solid rgba(168, 13, 24, 0.25); background: rgba(168, 13, 24, 0.06); font-size: 0.83rem; color: var(--text-primary); line-height: 1.55; display: flex; align-items: flex-start; gap: 0.65rem;">
               <span style="display: inline-block; flex-shrink: 0; background: var(--accent-red); color: #FFFFFF; font-family: var(--font-heading); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.22rem 0.55rem; border-radius: 999px; margin-top: 0.1rem;">PRICE REMINDER</span>
-              <span>Please ensure your artworks have their <strong>prices clearly mentioned</strong> on them, or include a <strong>separate price list</strong> inside your bulk upload.</span>
+              <span>We prefer artworks with their <strong>prices clearly mentioned</strong>, or a <strong>separate price list</strong> included in your bulk upload — this helps our team with faster curation and selection.</span>
             </div>
 
             <div class="file-dropzone" id="bulkZipDropzone" style="position: relative; padding: 2rem 1.25rem; border-radius: 14px; border: 1.5px dashed rgba(128, 128, 128, 0.35); background: rgba(128, 128, 128, 0.04);">
@@ -4804,6 +4823,75 @@
 
           <div style="color: var(--text-secondary); font-size: 0.875rem; font-weight: 600;" id="curatorTotalCount">
             Loaded 0 Submissions
+          </div>
+        </div>
+      </div>
+
+      <!-- VISITOR ANALYTICS, DROP-OFFS & HEATMAP REPORT -->
+      <div id="curatorAnalyticsSection" style="background: var(--bg-surface-solid); border: 1px solid var(--border-strong); border-radius: 16px; padding: 1.5rem; margin-bottom: 1.75rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1rem; margin-bottom: 1.25rem;">
+          <div>
+            <div style="font-family: var(--font-heading); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-red);">LIVE TELEMETRY &amp; FUNNEL REPORT</div>
+            <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--text-primary); margin: 0.2rem 0 0 0; font-weight: 800;">Visitor Analytics, Drop-Offs &amp; Click Heatmap</h3>
+          </div>
+          <div style="display: flex; gap: 0.5rem; align-items: center;">
+            <button type="button" class="btn-secondary" onclick="loadCuratorAnalyticsReport()" style="padding: 0.45rem 0.9rem; font-size: 0.72rem; font-weight: 700;">REFRESH REPORT</button>
+            <button type="button" class="btn-secondary" onclick="const b = document.getElementById('curatorAnalyticsBody'); if (b) b.style.display = b.style.display === 'none' ? 'block' : 'none';" style="padding: 0.45rem 0.9rem; font-size: 0.72rem; font-weight: 700;">SHOW / HIDE</button>
+          </div>
+        </div>
+
+        <div id="curatorAnalyticsBody">
+          <div id="analyticsKpiRow" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem;">
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Total Visitors</div><div id="kpiVisitors" style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">—</div></div>
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Logged In / Gate</div><div id="kpiGatePassed" style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">—</div></div>
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Submitted</div><div id="kpiSubmitted" style="font-size: 1.4rem; font-weight: 800; color: var(--accent-red);">—</div></div>
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Avg. Time</div><div id="kpiAvgTime" style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">—</div></div>
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Avg. Scroll</div><div id="kpiAvgScroll" style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">—</div></div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem;">
+              <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.75rem;">Funnel &amp; Exit Drop-Offs</div>
+              <div id="analyticsFunnelBox" style="font-size: 0.8rem; color: var(--text-secondary);">Click REFRESH REPORT to load funnel metrics.</div>
+            </div>
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem;">
+              <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.75rem;">Most Refused / Skipped Fields</div>
+              <div id="analyticsRefusedBox" style="font-size: 0.8rem; color: var(--text-secondary);">No refused-field data loaded yet.</div>
+            </div>
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem;">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
+                <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary);">Click Heatmap</span>
+                <select id="heatmapStepFilter" onchange="renderCuratorHeatmap()" style="padding: 0.2rem 0.45rem; font-size: 0.72rem; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface-solid); color: var(--text-primary);">
+                  <option value="ALL">All Views</option>
+                  <option value="gate">Landing Gate</option>
+                  <option value="step0">Step 0</option>
+                  <option value="step1">Step 1</option>
+                  <option value="step2">Step 2</option>
+                  <option value="step3">Step 3</option>
+                </select>
+              </div>
+              <canvas id="curatorHeatmapCanvas" width="320" height="190" style="width: 100%; height: 170px; border-radius: 8px; background: #141418; border: 1px solid var(--border-subtle); display: block;"></canvas>
+              <div id="heatmapMetaNote" style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.4rem;">Normalized viewport click density</div>
+            </div>
+          </div>
+
+          <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem; overflow-x: auto;">
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.65rem;">Recent Visitors &amp; Logins (IP, Location, Device &amp; Exit Point)</div>
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.76rem; text-align: left;">
+              <thead>
+                <tr style="border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); text-transform: uppercase; font-size: 0.68rem;">
+                  <th style="padding: 0.45rem;">Last Seen</th>
+                  <th style="padding: 0.45rem;">Artist / Login</th>
+                  <th style="padding: 0.45rem;">IP &amp; Location</th>
+                  <th style="padding: 0.45rem;">Device / Source</th>
+                  <th style="padding: 0.45rem;">Max Step &amp; Last Field</th>
+                  <th style="padding: 0.45rem;">Time / Scroll</th>
+                </tr>
+              </thead>
+              <tbody id="analyticsVisitorsTbody">
+                <tr><td colspan="6" style="padding: 0.75rem; color: var(--text-muted);">No visitor logs loaded yet.</td></tr>
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
@@ -5136,26 +5224,26 @@
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr;">
-          <!-- Choice 1: Light Panel (#F5F5F5) -->
-          <div class="panel-light" role="button" tabindex="0" onclick="selectUploadChoice('individual')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('individual');}" style="padding: 2rem 1.75rem; cursor: pointer; text-align: left; transition: background var(--transition-fast);" onmouseover="this.style.background='#FFFFFF'" onmouseout="this.style.background='#F5F5F5'">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5"><rect x="3" y="3" width="14" height="14"/><path d="M7 21h14V7"/></svg>
-            <span class="icon-accent-bar" style="background: #A80D18;"></span>
-            <h4 style="margin: 0 0 0.5rem 0; font-family: var(--font-heading); font-size: 0.95rem; color: #0A0A0A; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">INDIVIDUAL ARTWORKS</h4>
-            <p style="margin: 0 0 1.5rem 0; font-size: 0.725rem; color: #666666; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.04em;">
+          <!-- Choice 1: Dark Panel (#141414) -->
+          <div class="panel-dark" role="button" tabindex="0" onclick="selectUploadChoice('individual')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('individual');}" style="padding: 2rem 1.75rem; cursor: pointer; text-align: left; transition: background var(--transition-fast); background: #141414;" onmouseover="this.style.background='#0A0A0A'" onmouseout="this.style.background='#141414'">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5"><rect x="3" y="3" width="14" height="14"/><path d="M7 21h14V7"/></svg>
+            <span class="icon-accent-bar" style="background: #FF4055;"></span>
+            <h4 style="margin: 0 0 0.5rem 0; font-family: var(--font-heading); font-size: 0.95rem; color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">INDIVIDUAL ARTWORKS</h4>
+            <p style="margin: 0 0 1.5rem 0; font-size: 0.725rem; color: #C7C7C7; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.04em;">
               ADD TITLES, DIMENSIONS, CREATION YEAR, MEDIUM, AND PRICES FOR INDIVIDUAL PIECES.
             </p>
-            <div style="border-top: 1px solid #D1D1D1; padding-top: 0.95rem; color: #A80D18; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase;">DETAILED ENTRY &rarr;</div>
+            <div style="border-top: 1px solid #454545; padding-top: 0.95rem; color: #FF4055; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase;">DETAILED ENTRY &rarr;</div>
           </div>
 
-          <!-- Choice 2: Dark Panel (#141414) -->
-          <div class="panel-dark" role="button" tabindex="0" onclick="selectUploadChoice('bulk')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('bulk');}" style="padding: 2rem 1.75rem; cursor: pointer; text-align: left; transition: background var(--transition-fast);" onmouseover="this.style.background='#0A0A0A'" onmouseout="this.style.background='#141414'">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            <span class="icon-accent-bar" style="background: #FF4055;"></span>
-            <h4 style="margin: 0 0 0.5rem 0; font-family: var(--font-heading); font-size: 0.95rem; color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">BULK UPLOAD FOLDER / ARCHIVE</h4>
-            <p style="margin: 0 0 1.5rem 0; font-size: 0.725rem; color: #C7C7C7; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.04em;">
+          <!-- Choice 2: Light Panel (#FFFFFF) -->
+          <div class="panel-light" role="button" tabindex="0" onclick="selectUploadChoice('bulk')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('bulk');}" style="padding: 2rem 1.75rem; cursor: pointer; text-align: left; transition: background var(--transition-fast); background: #FFFFFF;" onmouseover="this.style.background='#F5F5F5'" onmouseout="this.style.background='#FFFFFF'">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="icon-accent-bar" style="background: #A80D18;"></span>
+            <h4 style="margin: 0 0 0.5rem 0; font-family: var(--font-heading); font-size: 0.95rem; color: #0A0A0A; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">BULK UPLOAD FOLDER / ARCHIVE</h4>
+            <p style="margin: 0 0 1.5rem 0; font-size: 0.725rem; color: #666666; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.04em;">
               QUICKLY DRAG &amp; DROP A FOLDER, ZIP FILE, OR SELECT MULTIPLE ARTWORK FILES IN 1 CLICK.
             </p>
-            <div style="border-top: 1px solid #454545; padding-top: 0.95rem; color: #FF4055; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase;">QUICK ARCHIVE UPLOAD &rarr;</div>
+            <div style="border-top: 1px solid #D1D1D1; padding-top: 0.95rem; color: #A80D18; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase;">QUICK ARCHIVE UPLOAD &rarr;</div>
           </div>
         </div>
       </div>
@@ -7006,11 +7094,11 @@ if (hasBulk && !hasConfirmedBulkPreference) {
   const msgEl = document.getElementById('bulkPreferenceMessage');
   const goIndBtn = document.getElementById('bulkPrefGoIndividualBtn');
   if (hasIndividual) {
-    if (msgEl) msgEl.innerHTML = 'We noticed you uploaded both bulk files and individual artwork entries. When evaluating works for <strong>direct purchase</strong>, our curators strongly prefer seeing each artwork uploaded individually with complete details and pricing.<br><br>Would you like to upload more individual works, or skip and move to the next step?';
+    if (msgEl) msgEl.innerHTML = '<strong>Your bulk and individual uploads are saved.</strong><br><br>For <strong>direct purchase</strong> review, curators prefer each piece uploaded individually with full details and pricing.';
     if (goIndBtn) goIndBtn.innerHTML = '+ UPLOAD MORE INDIVIDUAL WORKS &rarr;';
   } else {
-    if (msgEl) msgEl.innerHTML = 'Your bulk upload is saved. Please note that our curators <strong>always prefer to see individual artworks</strong> — your chances of Rivani purchasing artworks directly from you increase significantly when works are uploaded individually with full information and pricing, rather than as PDFs or bulk archives.<br><br>Would you like to go back and upload individual artworks, or skip to the next step?';
-    if (goIndBtn) goIndBtn.innerHTML = 'GO BACK &amp; UPLOAD INDIVIDUAL ARTWORKS &rarr;';
+    if (msgEl) msgEl.innerHTML = '<strong>Your bulk upload is saved.</strong><br><br>Curators <strong>prefer individual artworks</strong> — uploading each piece with full details and pricing increases your chances of direct purchase by Rivani.';
+    if (goIndBtn) goIndBtn.innerHTML = 'UPLOAD INDIVIDUAL ARTWORKS &rarr;';
   }
   openModal('bulkPreferenceModal');
   return;
@@ -7530,27 +7618,46 @@ return;
 }
 try {
 let stream = null;
-try {
-stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-} catch (firstErr) {
-if (navigator.mediaDevices.enumerateDevices) {
-const devices = await navigator.mediaDevices.enumerateDevices();
-const audioIn = devices.find(d => d.kind === 'audioinput' && d.deviceId);
-if (audioIn) {
-stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: audioIn.deviceId } } });
-} else {
-throw firstErr;
+const tryConstraints = [
+  { audio: true },
+  { audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }
+];
+let lastMicErr = null;
+for (const c of tryConstraints) {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia(c);
+    if (stream) break;
+  } catch (e) {
+    lastMicErr = e;
+  }
 }
-} else {
-throw firstErr;
+if (!stream && navigator.mediaDevices.enumerateDevices) {
+  try {
+    const devices = await navigator.mediaDevices.enumerateDevices();
+    const audioInputs = devices.filter(d => d.kind === 'audioinput' && d.deviceId);
+    for (const dev of audioInputs) {
+      try {
+        stream = await navigator.mediaDevices.getUserMedia({ audio: { deviceId: { exact: dev.deviceId } } });
+        if (stream) break;
+      } catch (devErr) {
+        lastMicErr = devErr;
+      }
+    }
+  } catch (enumErr) {}
 }
+if (!stream) {
+  throw (lastMicErr || new Error('NotFoundError'));
 }
 audioChunks = [];
 const candidateMimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
 const supportedMime = (typeof MediaRecorder.isTypeSupported === 'function')
   ? (candidateMimes.find(m => MediaRecorder.isTypeSupported(m)) || '')
   : '';
-mediaRecorder = supportedMime ? new MediaRecorder(stream, { mimeType: supportedMime }) : new MediaRecorder(stream);
+try {
+  mediaRecorder = supportedMime ? new MediaRecorder(stream, { mimeType: supportedMime }) : new MediaRecorder(stream);
+} catch (recInitErr) {
+  mediaRecorder = new MediaRecorder(stream);
+}
 mediaRecorder.ondataavailable = (ev) => {
 if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
 };
@@ -7562,6 +7669,10 @@ stream.getTracks().forEach(t => t.stop());
 const finalMime = mediaRecorder.mimeType || supportedMime || 'audio/webm';
 const ext = finalMime.indexOf('mp4') !== -1 ? 'm4a' : (finalMime.indexOf('ogg') !== -1 ? 'ogg' : 'webm');
 const blob = new Blob(audioChunks, { type: finalMime });
+if (!blob || blob.size === 0) {
+  showToast('No audio was captured. Please try again or use Upload Audio File.');
+  return;
+}
 const reader = new FileReader();
 reader.onloadend = () => {
 const dataUrl = reader.result;
@@ -7583,12 +7694,22 @@ recordAudioBtn.innerHTML = `&#9632; STOP (${m}:${s})`;
 }, 1000);
 } catch (err) {
 const errCode = (err && err.name) ? err.name : 'Error';
+if (audioFileInput) {
+  try {
+    audioFileInput.setAttribute('capture', 'microphone');
+    audioFileInput.click();
+  } catch (pickerErr) {}
+}
+if (uploadAudioBtn) {
+  uploadAudioBtn.style.outline = '2px solid var(--accent-red)';
+  setTimeout(() => { uploadAudioBtn.style.outline = ''; }, 4000);
+}
 if (errCode === 'NotFoundError' || errCode === 'DevicesNotFoundError') {
-showToast('No mic access (' + errCode + '). Check System Settings > Privacy > Microphone, or upload an audio file.');
+showToast('Browser could not open live mic (' + errCode + ') — opening device audio recorder / file picker instead.');
 } else if (errCode === 'NotAllowedError' || errCode === 'PermissionDeniedError') {
-showToast('Microphone permission blocked (' + errCode + '). Allow Microphone in browser settings or upload an audio file.');
+showToast('Microphone permission blocked (' + errCode + ') — opening audio file picker, or allow Mic in browser settings.');
 } else {
-showToast('Could not start mic (' + errCode + '). You can upload an audio file instead.');
+showToast('Could not start live mic (' + errCode + ') — opening audio file picker instead.');
 }
 }
 });
@@ -8649,6 +8770,7 @@ if (nvIn && data.webhooksConfigured.newVoices) nvIn.value = data.webhooksConfigu
 }
 enterCuratorDashboardView();
 startCuratorSessionTracking(data.sessionId);
+if (typeof loadCuratorAnalyticsReport === 'function') loadCuratorAnalyticsReport();
 showToast('Welcome, ' + (activeCuratorAuth.role === 'main' ? 'Main Curator' : 'Curator') + '! Loaded ' + curatorSubmissions.length + ' submissions.');
 } else if (data.status === 'auth_failed') {
 showToast('Authentication Failed: Invalid curator credentials.');
@@ -9706,6 +9828,336 @@ updateLangSwitcherUI(initialLangCode);
     essentialBtn.addEventListener('click', () => saveConsent('essential'));
   }
 })();
+
+// ============================================================================
+// FULL VISITOR ANALYTICS, IP/GEO, FIELD REFUSAL, EXIT & HEATMAP TRACKER
+// ============================================================================
+(function initFullVisitorAnalytics() {
+  let sid = '';
+  try { sid = sessionStorage.getItem('rivani_analytics_sid') || ''; } catch (e) {}
+  if (!sid) {
+    sid = 'VAN-' + Date.now() + '-' + Math.floor(1000 + Math.random() * 9000);
+    try { sessionStorage.setItem('rivani_analytics_sid', sid); } catch (e) {}
+  }
+
+  const startMs = Date.now();
+  const ua = navigator.userAgent || '';
+  const deviceType = /Mobi|Android|iPhone|iPod/i.test(ua) ? 'Mobile' : (/iPad|Tablet/i.test(ua) ? 'Tablet' : 'Desktop');
+  const os = /Mac OS X/i.test(ua) ? 'macOS' : (/Windows/i.test(ua) ? 'Windows' : (/Android/i.test(ua) ? 'Android' : (/iPhone|iPad/i.test(ua) ? 'iOS' : 'Other')));
+  const browser = /Edg\//i.test(ua) ? 'Edge' : (/Chrome\//i.test(ua) && !/Edg/i.test(ua) ? 'Chrome' : (/Safari\//i.test(ua) && !/Chrome/i.test(ua) ? 'Safari' : (/Firefox\//i.test(ua) ? 'Firefox' : 'Other')));
+  const urlParams = new URLSearchParams(window.location.search || '');
+
+  const state = {
+    sessionId: sid,
+    ip: '', city: '', region: '', country: '', timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '', isp: '',
+    deviceType, os, browser,
+    screenSize: window.innerWidth + 'x' + window.innerHeight,
+    referrer: document.referrer || 'Direct',
+    utmSource: urlParams.get('utm_source') || '',
+    utmMedium: urlParams.get('utm_medium') || '',
+    utmCampaign: urlParams.get('utm_campaign') || '',
+    currentStep: 'gate',
+    maxStepReached: 'gate',
+    furthestField: '',
+    refusedFields: new Set(),
+    heatmapPoints: [],
+    scrollDepth: 0,
+    exitStatus: 'active'
+  };
+
+  const stepRank = { gate: 0, step0: 1, step1: 2, step2: 3, step3: 4, submitted: 5 };
+  function detectCurrentStep() {
+    const ss = document.getElementById('successScreen');
+    if (ss && ss.style.display && ss.style.display !== 'none') return 'submitted';
+    const lg = document.getElementById('landingGate');
+    if (lg && !lg.classList.contains('hidden')) return 'gate';
+    const active = document.querySelector('.form-step.active');
+    return active ? active.id : 'step0';
+  }
+
+  function updateStepTracking() {
+    const s = detectCurrentStep();
+    state.currentStep = s;
+    if ((stepRank[s] || 0) > (stepRank[state.maxStepReached] || 0)) {
+      state.maxStepReached = s;
+    }
+    if (s === 'submitted') state.exitStatus = 'submitted';
+  }
+
+  function scanRefusedFields() {
+    const activeStepEl = document.querySelector('.form-step.active') || document.getElementById('landingGate');
+    if (!activeStepEl) return;
+    activeStepEl.querySelectorAll('input, textarea, select').forEach(el => {
+      if (el.type === 'hidden' || el.type === 'file' || el.type === 'checkbox') return;
+      const key = el.id || el.name || el.className.split(' ')[0];
+      if (!key) return;
+      if (!String(el.value || '').trim()) {
+        state.refusedFields.add(key);
+      } else {
+        state.refusedFields.delete(key);
+      }
+    });
+  }
+
+  // Fetch IP & Geolocation once per session
+  (async function fetchGeo() {
+    try {
+      const cached = sessionStorage.getItem('rivani_geo_cache');
+      if (cached) {
+        Object.assign(state, JSON.parse(cached));
+        return;
+      }
+    } catch (e) {}
+    try {
+      const r = await fetch('https://ipapi.co/json/');
+      if (r.ok) {
+        const g = await r.json();
+        state.ip = g.ip || '';
+        state.city = g.city || '';
+        state.region = g.region || '';
+        state.country = g.country_name || g.country || '';
+        state.timezone = g.timezone || state.timezone;
+        state.isp = g.org || '';
+      }
+    } catch (e) {
+      try {
+        const r2 = await fetch('https://ipwho.is/');
+        if (r2.ok) {
+          const g2 = await r2.json();
+          state.ip = g2.ip || '';
+          state.city = g2.city || '';
+          state.region = g2.region || '';
+          state.country = g2.country || '';
+          state.isp = (g2.connection && g2.connection.isp) ? g2.connection.isp : '';
+        }
+      } catch (e2) {}
+    }
+    try {
+      sessionStorage.setItem('rivani_geo_cache', JSON.stringify({
+        ip: state.ip, city: state.city, region: state.region, country: state.country, timezone: state.timezone, isp: state.isp
+      }));
+    } catch (e) {}
+    flushAnalytics(false);
+  })();
+
+  document.addEventListener('focusin', (e) => {
+    const t = e.target;
+    if (t && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT')) {
+      state.furthestField = t.id || t.name || t.placeholder || t.tagName;
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    updateStepTracking();
+    if (state.heatmapPoints.length < 80) {
+      const xPct = Math.round((e.clientX / Math.max(window.innerWidth, 1)) * 100);
+      const yPct = Math.round((e.clientY / Math.max(window.innerHeight, 1)) * 100);
+      state.heatmapPoints.push({ x: xPct, y: yPct, step: state.currentStep });
+    }
+  });
+
+  window.addEventListener('scroll', () => {
+    const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
+    const pct = Math.min(100, Math.round((window.scrollY / docH) * 100));
+    if (pct > state.scrollDepth) state.scrollDepth = pct;
+  }, { passive: true });
+
+  function buildPayload(isExit) {
+    updateStepTracking();
+    scanRefusedFields();
+    const emailVal = (document.getElementById('email')?.value || document.getElementById('gateEmail')?.value || '').trim().toLowerCase();
+    const phoneVal = (document.getElementById('phone')?.value || document.getElementById('gatePhone')?.value || '').trim();
+    return {
+      action: 'logVisitorAnalytics',
+      sessionId: state.sessionId,
+      email: emailVal,
+      phone: phoneVal,
+      ip: state.ip,
+      city: state.city,
+      region: state.region,
+      country: state.country,
+      timezone: state.timezone,
+      isp: state.isp,
+      deviceType: state.deviceType,
+      os: state.os,
+      browser: state.browser,
+      screenSize: state.screenSize,
+      referrer: state.referrer,
+      utmSource: state.utmSource,
+      utmCampaign: state.utmCampaign,
+      currentStep: state.currentStep,
+      maxStepReached: state.maxStepReached,
+      furthestField: state.furthestField,
+      refusedFields: Array.from(state.refusedFields).slice(0, 25),
+      heatmapPoints: state.heatmapPoints,
+      scrollDepth: state.scrollDepth,
+      durationSeconds: Math.round((Date.now() - startMs) / 1000),
+      exitStatus: isExit && state.currentStep !== 'submitted' ? ('exited_' + state.currentStep) : state.exitStatus
+    };
+  }
+
+  function flushAnalytics(isExit) {
+    const p = buildPayload(isExit);
+    if (supabaseClient) {
+      try {
+        supabaseClient.from('visitor_analytics').upsert({
+          session_id: p.sessionId,
+          email: p.email,
+          phone: p.phone,
+          ip_address: p.ip,
+          city: p.city,
+          region: p.region,
+          country: p.country,
+          timezone: p.timezone,
+          isp: p.isp,
+          device_type: p.deviceType,
+          os: p.os,
+          browser: p.browser,
+          screen_size: p.screenSize,
+          referrer: p.referrer,
+          utm_source: p.utmSource,
+          utm_campaign: p.utmCampaign,
+          current_step: p.currentStep,
+          max_step_reached: p.maxStepReached,
+          furthest_field: p.furthestField,
+          refused_fields: p.refusedFields,
+          click_heatmap: p.heatmapPoints,
+          scroll_depth: p.scrollDepth,
+          duration_seconds: p.durationSeconds,
+          exit_status: p.exitStatus,
+          updated_at: new Date().toISOString()
+        }, { onConflict: 'session_id' }).then(() => {}).catch(() => {});
+      } catch (e) {}
+    }
+    if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+      const bodyStr = JSON.stringify(p);
+      if (isExit && navigator.sendBeacon) {
+        try {
+          navigator.sendBeacon(APPS_SCRIPT_URL, new Blob([bodyStr], { type: 'text/plain;charset=utf-8' }));
+          return;
+        } catch (e) {}
+      }
+      fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: bodyStr,
+        keepalive: !!isExit
+      }).catch(() => {});
+    }
+  }
+
+  setInterval(() => flushAnalytics(false), 30000);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'hidden') flushAnalytics(true);
+  });
+  window.addEventListener('pagehide', () => flushAnalytics(true));
+  window._flushVisitorAnalytics = () => flushAnalytics(false);
+})();
+
+let _cachedAnalyticsSummary = null;
+async function loadCuratorAnalyticsReport() {
+  if (!activeCuratorAuth || !activeCuratorAuth.email) return;
+  if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) return;
+  try {
+    const resp = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'getVisitorAnalytics', curatorEmail: activeCuratorAuth.email })
+    });
+    const data = await resp.json();
+    if (data && data.status === 'success' && data.summary) {
+      _cachedAnalyticsSummary = data.summary;
+      renderCuratorAnalyticsReport(data.summary);
+    }
+  } catch (e) {
+    console.warn('Analytics report fetch error:', e);
+  }
+}
+
+function renderCuratorAnalyticsReport(s) {
+  const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  setTxt('kpiVisitors', s.totalVisitors || 0);
+  setTxt('kpiGatePassed', s.gateVerifiedOrEntered || 0);
+  setTxt('kpiSubmitted', s.submittedCount || 0);
+  const mins = Math.floor((s.avgDuration || 0) / 60);
+  const secs = (s.avgDuration || 0) % 60;
+  setTxt('kpiAvgTime', mins + 'm ' + secs + 's');
+  setTxt('kpiAvgScroll', (s.avgScroll || 0) + '%');
+
+  const funnelEl = document.getElementById('analyticsFunnelBox');
+  if (funnelEl) {
+    const f = s.funnel || {};
+    const total = Math.max(s.totalVisitors || 1, 1);
+    const steps = [
+      ['Landing Gate', f.gate || 0, s.exits?.gate || 0],
+      ['Step 0 (Overview)', f.step0 || 0, s.exits?.step0 || 0],
+      ['Step 1 (Profile)', f.step1 || 0, s.exits?.step1 || 0],
+      ['Step 2 (Portfolio)', f.step2 || 0, s.exits?.step2 || 0],
+      ['Step 3 (Review)', f.step3 || 0, s.exits?.step3 || 0],
+      ['Submitted', f.submitted || 0, 0]
+    ];
+    funnelEl.innerHTML = steps.map(([label, cnt, ex]) => {
+      const pct = Math.round((cnt / total) * 100);
+      return `<div style="margin-bottom:0.5rem;">
+        <div style="display:flex;justify-content:space-between;margin-bottom:0.15rem;">
+          <span><strong>${label}</strong></span>
+          <span>${cnt} (${pct}%)${ex ? ` · <span style="color:var(--accent-red);">${ex} exited</span>` : ''}</span>
+        </div>
+        <div style="height:6px;background:rgba(128,128,128,0.18);border-radius:999px;overflow:hidden;">
+          <div style="height:100%;width:${pct}%;background:var(--accent-red);border-radius:999px;"></div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  const refEl = document.getElementById('analyticsRefusedBox');
+  if (refEl) {
+    const entries = Object.entries(s.refusedFields || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
+    refEl.innerHTML = entries.length
+      ? entries.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:0.3rem 0;border-bottom:1px solid var(--border-subtle);"><span>${escapeHtml(k)}</span><strong>${v} skips</strong></div>`).join('')
+      : 'No skipped/refused fields recorded yet.';
+  }
+
+  const tbody = document.getElementById('analyticsVisitorsTbody');
+  if (tbody) {
+    const rows = s.recentSessions || [];
+    tbody.innerHTML = rows.length ? rows.map(r => `
+      <tr style="border-bottom:1px solid var(--border-subtle);">
+        <td style="padding:0.45rem;white-space:nowrap;">${escapeHtml(r.lastSeen)}</td>
+        <td style="padding:0.45rem;"><strong>${escapeHtml(r.email || 'Anonymous')}</strong><div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(r.phone || '')}</div></td>
+        <td style="padding:0.45rem;">${escapeHtml(r.ip || '—')}<div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml([r.city, r.country].filter(Boolean).join(', ') || 'Unknown')}</div></td>
+        <td style="padding:0.45rem;">${escapeHtml(r.device || '')}<div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(r.utm || r.referrer || 'Direct')}</div></td>
+        <td style="padding:0.45rem;"><strong>${escapeHtml(r.maxStep)}</strong><div style="color:var(--text-muted);font-size:0.7rem;">Field: ${escapeHtml(r.furthestField || '—')}</div></td>
+        <td style="padding:0.45rem;white-space:nowrap;">${r.durationSeconds}s / ${r.scrollDepth}%</td>
+      </tr>
+    `).join('') : '<tr><td colspan="6" style="padding:0.75rem;color:var(--text-muted);">No visitor sessions recorded yet.</td></tr>';
+  }
+
+  renderCuratorHeatmap();
+}
+
+function renderCuratorHeatmap() {
+  const canvas = document.getElementById('curatorHeatmapCanvas');
+  if (!canvas || !_cachedAnalyticsSummary) return;
+  const ctx = canvas.getContext('2d');
+  const filter = document.getElementById('heatmapStepFilter')?.value || 'ALL';
+  const pts = (_cachedAnalyticsSummary.heatmapPoints || []).filter(p => filter === 'ALL' || p.step === filter);
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  pts.forEach(pt => {
+    const cx = (pt.x / 100) * canvas.width;
+    const cy = (pt.y / 100) * canvas.height;
+    const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, 18);
+    g.addColorStop(0, 'rgba(255, 64, 85, 0.55)');
+    g.addColorStop(0.5, 'rgba(255, 179, 71, 0.25)');
+    g.addColorStop(1, 'rgba(255, 64, 85, 0)');
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+    ctx.fill();
+  });
+  const note = document.getElementById('heatmapMetaNote');
+  if (note) note.textContent = `${pts.length} recorded click(s) shown (${filter === 'ALL' ? 'all views' : filter})`;
+}
 </script>
 <div id="google_translate_element" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;"></div>
 <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
