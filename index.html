@@ -4953,6 +4953,22 @@
 
       <!-- Judge Queue Focus Mode -->
       <div id="curatorJudgeQueueView" style="display: none;"></div>
+
+      <!-- Main Curator Recycle Bin Footer Button & Panel -->
+      <div id="mainCuratorRecycleBinBar" style="display: none; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px dashed var(--border-subtle);">
+        <div style="display: flex; justify-content: flex-end;">
+          <button type="button" id="recycleBinToggleBtn" onclick="toggleCuratorRecycleBin()" class="btn-secondary" style="padding: 0.55rem 1.15rem; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px;">
+            &#128465; RECYCLE BIN (0)
+          </button>
+        </div>
+        <div id="curatorRecycleBinPanel" style="display: none; margin-top: 1rem; background: var(--bg-surface-solid); border: 1.5px solid var(--border-strong); border-radius: 16px; padding: 1.25rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.85rem;">
+            <h4 style="margin: 0; font-family: var(--font-heading); font-size: 0.95rem; font-weight: 800; text-transform: uppercase;">Recycle Bin — Deleted Artist Submissions</h4>
+            <button type="button" onclick="toggleCuratorRecycleBin()" class="btn-text-link" style="font-size: 0.75rem;">Hide</button>
+          </div>
+          <div id="curatorRecycleBinList" style="display: flex; flex-direction: column; gap: 0.65rem; font-size: 0.82rem;"></div>
+        </div>
+      </div>
     </div>
 
     <!-- GALLERY FOOTER -->
@@ -8752,6 +8768,7 @@ console.warn('Audio play error:', e);
 setTimeout(launchConfetti, 100);
 }
 let curatorSubmissions = [];
+let curatorRecycleBin = [];
 let activeCuratorAuth = { email: '', phone: '', role: 'subordinate', isOtpVerifiedCurator: false };
 let assignedCuratorProfile = null;
 let curatorTeamList = [];
@@ -8985,6 +9002,7 @@ ts: Date.now()
 } catch (e) {}
 curatorSubmissions = data.submissions || [];
 curatorTeamList = data.curatorsList || [];
+curatorRecycleBin = data.recycleBin || [];
 await mergeSupabaseEvaluationsAndRoles();
 if (data.webhooksConfigured) {
 const rmIn = document.getElementById('rivaniMainWebhookInput');
@@ -9153,6 +9171,9 @@ function switchCuratorView(mode) {
   if (controls) controls.style.display = isTel ? 'none' : 'flex';
   if (adminPanel) adminPanel.style.display = (!isTel && activeCuratorAuth.role === 'main') ? 'block' : 'none';
   if (cohortTabs) cohortTabs.style.display = (!isTel && activeCuratorAuth.role === 'main') ? 'flex' : 'none';
+  const rbBar = document.getElementById('mainCuratorRecycleBinBar');
+  if (rbBar) rbBar.style.display = (!isTel && activeCuratorAuth.role === 'main') ? 'block' : 'none';
+  if (!isTel && activeCuratorAuth.role === 'main' && typeof renderCuratorRecycleBin === 'function') renderCuratorRecycleBin();
   if (isTel) {
     if (grid) grid.style.display = 'none';
     if (galleryWall) galleryWall.style.display = 'none';
@@ -10348,9 +10369,12 @@ async function deleteCuratorSubmission(refId) {
   if (activeCuratorAuth.role !== 'main') return;
   const sub = curatorSubmissions.find(s => s.refId === refId);
   if (!sub) return;
-  if (!confirm(`Delete submission "${sub.artistName}" (${refId}) permanently from the master sheet?`)) return;
+  if (!confirm(`Move submission "${sub.artistName}" (${refId}) to the Recycle Bin? You can restore it anytime.`)) return;
   curatorSubmissions = curatorSubmissions.filter(s => s.refId !== refId);
+  const movedCopy = Object.assign({}, sub, { deletedAt: new Date().toLocaleString() });
+  curatorRecycleBin.unshift(movedCopy);
   applyCuratorFilters();
+  renderCuratorRecycleBin();
   if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
     try {
       await fetch(APPS_SCRIPT_URL, {
@@ -10364,9 +10388,69 @@ async function deleteCuratorSubmission(refId) {
           refId: refId
         })
       });
-      showToast('Submission deleted.');
+      showToast('Moved to Recycle Bin (Undo available at bottom).');
     } catch (e) {
-      showToast('Could not delete submission on server.');
+      showToast('Could not move submission to Recycle Bin on server.');
+    }
+  }
+}
+
+function toggleCuratorRecycleBin() {
+  const panel = document.getElementById('curatorRecycleBinPanel');
+  if (!panel) return;
+  const opening = panel.style.display === 'none';
+  panel.style.display = opening ? 'block' : 'none';
+  renderCuratorRecycleBin();
+  if (opening) panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+function renderCuratorRecycleBin() {
+  const btn = document.getElementById('recycleBinToggleBtn');
+  const listEl = document.getElementById('curatorRecycleBinList');
+  if (btn) btn.innerHTML = `&#128465; RECYCLE BIN (${curatorRecycleBin.length})`;
+  if (!listEl) return;
+  if (curatorRecycleBin.length === 0) {
+    listEl.innerHTML = '<div style="color: var(--text-muted); padding: 0.75rem 0;">Recycle Bin is currently empty.</div>';
+    return;
+  }
+  listEl.innerHTML = curatorRecycleBin.map(item => `
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; padding:0.75rem 0.9rem; background:var(--bg-input); border:1px solid var(--border-subtle); border-radius:10px;">
+      <div>
+        <strong style="color:var(--text-primary);">${escapeHtml(item.artistName || 'Unknown Artist')}</strong>
+        <span style="font-family:monospace; font-size:0.74rem; color:var(--text-muted); margin-left:0.4rem;">${escapeHtml(item.refId || '')}</span>
+        <div style="font-size:0.74rem; color:var(--text-secondary); margin-top:0.2rem;">${escapeHtml(item.email || 'N/A')} &bull; Deleted: ${escapeHtml(String(item.deletedAt || 'Recently'))}</div>
+      </div>
+      <button type="button" onclick="restoreCuratorSubmission('${escapeHtml(item.refId)}')" class="btn-primary" style="padding:0.42rem 0.9rem; font-size:0.7rem; font-weight:700; border-radius:8px; background:#10b981; border-color:#10b981;">&#8634; UNDO / RESTORE</button>
+    </div>
+  `).join('');
+}
+
+async function restoreCuratorSubmission(refId) {
+  if (activeCuratorAuth.role !== 'main') return;
+  const idx = curatorRecycleBin.findIndex(s => s.refId === refId);
+  if (idx === -1) return;
+  const [restored] = curatorRecycleBin.splice(idx, 1);
+  delete restored.deletedAt;
+  curatorSubmissions.unshift(restored);
+  calculateSubmissionsGrades(curatorSubmissions);
+  applyCuratorFilters();
+  renderCuratorRecycleBin();
+  if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+    try {
+      await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'restoreCuratorSubmission',
+          email: activeCuratorAuth.email,
+          phone: activeCuratorAuth.phone,
+          isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
+          refId: refId
+        })
+      });
+      showToast('Restored "' + (restored.artistName || refId) + '" back to active submissions.');
+    } catch (e) {
+      showToast('Could not restore submission on server.');
     }
   }
 }
