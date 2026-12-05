@@ -1078,6 +1078,19 @@
       line-height: 1.3;
     }
 
+    .landing-otp-email-highlight {
+      color: var(--accent-red);
+      background: rgba(163, 22, 33, 0.12);
+      padding: 0.08rem 0.42rem;
+      border-radius: 5px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    html:not(.light-mode) .landing-otp-email-highlight {
+      background: rgba(212, 55, 67, 0.2);
+    }
+
     .landing-otp-row {
       display: flex;
       gap: 0.5rem;
@@ -3635,13 +3648,13 @@
             <p class="landing-card-hint">01 / ENTER DETAILS TO LOGIN</p>
             <form id="landingGateForm" onsubmit="return false;">
               <div class="landing-field-group">
-                <label for="gateEmail">EMAIL ADDRESS</label>
-                <input type="email" id="gateEmail" placeholder="artist@domain.com" required>
+                <label for="gatePhone">PHONE NUMBER</label>
+                <input type="tel" id="gatePhone" placeholder="+91 98200 00000" required>
               </div>
 
               <div class="landing-field-group">
-                <label for="gatePhone">PHONE NUMBER</label>
-                <input type="tel" id="gatePhone" placeholder="+91 98200 00000" required>
+                <label for="gateEmail">EMAIL ADDRESS</label>
+                <input type="email" id="gateEmail" placeholder="artist@domain.com" required>
               </div>
 
               <button type="button" id="enterPortalBtn" class="btn-primary landing-enter-btn is-disabled" aria-disabled="true">
@@ -3652,7 +3665,7 @@
         </div>
 
         <div class="brutalist-left-bottom">
-          <div class="brutalist-stamp-badge" onclick="document.getElementById('gateEmail').focus()" title="Begin Enrollment">
+          <div class="brutalist-stamp-badge" onclick="document.getElementById('gatePhone').focus()" title="Begin Enrollment">
             <svg class="brutalist-stamp-ring" viewBox="0 0 100 100">
               <defs>
                 <path id="stampCirclePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
@@ -3680,7 +3693,7 @@
           <div class="landing-otp-card" style="position: relative;">
             <button type="button" id="closeOtpOverlayBtn" class="landing-otp-close-btn" aria-label="Skip OTP and close" title="Skip OTP">&times;</button>
             <div class="landing-otp-kicker">OPTIONAL EMAIL OTP</div>
-            <h3 class="landing-otp-title">Enter the OTP sent to your email</h3>
+            <h3 class="landing-otp-title">Enter the OTP sent to your <span class="landing-otp-email-highlight">email</span></h3>
             <div class="landing-otp-row">
               <input type="text" id="gateOtpInput" class="landing-otp-input" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="ENTER OTP" aria-label="Email OTP Code">
             </div>
@@ -3965,7 +3978,7 @@
             <!-- + MORE INFO TOGGLE FOR OPTIONAL FIELDS -->
             <div style="margin: 1.75rem 0 0.5rem;">
               <button type="button" id="toggleMoreInfoBtn" onclick="toggleMoreArtistInfo()" style="width: 100%; background: transparent; border: 1px solid var(--text-primary); border-radius: 10px; color: var(--text-primary); padding: 0.9rem 1.25rem; font-family: var(--font-heading); font-size: 0.8rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; display: flex; justify-content: space-between; align-items: center; transition: var(--transition-fast);">
-                <span>+ MORE INFO <span style="font-weight: 400; color: var(--text-muted); margin-left: 0.5rem;">(Optional: Education, Genre, Exhibitions, Links)</span></span>
+                <span>+ ADD MORE INFO -OPTIONAL <span style="font-weight: 400; color: var(--text-muted); margin-left: 0.5rem;">(Education, Genre, Exhibitions, Links)</span></span>
                 <span id="toggleMoreInfoIcon" style="font-size: 1.1rem; color: var(--accent-red);">+</span>
               </button>
             </div>
@@ -4101,17 +4114,6 @@
               </button>
             </div>
 
-            <div class="upload-method-card" id="methodCardBulk" role="button" tabindex="0" onclick="selectUploadChoice('bulk')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('bulk');}">
-              <div>
-                <span class="method-status" id="statusBulk">SELECT</span>
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-                <span class="icon-accent-bar"></span>
-                <h4>BULK UPLOAD FOLDER / ARCHIVE</h4>
-                <p>Quickly drag &amp; drop a folder, ZIP file, or select multiple artwork files in 1 click.</p>
-              </div>
-              <div class="method-action">QUICK ARCHIVE UPLOAD &rarr;</div>
-            </div>
-
             <div class="upload-method-card active" id="methodCardIndividual" role="button" tabindex="0" onclick="selectUploadChoice('individual')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('individual');}">
               <div>
                 <span class="method-status" id="statusIndividual">&#10003; SELECTED</span>
@@ -4121,6 +4123,17 @@
                 <p>Add titles, dimensions, creation year, medium, and prices for individual pieces.</p>
               </div>
               <div class="method-action">DETAILED ENTRY &rarr;</div>
+            </div>
+
+            <div class="upload-method-card" id="methodCardBulk" role="button" tabindex="0" onclick="selectUploadChoice('bulk')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('bulk');}">
+              <div>
+                <span class="method-status" id="statusBulk">SELECT</span>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                <span class="icon-accent-bar"></span>
+                <h4>BULK UPLOAD FOLDER / ARCHIVE</h4>
+                <p>Quickly drag &amp; drop a folder, ZIP file, or select multiple artwork files in 1 click.</p>
+              </div>
+              <div class="method-action">QUICK ARCHIVE UPLOAD &rarr;</div>
             </div>
           </div>
 
@@ -4792,18 +4805,7 @@
         </div>
 
         <div style="display: grid; grid-template-columns: 1fr 1fr;">
-          <!-- Choice 1: Dark Panel (#141414) -->
-          <div class="panel-dark" role="button" tabindex="0" onclick="selectUploadChoice('bulk')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('bulk');}" style="padding: 2rem 1.75rem; cursor: pointer; text-align: left; transition: background var(--transition-fast);" onmouseover="this.style.background='#0A0A0A'" onmouseout="this.style.background='#141414'">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
-            <span class="icon-accent-bar" style="background: #FF4055;"></span>
-            <h4 style="margin: 0 0 0.5rem 0; font-family: var(--font-heading); font-size: 0.95rem; color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">BULK UPLOAD FOLDER / ARCHIVE</h4>
-            <p style="margin: 0 0 1.5rem 0; font-size: 0.725rem; color: #C7C7C7; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.04em;">
-              QUICKLY DRAG &amp; DROP A FOLDER, ZIP FILE, OR SELECT MULTIPLE ARTWORK FILES IN 1 CLICK.
-            </p>
-            <div style="border-top: 1px solid #454545; padding-top: 0.95rem; color: #FF4055; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase;">QUICK ARCHIVE UPLOAD &rarr;</div>
-          </div>
-
-          <!-- Choice 2: Light Panel (#F5F5F5) -->
+          <!-- Choice 1: Light Panel (#F5F5F5) -->
           <div class="panel-light" role="button" tabindex="0" onclick="selectUploadChoice('individual')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('individual');}" style="padding: 2rem 1.75rem; cursor: pointer; text-align: left; transition: background var(--transition-fast);" onmouseover="this.style.background='#FFFFFF'" onmouseout="this.style.background='#F5F5F5'">
             <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#0A0A0A" stroke-width="1.5"><rect x="3" y="3" width="14" height="14"/><path d="M7 21h14V7"/></svg>
             <span class="icon-accent-bar" style="background: #A80D18;"></span>
@@ -4812,6 +4814,17 @@
               ADD TITLES, DIMENSIONS, CREATION YEAR, MEDIUM, AND PRICES FOR INDIVIDUAL PIECES.
             </p>
             <div style="border-top: 1px solid #D1D1D1; padding-top: 0.95rem; color: #A80D18; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase;">DETAILED ENTRY &rarr;</div>
+          </div>
+
+          <!-- Choice 2: Dark Panel (#141414) -->
+          <div class="panel-dark" role="button" tabindex="0" onclick="selectUploadChoice('bulk')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectUploadChoice('bulk');}" style="padding: 2rem 1.75rem; cursor: pointer; text-align: left; transition: background var(--transition-fast);" onmouseover="this.style.background='#0A0A0A'" onmouseout="this.style.background='#141414'">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.5"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+            <span class="icon-accent-bar" style="background: #FF4055;"></span>
+            <h4 style="margin: 0 0 0.5rem 0; font-family: var(--font-heading); font-size: 0.95rem; color: #FFFFFF; font-weight: 700; text-transform: uppercase; letter-spacing: 0.02em;">BULK UPLOAD FOLDER / ARCHIVE</h4>
+            <p style="margin: 0 0 1.5rem 0; font-size: 0.725rem; color: #C7C7C7; line-height: 1.55; text-transform: uppercase; letter-spacing: 0.04em;">
+              QUICKLY DRAG &amp; DROP A FOLDER, ZIP FILE, OR SELECT MULTIPLE ARTWORK FILES IN 1 CLICK.
+            </p>
+            <div style="border-top: 1px solid #454545; padding-top: 0.95rem; color: #FF4055; font-family: var(--font-heading); font-weight: 700; font-size: 0.775rem; letter-spacing: 0.08em; text-transform: uppercase;">QUICK ARCHIVE UPLOAD &rarr;</div>
           </div>
         </div>
       </div>
@@ -7170,12 +7183,14 @@ if (mediaRecorder && mediaRecorder.state === 'recording') {
 mediaRecorder.stop();
 return;
 }
-if (!window.isSecureContext) {
-showToast('Live recording requires HTTPS (https://opencall.rivaniart.co). You can upload an audio file instead.');
-return;
+if (!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
+if (audioFileInput) {
+audioFileInput.setAttribute('capture', 'microphone');
+audioFileInput.click();
+showToast('Opening device audio recorder / file picker...');
+} else {
+showToast('Live browser recording requires HTTPS. Please upload an audio file.');
 }
-if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-showToast('Audio recording is not supported in this browser. You can upload an audio file instead.');
 return;
 }
 try {
@@ -7196,8 +7211,11 @@ throw firstErr;
 }
 }
 audioChunks = [];
-const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
-mediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+const candidateMimes = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4', 'audio/ogg'];
+const supportedMime = (typeof MediaRecorder.isTypeSupported === 'function')
+  ? (candidateMimes.find(m => MediaRecorder.isTypeSupported(m)) || '')
+  : '';
+mediaRecorder = supportedMime ? new MediaRecorder(stream, { mimeType: supportedMime }) : new MediaRecorder(stream);
 mediaRecorder.ondataavailable = (ev) => {
 if (ev.data && ev.data.size > 0) audioChunks.push(ev.data);
 };
@@ -7206,18 +7224,19 @@ clearInterval(recordTimer);
 recordAudioBtn.classList.remove('recording');
 recordAudioBtn.innerHTML = '&#9679; RECORD AUDIO';
 stream.getTracks().forEach(t => t.stop());
-const finalMime = mediaRecorder.mimeType || 'audio/webm';
+const finalMime = mediaRecorder.mimeType || supportedMime || 'audio/webm';
+const ext = finalMime.indexOf('mp4') !== -1 ? 'm4a' : (finalMime.indexOf('ogg') !== -1 ? 'ogg' : 'webm');
 const blob = new Blob(audioChunks, { type: finalMime });
 const reader = new FileReader();
 reader.onloadend = () => {
 const dataUrl = reader.result;
 const b64 = dataUrl.split(',')[1];
-setCardAudio(b64, finalMime, 'recorded_audio.webm', dataUrl);
+setCardAudio(b64, finalMime, 'recorded_audio.' + ext, dataUrl);
 showToast('Audio note recorded and attached.');
 };
 reader.readAsDataURL(blob);
 };
-mediaRecorder.start();
+mediaRecorder.start(250);
 recordSeconds = 0;
 recordAudioBtn.classList.add('recording');
 recordAudioBtn.innerHTML = '&#9632; STOP (0:00)';
@@ -7228,17 +7247,23 @@ const s = String(recordSeconds % 60).padStart(2, '0');
 recordAudioBtn.innerHTML = `&#9632; STOP (${m}:${s})`;
 }, 1000);
 } catch (err) {
-if (err && (err.name === 'NotFoundError' || err.name === 'DevicesNotFoundError')) {
-showToast('Microphone not accessible — check macOS System Settings > Privacy > Microphone for your browser, or upload an audio file.');
+const errCode = (err && err.name) ? err.name : 'Error';
+if (errCode === 'NotFoundError' || errCode === 'DevicesNotFoundError') {
+showToast('No mic access (' + errCode + '). Check System Settings > Privacy > Microphone, or upload an audio file.');
+} else if (errCode === 'NotAllowedError' || errCode === 'PermissionDeniedError') {
+showToast('Microphone permission blocked (' + errCode + '). Allow Microphone in browser settings or upload an audio file.');
 } else {
-showToast('Microphone blocked — click the site icon in your browser address bar to Allow Microphone, or upload an audio file.');
+showToast('Could not start mic (' + errCode + '). You can upload an audio file instead.');
 }
 }
 });
 }
 
 if (uploadAudioBtn && audioFileInput) {
-uploadAudioBtn.addEventListener('click', () => audioFileInput.click());
+uploadAudioBtn.addEventListener('click', () => {
+audioFileInput.removeAttribute('capture');
+audioFileInput.click();
+});
 audioFileInput.addEventListener('change', (e) => {
 const file = e.target.files[0];
 if (!file) return;
@@ -7855,6 +7880,7 @@ showToast('Preparing and uploading your portfolio...');
 
 const artistNameVal = document.getElementById('fullName') ? document.getElementById('fullName').value.trim() : '';
 const emailVal = document.getElementById('email') ? document.getElementById('email').value.trim() : '';
+const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
 const nowObj = new Date();
 const yy = String(nowObj.getFullYear()).slice(-2);
 const mm = String(nowObj.getMonth() + 1).padStart(2, '0');
@@ -7942,10 +7968,15 @@ bulkFiles: validBulkFiles
 cloudLink: document.getElementById('cloudLinkInput') ? document.getElementById('cloudLinkInput').value.trim() : '',
 artworks: processedArtworks
 };
-const payloadStr = JSON.stringify(payload);
-const payloadBytes = new Blob([payloadStr]).size;
+const rawPayloadStr = JSON.stringify(payload);
+const payloadBytes = new Blob([rawPayloadStr]).size;
 payload.tracking.submissionSizeFormatted = (payloadBytes / (1024 * 1024)).toFixed(2) + " MB";
 payload.tracking.submissionSizeBytes = payloadBytes;
+if (payloadBytes > 45 * 1024 * 1024) {
+showToast('Total upload size (' + payload.tracking.submissionSizeFormatted + ') exceeds 45 MB. Please use a Google Drive link in Step 2.');
+return;
+}
+const payloadStr = JSON.stringify(payload);
 
 if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
 const resp = await fetch(APPS_SCRIPT_URL, {
@@ -7953,24 +7984,39 @@ method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 body: payloadStr
 });
+if (!resp.ok && resp.type !== 'opaque') {
+throw new Error('Submission server returned HTTP ' + resp.status);
+}
+let resData = null;
 try {
-const resData = await resp.json();
-if (resData && resData.refId) generatedRefId = resData.refId;
+resData = await resp.json();
 } catch (e) {}
+if (resData && resData.status === 'error') {
+throw new Error(resData.message || 'Drive save failed on server.');
+}
+if (resData && resData.refId) generatedRefId = resData.refId;
 } else {
 showToast('Submission endpoint is not configured.');
+return;
 }
 
 try {
 localStorage.setItem('rivani_artist_profile_' + emailVal.toLowerCase(), JSON.stringify(payload.artistProfile));
 } catch (e) {}
 localStorage.removeItem('rivani_open_call_draft');
+try {
 recordArtistLead(emailVal, phoneVal, { status: 'SUBMITTED' });
 logArtistActivityToSupabase('application_submitted', 'Submitted application ' + generatedRefId, { ref_id: generatedRefId });
+} catch (logErr) {
+console.warn('Non-blocking post-submit log error:', logErr);
+}
 showSuccessScreen(artistNameVal, emailVal, processedArtworks.length, generatedRefId);
 } catch (err) {
 console.error('Submission upload error:', err);
-showToast('Upload failed. Please check your connection or paste a Google Drive link in Step 2.');
+const errMsg = (err && err.message) ? err.message : '';
+showToast(errMsg && !errMsg.includes('Failed to fetch')
+? ('Upload failed: ' + errMsg)
+: 'Upload failed. Please check your connection or paste a Google Drive link in Step 2.');
 } finally {
 if (submitBtnEl) submitBtnEl.disabled = false;
 if (submitBtnText) submitBtnText.textContent = originalBtnText;
@@ -8054,7 +8100,7 @@ try {
 const audio = document.getElementById('applauseAudio');
 if (audio) {
 audio.currentTime = 0;
-audio.volume = 0.6;
+audio.volume = 0.2;
 audio.play().catch(e => console.log('Audio autoplay prevented:', e));
 }
 } catch (e) {
