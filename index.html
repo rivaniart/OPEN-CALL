@@ -6403,6 +6403,7 @@ if (landingOtpStatus) landingOtpStatus.textContent = 'Supabase not configured ye
 return;
 }
 _isVerifyingOtp = true;
+window._otpFlowHandlingRedirect = true;
 if (gateOtpInput) gateOtpInput.classList.remove('otp-error');
 if (landingOtpStatus) landingOtpStatus.textContent = 'Verifying OTP...';
 try {
@@ -6429,6 +6430,7 @@ if (landingOtpStatus) landingOtpStatus.textContent = 'Wrong or expired OTP. Plea
 showToast('Wrong or expired OTP. Please check your email and try again.');
 } finally {
 _isVerifyingOtp = false;
+window._otpFlowHandlingRedirect = false;
 }
 }
 
@@ -6521,6 +6523,7 @@ verifyOtpToken(gateOtpInput.value.trim());
 // Auto-handle Supabase Magic Link callback (works with default Supabase email template without custom SMTP)
 if (supabaseClient) {
 supabaseClient.auth.onAuthStateChange(async (event, session) => {
+if (window._otpFlowHandlingRedirect) return;
 if ((event === 'SIGNED_IN' || event === 'INITIAL_SESSION') && session && session.user && session.user.email) {
 const verifiedEmail = session.user.email.toLowerCase();
 isOtpVerified = true;
@@ -8758,10 +8761,26 @@ headers: { 'Content-Type': 'text/plain;charset=utf-8' },
 body: JSON.stringify({ action: 'checkCuratorRole', email: emailClean })
 });
 const res = await resp.json();
-if (res && res.isCurator) {
+if (res && res.status === 'success' && res.isCurator) {
 foundRole = res.role === 'main' ? 'main' : 'subordinate';
+} else if (!res || res.status !== 'success') {
+const resp2 = await fetch(APPS_SCRIPT_URL, {
+method: 'POST',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({ action: 'curatorLogin', email: emailClean, isOtpVerifiedCurator: true })
+});
+const res2 = await resp2.json();
+if (res2 && res2.status === 'success') {
+foundRole = res2.role === 'main' ? 'main' : 'subordinate';
+}
 }
 } catch (e2) {}
+}
+if (!foundRole) {
+try {
+const localMap = JSON.parse(localStorage.getItem('rivani_local_curator_roles') || '{}');
+if (localMap[emailClean]) foundRole = localMap[emailClean];
+} catch (e3) {}
 }
 if (foundRole) {
 assignedCuratorProfile = { email: emailClean, role: foundRole };
@@ -9068,6 +9087,11 @@ active: true
 }
 curatorTeamList = curatorTeamList.filter(c => c.email !== targetEmail);
 curatorTeamList.push({ email: targetEmail, role: 'subordinate', active: true });
+try {
+const localMap = JSON.parse(localStorage.getItem('rivani_local_curator_roles') || '{}');
+localMap[targetEmail] = 'subordinate';
+localStorage.setItem('rivani_local_curator_roles', JSON.stringify(localMap));
+} catch (e4) {}
 renderCuratorTeamList();
 if (input) input.value = '';
 showToast('Granted Curator Portal access to ' + targetEmail);
