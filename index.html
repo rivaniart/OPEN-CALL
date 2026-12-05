@@ -4520,7 +4520,7 @@
                 <button type="button" class="btn-text-link" id="triggerFileBtn" style="background: var(--text-primary); border: 1px solid var(--text-primary); border-radius: 999px; padding: 0.62rem 1.3rem; color: var(--bg-main); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">SELECT FILES / ARCHIVE (.ZIP, .PDF)</button>
                 <button type="button" class="btn-text-link" id="triggerFolderBtn" style="background: var(--bg-surface-solid); border: 1px solid rgba(128, 128, 128, 0.35); border-radius: 999px; padding: 0.62rem 1.3rem; color: var(--text-primary); font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none; cursor: pointer; display: inline-flex; align-items: center; gap: 0.4rem;">SELECT ENTIRE FOLDER</button>
               </div>
-              <input type="file" id="bulkZipFile" data-dropzone="bulkZipDropzone" multiple accept="image/*,.pdf,.zip,.rar,.tar" style="display: none;">
+              <input type="file" id="bulkZipFile" data-dropzone="bulkZipDropzone" multiple accept="image/jpeg,image/png,image/webp,image/heic,image/heif,image/tiff,image/gif,.pdf,.zip,.rar,.7z,.tar" style="display: none;">
               <input type="file" id="bulkFolderFile" webkitdirectory directory multiple style="display: none;">
             </div>
             <div class="file-preview-badge" id="bulkZipBadge" style="border-radius: 10px; margin-top: 0.75rem;">
@@ -5854,7 +5854,7 @@ if (birthDateInputInit) {
 }
 
 // Google Apps Script Web App Endpoint (replace with your published /exec URL)
-const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxw8CTfqSVpLoFs3F_09o0oUo3D_-XsvJioFtqRSsqxuUbJ-0I-hUBoVa9qy-RxXvj1/exec";
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyLLD6ngxtEk3mK33qdEBL9GVksiJOzON9CR82LPto7jo3JsiPSuPYHH4ggW2eKAEZaCg/exec";
 // Supabase Project Credentials (replace with your Supabase URL and public anon key)
 const SUPABASE_URL = "https://ayuycqyrzywvldkjjled.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_uSoP7CpsgxRf6KmRAMgS_A_t-7NcY6F";
@@ -8389,6 +8389,57 @@ mimeType: dataUrl.split(';')[0].split(':')[1]
 img.src = dataUrl;
 });
 }
+function isDangerousClientFile(file) {
+  if (!file) return false;
+  const nameLow = (file.name || '').toLowerCase();
+  const typeLow = (file.type || '').toLowerCase();
+  if (/\.(exe|dll|msi|bat|cmd|com|scr|vbs|vbe|js|jse|ps1|psm1|sh|bash|php|phtml|py|pl|rb|jar|app|dmg|pkg|hta|html|htm|svg|swf|lnk|reg)$/.test(nameLow)) {
+    return true;
+  }
+  const badMimes = ['image/svg+xml', 'text/html', 'application/javascript', 'text/javascript', 'application/x-msdownload', 'application/x-dosexec', 'application/x-executable', 'application/x-sh'];
+  return badMimes.some(m => typeLow.includes(m));
+}
+
+async function uploadLargeFileToDriveChunked(file, folderId, onProgress) {
+  const initResp = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      action: 'initDriveResumableUpload',
+      folderId: folderId,
+      fileName: file.name,
+      mimeType: file.type || 'application/octet-stream',
+      fileSize: file.size,
+      origin: window.location.origin
+    })
+  });
+  const initData = await initResp.json();
+  if (!initData || initData.status !== 'success' || !initData.uploadUrl) {
+    throw new Error(initData?.message || ('Could not initialize upload for ' + file.name));
+  }
+  const chunkSize = 8 * 1024 * 1024;
+  let offset = 0;
+  while (offset < file.size) {
+    const end = Math.min(offset + chunkSize, file.size);
+    const slice = file.slice(offset, end);
+    const putResp = await fetch(initData.uploadUrl, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': file.type || 'application/octet-stream',
+        'Content-Range': `bytes ${offset}-${end - 1}/${file.size}`
+      },
+      body: slice
+    });
+    if (!putResp.ok && putResp.status !== 308) {
+      throw new Error('Chunk upload failed for ' + file.name + ' (HTTP ' + putResp.status + ')');
+    }
+    offset = end;
+    if (typeof onProgress === 'function') {
+      onProgress(Math.round((offset / file.size) * 100));
+    }
+  }
+}
+
 async function triggerActualSubmission() {
 const submitBtnEl = document.getElementById('preSubmitBtn');
 const submitBtnText = submitBtnEl ? submitBtnEl.querySelector('.btn-text') : null;
@@ -8415,10 +8466,37 @@ const bulkFilesList = (window._selectedBulkFiles && window._selectedBulkFiles.le
   ? window._selectedBulkFiles
   : (document.getElementById('bulkZipFile')?.files?.length ? Array.from(document.getElementById('bulkZipFile').files) : []);
 
+const allSelectedFiles = [cvFile, headshotFile, ...bulkFilesList].filter(Boolean);
+for (const f of allSelectedFiles) {
+  if (isDangerousClientFile(f)) {
+    throw new Error('Blocked unsafe file type: ' + f.name + '. Please upload images, PDFs, audio, or archives only.');
+  }
+  if (f.size > 500 * 1024 * 1024) {
+    throw new Error('File "' + f.name + '" exceeds the 500 MB maximum limit.');
+  }
+}
+const totalRawBytes = allSelectedFiles.reduce((acc, f) => acc + (f.size || 0), 0);
+if (totalRawBytes > 500 * 1024 * 1024) {
+  throw new Error('Total selected files exceed 500 MB. Please reduce size or use a Google Drive link in Step 2.');
+}
+
+// Keep inline base64 POST under ~25 MB raw; stream larger bulk files (up to 500 MB) directly to Drive in chunks
+const smallBulkFiles = [];
+const largeBulkFiles = [];
+let runningInlineBytes = (cvFile?.size || 0) + (headshotFile?.size || 0);
+for (const bf of bulkFilesList) {
+  if (bf.size <= 10 * 1024 * 1024 && (runningInlineBytes + bf.size) <= 24 * 1024 * 1024) {
+    smallBulkFiles.push(bf);
+    runningInlineBytes += bf.size;
+  } else {
+    largeBulkFiles.push(bf);
+  }
+}
+
 const [cvEncoded, headshotEncoded, ...bulkEncodedArr] = await Promise.all([
 fileToBase64(cvFile),
 fileToBase64(headshotFile),
-...bulkFilesList.map(f => fileToBase64(f))
+...smallBulkFiles.map(f => fileToBase64(f))
 ]);
 const validBulkFiles = bulkEncodedArr.filter(Boolean);
 
@@ -8490,14 +8568,11 @@ artworks: processedArtworks
 };
 const rawPayloadStr = JSON.stringify(payload);
 const payloadBytes = new Blob([rawPayloadStr]).size;
-payload.tracking.submissionSizeFormatted = (payloadBytes / (1024 * 1024)).toFixed(2) + " MB";
-payload.tracking.submissionSizeBytes = payloadBytes;
-if (payloadBytes > 45 * 1024 * 1024) {
-showToast('Total upload size (' + payload.tracking.submissionSizeFormatted + ') exceeds 45 MB. Please use a Google Drive link in Step 2.');
-return;
-}
+payload.tracking.submissionSizeFormatted = ((payloadBytes + largeBulkFiles.reduce((a, f) => a + f.size, 0)) / (1024 * 1024)).toFixed(2) + " MB";
+payload.tracking.submissionSizeBytes = payloadBytes + largeBulkFiles.reduce((a, f) => a + f.size, 0);
 const payloadStr = JSON.stringify(payload);
 
+let targetFolderId = '';
 if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
 const resp = await fetch(APPS_SCRIPT_URL, {
 method: 'POST',
@@ -8515,9 +8590,22 @@ if (resData && resData.status === 'error') {
 throw new Error(resData.message || 'Drive save failed on server.');
 }
 if (resData && resData.refId) generatedRefId = resData.refId;
+if (resData && resData.folderId) targetFolderId = resData.folderId;
 } else {
 showToast('Submission endpoint is not configured.');
 return;
+}
+
+if (largeBulkFiles.length > 0) {
+  if (!targetFolderId) {
+    throw new Error('Could not obtain Drive folder ID for large file upload. Please deploy the updated Code.gs.');
+  }
+  for (let li = 0; li < largeBulkFiles.length; li++) {
+    const lf = largeBulkFiles[li];
+    await uploadLargeFileToDriveChunked(lf, targetFolderId, (pct) => {
+      if (submitBtnText) submitBtnText.textContent = `UPLOADING ${li + 1}/${largeBulkFiles.length} (${pct}%)...`;
+    });
+  }
 }
 
 try {
@@ -10750,7 +10838,12 @@ async function loadCuratorAnalyticsReport() {
       const resp = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ action: 'getVisitorAnalytics', curatorEmail: activeCuratorAuth.email })
+        body: JSON.stringify({
+        action: 'getVisitorAnalytics',
+        email: activeCuratorAuth.email,
+        phone: activeCuratorAuth.phone,
+        curatorEmail: activeCuratorAuth.email
+      })
       });
       const data = await resp.json();
       if (data && data.status === 'success' && data.summary) {
