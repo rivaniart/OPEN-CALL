@@ -10208,21 +10208,18 @@ if (imageFiles.length > 0) {
       const myRev = revList.find(r => r.curatorEmail === myEmail) || { vote: 'none', curated: false, stars: 0, note: '' };
       const cacheKey = (refId || '') + '::' + f.id;
       _artworkCurationCache[cacheKey] = { ...myRev, fileName: f.name };
-      const starsHtml = [1, 2, 3, 4, 5].map(st =>
-        `<button type="button" onclick="updateArtworkCurationField('${escapeHtml(refId || '')}','${escapeHtml(f.id)}','stars',${st})" style="background:none;border:none;padding:0 2px;cursor:pointer;font-size:1rem;color:${st <= (myRev.stars || 0) ? '#d4af37' : 'var(--text-muted)'};" title="${st} Star(s)">&#9733;</button>`
-      ).join('');
       const teamAvg = revList.filter(r => r.stars > 0);
       const avgTxt = teamAvg.length ? `Team Avg: ${(teamAvg.reduce((a, b) => a + b.stars, 0) / teamAvg.length).toFixed(1)}&#9733;` : '';
-      return `<div id="artCard_${escapeHtml(f.id)}" style="border:1.5px solid ${myRev.curated ? '#34d399' : 'var(--border-subtle)'}; border-radius:12px; overflow:hidden; background:var(--bg-surface-solid); display:flex; flex-direction:column;">` +
+      return `<div id="artCard_${escapeHtml(targetContainerId)}_${escapeHtml(f.id)}" style="border:1.5px solid ${myRev.curated ? '#34d399' : 'var(--border-subtle)'}; border-radius:12px; overflow:hidden; background:var(--bg-surface-solid); display:flex; flex-direction:column;">` +
         `<img src="${f.dataUrl}" alt="${escapeHtml(f.name)}" onclick="openLightbox('${f.dataUrl}', '${escapeHtml(f.name)}')" style="width:100%; height:170px; object-fit:cover; display:block; cursor:zoom-in;">` +
         `<div style="padding:0.65rem; display:flex; flex-direction:column; gap:0.45rem;">` +
           `<div style="font-size:0.74rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</div>` +
           `<div style="display:flex; gap:0.3rem;">` +
-            `<button type="button" onclick="updateArtworkCurationField('${escapeHtml(refId || '')}','${escapeHtml(f.id)}','vote','up','${escapeHtml(targetContainerId)}')" style="flex:1;padding:0.28rem;font-size:0.68rem;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid ${myRev.vote === 'up' ? '#34d399' : 'var(--border-subtle)'};background:${myRev.vote === 'up' ? 'rgba(52,211,153,0.18)' : 'transparent'};color:var(--text-primary);">&#9650; UP</button>` +
-            `<button type="button" onclick="updateArtworkCurationField('${escapeHtml(refId || '')}','${escapeHtml(f.id)}','vote','down','${escapeHtml(targetContainerId)}')" style="flex:1;padding:0.28rem;font-size:0.68rem;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid ${myRev.vote === 'down' ? 'var(--accent-red)' : 'var(--border-subtle)'};background:${myRev.vote === 'down' ? 'rgba(163,22,33,0.15)' : 'transparent'};color:var(--text-primary);">&#9660; DOWN</button>` +
-            `<button type="button" onclick="updateArtworkCurationField('${escapeHtml(refId || '')}','${escapeHtml(f.id)}','curated',${!myRev.curated},'${escapeHtml(targetContainerId)}')" style="flex:1.2;padding:0.28rem;font-size:0.68rem;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid ${myRev.curated ? '#34d399' : 'var(--border-subtle)'};background:${myRev.curated ? '#34d399' : 'transparent'};color:${myRev.curated ? '#060608' : 'var(--text-primary)'};">${myRev.curated ? '&#10003; CURATED' : 'CURATE'}</button>` +
+            `<button type="button" data-art-vote="up" onclick="updateArtworkCurationField('${escapeHtml(refId || '')}','${escapeHtml(f.id)}','vote','up','${escapeHtml(targetContainerId)}')" style="flex:1;padding:0.28rem;font-size:0.68rem;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid ${myRev.vote === 'up' ? '#34d399' : 'var(--border-subtle)'};background:${myRev.vote === 'up' ? 'rgba(52,211,153,0.18)' : 'transparent'};color:var(--text-primary);">&#9650; UP</button>` +
+            `<button type="button" data-art-vote="down" onclick="updateArtworkCurationField('${escapeHtml(refId || '')}','${escapeHtml(f.id)}','vote','down','${escapeHtml(targetContainerId)}')" style="flex:1;padding:0.28rem;font-size:0.68rem;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid ${myRev.vote === 'down' ? 'var(--accent-red)' : 'var(--border-subtle)'};background:${myRev.vote === 'down' ? 'rgba(163,22,33,0.15)' : 'transparent'};color:var(--text-primary);">&#9660; DOWN</button>` +
+            `<button type="button" data-art-curate="1" onclick="updateArtworkCurationField('${escapeHtml(refId || '')}','${escapeHtml(f.id)}','curated',null,'${escapeHtml(targetContainerId)}')" style="flex:1.2;padding:0.28rem;font-size:0.68rem;font-weight:700;border-radius:6px;cursor:pointer;border:1px solid ${myRev.curated ? '#34d399' : 'var(--border-subtle)'};background:${myRev.curated ? '#34d399' : 'transparent'};color:${myRev.curated ? '#060608' : 'var(--text-primary)'};">${myRev.curated ? '&#10003; CURATED' : 'CURATE'}</button>` +
           `</div>` +
-          `<div style="display:flex; justify-content:space-between; align-items:center;"><div>${[1, 2, 3, 4, 5].map(st => `<button type="button" onclick="updateArtworkCurationField('${escapeHtml(refId || '')}','${escapeHtml(f.id)}','stars',${st},'${escapeHtml(targetContainerId)}')" style="background:none;border:none;padding:0 2px;cursor:pointer;font-size:1rem;color:${st <= (myRev.stars || 0) ? '#d4af37' : 'var(--text-muted)'};" title="${st} Star(s)">&#9733;</button>`).join('')}</div><span style="font-size:0.66rem;color:var(--text-muted);">${avgTxt}</span></div>` +
+          `<div style="display:flex; justify-content:space-between; align-items:center;"><div data-art-stars="1">${[1, 2, 3, 4, 5].map(st => `<button type="button" data-star="${st}" onclick="updateArtworkCurationField('${escapeHtml(refId || '')}','${escapeHtml(f.id)}','stars',${st},'${escapeHtml(targetContainerId)}')" style="background:none;border:none;padding:0 2px;cursor:pointer;font-size:1rem;color:${st <= (myRev.stars || 0) ? '#d4af37' : 'var(--text-muted)'};" title="${st} Star(s)">&#9733;</button>`).join('')}</div><span style="font-size:0.66rem;color:var(--text-muted);">${avgTxt}</span></div>` +
           `<textarea placeholder="Note on this artwork..." onblur="updateArtworkCurationField('${escapeHtml(refId || '')}','${escapeHtml(f.id)}','note',this.value,'${escapeHtml(targetContainerId)}')" style="width:100%;height:46px;padding:0.35rem 0.45rem;font-size:0.72rem;border-radius:6px;border:1px solid var(--border-subtle);background:var(--bg-input);color:var(--text-primary);resize:vertical;">${escapeHtml(myRev.note || '')}</textarea>` +
         `</div>` +
       `</div>`;
@@ -10237,7 +10234,7 @@ if (otherFiles.length > 0) {
       if (f.dataUrl) {
         return `<a href="${f.dataUrl}" download="${escapeHtml(f.name)}" style="display:flex; flex-direction:column; justify-content:center; padding:0.75rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-surface-solid); color:var(--text-primary); text-decoration:none; gap:0.25rem;"><strong style="font-size:0.74rem; word-break:break-word;">${escapeHtml(f.name)}</strong><span style="font-size:0.68rem; color:var(--accent-red);">Download (${sizeKb} KB)</span></a>`;
       }
-      return `<div style="padding:0.75rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-surface-solid);"><strong style="font-size:0.74rem; word-break:break-word;">${escapeHtml(f.name)}</strong><div style="font-size:0.68rem; color:var(--text-muted);">${sizeKb} KB (Open in Drive)</div></div>`;
+      return `<a href="https://drive.google.com/file/d/${encodeURIComponent(f.id)}/view" target="_blank" rel="noopener" style="display:flex; flex-direction:column; justify-content:center; padding:0.75rem; border:1px solid var(--border-subtle); border-radius:8px; background:var(--bg-surface-solid); color:var(--text-primary); text-decoration:none; gap:0.25rem;"><strong style="font-size:0.74rem; word-break:break-word;">${escapeHtml(f.name)}</strong><div style="font-size:0.68rem; color:#34d399; font-weight:600;">${Math.round(sizeKb / 1024 * 10) / 10} MB &bull; Open in Drive &rarr;</div></a>`;
     }).join('') + `</div>`;
 }
 container.innerHTML = htmlOut || 'No viewable files found.';
@@ -10251,14 +10248,40 @@ async function updateArtworkCurationField(refId, fileId, field, value, targetCon
   const cur = _artworkCurationCache[key] || { vote: 'none', curated: false, stars: 0, note: '', fileName: '' };
   if (field === 'vote') {
     cur.vote = (cur.vote === value) ? 'none' : value;
+  } else if (field === 'curated') {
+    cur.curated = !cur.curated;
   } else {
     cur[field] = value;
   }
   _artworkCurationCache[key] = cur;
-  if (field !== 'note') {
-    const sub = curatorSubmissions.find(s => s.refId === refId);
-    if (sub) loadCuratorDriveFiles(sub.driveFolderLink, refId, targetContainerId);
+
+  // Instant optimistic DOM update without wiping images or racing the server save
+  const cardEl = document.getElementById('artCard_' + targetContainerId + '_' + fileId);
+  if (cardEl) {
+    cardEl.style.borderColor = cur.curated ? '#34d399' : 'var(--border-subtle)';
+    const upBtn = cardEl.querySelector('[data-art-vote="up"]');
+    const downBtn = cardEl.querySelector('[data-art-vote="down"]');
+    const curBtn = cardEl.querySelector('[data-art-curate="1"]');
+    if (upBtn) {
+      upBtn.style.borderColor = cur.vote === 'up' ? '#34d399' : 'var(--border-subtle)';
+      upBtn.style.background = cur.vote === 'up' ? 'rgba(52,211,153,0.18)' : 'transparent';
+    }
+    if (downBtn) {
+      downBtn.style.borderColor = cur.vote === 'down' ? 'var(--accent-red)' : 'var(--border-subtle)';
+      downBtn.style.background = cur.vote === 'down' ? 'rgba(163,22,33,0.15)' : 'transparent';
+    }
+    if (curBtn) {
+      curBtn.style.borderColor = cur.curated ? '#34d399' : 'var(--border-subtle)';
+      curBtn.style.background = cur.curated ? '#34d399' : 'transparent';
+      curBtn.style.color = cur.curated ? '#060608' : 'var(--text-primary)';
+      curBtn.innerHTML = cur.curated ? '&#10003; CURATED' : 'CURATE';
+    }
+    cardEl.querySelectorAll('[data-star]').forEach(sb => {
+      const stNum = Number(sb.getAttribute('data-star'));
+      sb.style.color = stNum <= (cur.stars || 0) ? '#d4af37' : 'var(--text-muted)';
+    });
   }
+
   if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) return;
   try {
     await fetch(APPS_SCRIPT_URL, {
