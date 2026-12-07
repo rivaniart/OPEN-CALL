@@ -4196,7 +4196,7 @@
               <button type="button" id="resendOtpLink" class="landing-otp-resend-link">Resend OTP</button>
             </div>
             <p class="landing-otp-note">
-              Mandatory for all artists &amp; curators. Sent via Gmail from Rivani Artist Connect &mdash; check Spam or Promotions if you don&rsquo;t see it right away.
+              Mandatory for all artists &amp; curators. Sent via Gmail from Rivani Artist Connect &mdash; check Spam or Promotions if you don&rsquo;t see it right away. Need help? Contact us via email at <a href="mailto:artistconnect@rivaniart.com" style="color: var(--accent-red); font-weight: 700; text-decoration: underline;">artistconnect@rivaniart.com</a>.
             </p>
           </div>
         </div>
@@ -6595,8 +6595,10 @@ gateOtpInput.classList.remove('otp-error');
 void gateOtpInput.offsetWidth;
 gateOtpInput.classList.add('otp-error');
 }
-const msg = (err && err.message) ? err.message : 'Wrong or expired OTP. Please try again.';
-if (landingOtpStatus) landingOtpStatus.textContent = msg;
+const msg = (err && err.message) ? err.message : 'Wrong or expired OTP. Please try again or email artistconnect@rivaniart.com.';
+if (landingOtpStatus) {
+  landingOtpStatus.innerHTML = `${escapeHtml(msg)} <a href="mailto:artistconnect@rivaniart.com" style="color: var(--accent-red); text-decoration: underline; font-weight: 700; margin-left: 0.25rem;">Contact us</a>`;
+}
 showToast(msg);
 } finally {
 _isVerifyingOtp = false;
