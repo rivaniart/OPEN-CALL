@@ -4079,6 +4079,299 @@
         padding: 1.35rem !important;
       }
     }
+
+    /* How to Use & FAQ Modal Styling */
+    .faq-guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .faq-guide-step {
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1rem 1.1rem;
+    }
+
+    .faq-guide-num {
+      font-family: var(--font-heading);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 0.35rem;
+    }
+
+    .faq-guide-title {
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 0.3rem;
+    }
+
+    .faq-guide-desc {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .faq-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .faq-search-input {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.88rem;
+      outline: none;
+    }
+
+    .faq-search-input:focus {
+      border-color: var(--accent-red);
+    }
+
+    .faq-cats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .faq-cat-pill {
+      padding: 0.36rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-solid);
+      color: var(--text-secondary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .faq-cat-pill.active,
+    .faq-cat-pill:hover {
+      border-color: var(--accent-red);
+      background: rgba(163, 22, 33, 0.1);
+      color: var(--accent-red);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .faq-item {
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      background: var(--bg-surface-solid);
+      overflow: hidden;
+      transition: border-color 0.2s ease;
+    }
+
+    .faq-item.open {
+      border-color: rgba(163, 22, 33, 0.35);
+    }
+
+    .faq-question-btn {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 1rem 1.15rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      text-align: left;
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .faq-chevron {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-red);
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 1.15rem 1.05rem 1.15rem;
+      font-size: 0.86rem;
+      line-height: 1.68;
+      color: var(--text-secondary);
+      border-top: 1px solid var(--border-subtle);
+      padding-top: 0.85rem;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    /* Curator Zoomed Image Lightbox With Navigation & Artwork Specs */
+    .lightbox-shell {
+      position: relative;
+      width: min(94vw, 1280px);
+      max-height: 92vh;
+      display: flex;
+      gap: 1.15rem;
+      align-items: stretch;
+      justify-content: center;
+    }
+
+    .lightbox-stage {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-img-frame {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .lightbox-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 46px;
+      height: 46px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      background: rgba(14, 14, 18, 0.72);
+      backdrop-filter: blur(10px);
+      color: #ffffff;
+      font-size: 1.55rem;
+      line-height: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      z-index: 4;
+      transition: background-color 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lightbox-nav-btn:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      transform: translateY(-50%) scale(1.06);
+    }
+
+    .lightbox-nav-prev { left: 12px; }
+    .lightbox-nav-next { right: 12px; }
+
+    .lightbox-thumbs-bar {
+      display: flex;
+      gap: 0.4rem;
+      margin-top: 0.65rem;
+      max-width: 100%;
+      overflow-x: auto;
+      padding: 0.25rem;
+    }
+
+    .lightbox-thumb-dot {
+      width: 46px;
+      height: 46px;
+      border-radius: 8px;
+      object-fit: cover;
+      cursor: pointer;
+      opacity: 0.55;
+      border: 2px solid transparent;
+      flex-shrink: 0;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+
+    .lightbox-thumb-dot.active,
+    .lightbox-thumb-dot:hover {
+      opacity: 1;
+      border-color: var(--accent-red);
+    }
+
+    .lightbox-details-panel {
+      width: 350px;
+      flex-shrink: 0;
+      background: rgba(20, 20, 24, 0.94);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 1.25rem 1.3rem;
+      color: #f4f4f6;
+      overflow-y: auto;
+      max-height: 86vh;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .lightbox-spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .lightbox-spec-tile {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+      padding: 0.55rem 0.7rem;
+    }
+
+    .lightbox-spec-label {
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: rgba(255, 255, 255, 0.58);
+      font-weight: 700;
+      margin-bottom: 0.2rem;
+    }
+
+    .lightbox-spec-val {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: #ffffff;
+      word-break: break-word;
+    }
+
+    @media (max-width: 920px) {
+      .lightbox-shell {
+        flex-direction: column;
+        overflow-y: auto;
+        max-height: 92vh;
+      }
+      .lightbox-details-panel {
+        width: 100%;
+        max-height: none;
+      }
+    }
   </style>
 </head>
 <body>
@@ -4090,6 +4383,7 @@
       <span>OPEN CALL 2026/2027, EDITION 01</span>
       <div class="brutalist-topbar-links">
         <button type="button" onclick="openModal('aboutModal')">ABOUT</button>
+        <button type="button" onclick="openModal('faqModal')">USER GUIDE</button>
         <button type="button" onclick="openModal('termsModal')">TERMS</button>
         <div class="lang-switcher-wrap notranslate" translate="no">
           <button type="button" class="lang-switcher-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleLangMenu(this)" title="Change website language">
@@ -4219,6 +4513,7 @@
         <button type="button" id="curatorPortalSwitchBtn" style="display: none; color: var(--accent-red); font-weight: 700;" onclick="openAssignedCuratorPortal()">CURATOR PORTAL &rarr;</button>
         <button type="button" onclick="goToStep(0)">HOME</button>
         <button type="button" onclick="openModal('aboutModal')">ABOUT</button>
+        <button type="button" onclick="openModal('faqModal')">USER GUIDE</button>
         <button type="button" onclick="openModal('termsModal')">TERMS</button>
         <div class="lang-switcher-wrap notranslate" translate="no">
           <button type="button" class="lang-switcher-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleLangMenu(this)" title="Change website language">
@@ -5127,6 +5422,8 @@
           <span style="color: var(--border-subtle);">&bull;</span>
           <button type="button" class="btn-text-link" onclick="openModal('aboutModal')">About</button>
           <span style="color: var(--border-subtle);">&bull;</span>
+          <button type="button" class="btn-text-link" onclick="openModal('faqModal')">User Guide</button>
+          <span style="color: var(--border-subtle);">&bull;</span>
           <button type="button" class="btn-text-link" onclick="openModal('termsModal')">Terms & Conditions</button>
           <span style="color: var(--border-subtle);">&bull;</span>
           <button type="button" class="btn-text-link" onclick="openModal('privacyModal')">Privacy Policy & Disclaimer</button>
@@ -5152,10 +5449,18 @@
 
   <!-- LIGHTBOX PREVIEW MODAL -->
   <div id="lightboxModal" class="modal-overlay" onclick="closeModal('lightboxModal')">
-    <div style="position: relative; max-width: 90vw; max-height: 90vh; text-align: center;" onclick="event.stopPropagation();">
-      <img id="lightboxImg" src="" alt="High-Res Preview" style="max-width: 100%; max-height: 80vh; border-radius: var(--radius-md); box-shadow: 0 25px 50px rgba(0,0,0,0.6); display: block; margin: 0 auto; border: 3px solid var(--border-subtle);">
-      <div id="lightboxCaption" style="font-family: var(--font-heading); font-size: 0.9rem; color: #ffffff; margin-top: 0.85rem; font-weight: 500; text-shadow: 0 2px 8px rgba(0,0,0,0.8);"></div>
-      <button type="button" class="modal-close-btn" onclick="closeModal('lightboxModal')" style="position: absolute; top: -40px; right: 0; color: #ffffff; font-size: 2rem;">&times;</button>
+    <div class="lightbox-shell" onclick="event.stopPropagation();">
+      <button type="button" class="modal-close-btn" onclick="closeModal('lightboxModal')" style="position: fixed; top: 18px; right: 24px; color: #ffffff; font-size: 2.2rem; z-index: 10; background: rgba(0,0,0,0.45); width: 42px; height: 42px; border-radius: 999px; display: flex; align-items: center; justify-content: center;">&times;</button>
+      <div class="lightbox-stage">
+        <div class="lightbox-img-frame">
+          <button type="button" id="lightboxPrevBtn" class="lightbox-nav-btn lightbox-nav-prev" onclick="navigateLightbox(-1)" aria-label="Previous image" title="Previous (Left Arrow)" style="display:none;">&#8249;</button>
+          <img id="lightboxImg" src="" alt="High-Res Preview" style="max-width: 100%; max-height: 76vh; border-radius: var(--radius-md); box-shadow: 0 25px 50px rgba(0,0,0,0.6); display: block; margin: 0 auto; border: 2px solid rgba(255,255,255,0.16); object-fit: contain;">
+          <button type="button" id="lightboxNextBtn" class="lightbox-nav-btn lightbox-nav-next" onclick="navigateLightbox(1)" aria-label="Next image" title="Next (Right Arrow)" style="display:none;">&#8250;</button>
+        </div>
+        <div id="lightboxCaption" style="font-family: var(--font-heading); font-size: 0.86rem; color: #ffffff; margin-top: 0.75rem; font-weight: 600; text-shadow: 0 2px 8px rgba(0,0,0,0.85);"></div>
+        <div id="lightboxThumbsBar" class="lightbox-thumbs-bar" style="display:none;"></div>
+      </div>
+      <div id="lightboxDetailsPanel" class="lightbox-details-panel" style="display:none;"></div>
     </div>
   </div>
 
@@ -5967,6 +6272,176 @@
     </div>
   </div>
 
+  <!-- USER GUIDE MODAL -->
+  <div id="faqModal" class="modal-overlay" onclick="if(event.target===this) closeModal('faqModal')">
+    <div class="modal-card" style="max-width: 860px;">
+      <div class="modal-header">
+        <div class="modal-title">User Guide</div>
+        <div class="modal-header-actions">
+          <div class="lang-switcher-wrap notranslate" translate="no">
+            <button type="button" class="lang-switcher-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleLangMenu(this)" title="Change website language">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+              <span class="lang-switch-btn-label">EN</span>
+              <span style="font-size:0.6em;opacity:0.7;">&#9662;</span>
+            </button>
+            <div class="lang-switcher-menu" role="menu"></div>
+          </div>
+          <button type="button" class="modal-close-btn" onclick="closeModal('faqModal')">&times;</button>
+        </div>
+      </div>
+      <div class="modal-body" style="padding: 2rem;">
+        <p style="font-size: 0.9rem; color: var(--text-secondary); line-height: 1.65; margin: 0 0 1.35rem 0;">
+          Welcome to <strong>Rivani Artist Connect</strong>. Follow these three quick steps to submit your portfolio, or browse the frequently asked questions below.
+        </p>
+
+        <div class="faq-guide-grid">
+          <div class="faq-guide-step">
+            <div class="faq-guide-num">Step 01 &bull; Login</div>
+            <div class="faq-guide-title">Verify Email via OTP</div>
+            <div class="faq-guide-desc">Enter your phone number and email address on the home screen, then enter the verification code sent to your email.</div>
+          </div>
+          <div class="faq-guide-step">
+            <div class="faq-guide-num">Step 02 &bull; Dossier</div>
+            <div class="faq-guide-title">Complete Artist Profile</div>
+            <div class="faq-guide-desc">Share your artistic background, practice details, studio location, and optional CV (PDF).</div>
+          </div>
+          <div class="faq-guide-step">
+            <div class="faq-guide-num">Step 03 &bull; Portfolio</div>
+            <div class="faq-guide-title">Upload Works &amp; Submit</div>
+            <div class="faq-guide-desc">Add individual artworks (with optional voice notes), upload a portfolio folder up to 500 MB, or share a cloud link.</div>
+          </div>
+        </div>
+
+        <div class="faq-controls">
+          <input type="text" id="faqSearchInput" class="faq-search-input" placeholder="Search questions (e.g. login, uploads, Grant, voice notes, fees)..." oninput="filterFaqItems()">
+          <div class="faq-cats-row" role="tablist" aria-label="User guide categories">
+            <button type="button" class="faq-cat-pill active" data-cat="all" onclick="setFaqCategory(this, 'all')">All</button>
+            <button type="button" class="faq-cat-pill" data-cat="login" onclick="setFaqCategory(this, 'login')">Login &amp; Verification</button>
+            <button type="button" class="faq-cat-pill" data-cat="uploads" onclick="setFaqCategory(this, 'uploads')">Uploads &amp; Media</button>
+            <button type="button" class="faq-cat-pill" data-cat="grants" onclick="setFaqCategory(this, 'grants')">Open Call &amp; Grants</button>
+            <button type="button" class="faq-cat-pill" data-cat="support" onclick="setFaqCategory(this, 'support')">Editing &amp; Support</button>
+          </div>
+        </div>
+
+        <div class="faq-list" id="faqAccordionList">
+          <div class="faq-item open" data-cat="login">
+            <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
+              <span>How do I log in and start my application?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              On the landing screen, enter your <strong>10-digit Phone Number</strong> and <strong>Email Address</strong>. Enter the 6-digit verification code sent to your email address and click <strong>Verify</strong> to enter the portal.
+            </div>
+          </div>
+
+          <div class="faq-item" data-cat="login">
+            <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
+              <span>I did not receive my verification code. What should I do?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              Wait a few moments and check your <strong>Spam</strong>, <strong>Promotions</strong>, or <strong>All Mail</strong> folders for an email from <strong>Rivani Artist Connect</strong>. You can click <strong>Resend OTP</strong> to receive a fresh verification code. Still need help? Write to <a href="mailto:artistconnect@rivaniart.com" style="color: var(--accent-red); font-weight: 700;">artistconnect@rivaniart.com</a>.
+            </div>
+          </div>
+
+          <div class="faq-item" data-cat="uploads">
+            <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
+              <span>How should I upload my artworks &mdash; individual cards, a folder, or a cloud link?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              You can use whichever method is easiest:
+              <br>&bull; <strong>Individual Artwork Cards:</strong> Best for curatorial clarity &mdash; add title, medium, year, dimensions, price/valuation, multiple high-res photos, and a short audio voice note per piece.
+              <br>&bull; <strong>Bulk Portfolio / Folder Upload:</strong> Drop multiple files, a full folder, or a ZIP archive directly (up to <strong>500 MB</strong> total).
+              <br>&bull; <strong>Cloud Link:</strong> For portfolios above 500 MB or existing press kits, paste a shareable cloud link (make sure view access is enabled).
+            </div>
+          </div>
+
+          <div class="faq-item" data-cat="uploads">
+            <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
+              <span>What are the Audio Voice Notes on each artwork card?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              You can record or attach a short 15&ndash;60 second voice note explaining the inspiration, material story, or context behind an artwork so our curatorial team can hear it in your own words.
+            </div>
+          </div>
+
+          <div class="faq-item" data-cat="uploads">
+            <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
+              <span>What file formats are supported?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              &bull; <strong>Artwork Images &amp; Portfolios:</strong> JPG, PNG, WebP images (and bulk ZIP/PDF portfolios).
+              <br>&bull; <strong>Artist CV / Bio:</strong> PDF (recommended).
+              <br>&bull; <strong>Audio Notes:</strong> Browser microphone recording or MP3, M4A, WAV, OGG, WebM files (up to 15 MB per audio note).
+            </div>
+          </div>
+
+          <div class="faq-item" data-cat="grants">
+            <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
+              <span>Is there any submission fee, and what is the RIVANI Grant?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              Applying is <strong>100% free</strong> with zero listing or submission fees. Unless you opt out, your submission is automatically considered for the <strong>RIVANI Grant &amp; Inner Circle</strong> &mdash; offering financial grants, complimentary art materials (*T&amp;C Apply), mentorship, studio photography, framing/logistics support, and exhibition opportunities.
+            </div>
+          </div>
+
+          <div class="faq-item" data-cat="grants">
+            <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
+              <span>Should I check &ldquo;Gallery Sales, Acquisitions &amp; Commissions&rdquo;?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              Check this box if your works are available for purchase, gallery representation, or architectural/private commissions. Leave it unchecked if you are submitting strictly for curatorial showcase or exhibition display only.
+            </div>
+          </div>
+
+          <div class="faq-item" data-cat="support">
+            <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
+              <span>Can I return later to share updated details or add new artworks?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes. Log back in anytime with your <strong>email address</strong> to share updated details or submit additional artworks.
+            </div>
+          </div>
+
+          <div class="faq-item" data-cat="support">
+            <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
+              <span>Can I switch the website language or Light / Dark mode?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              Yes! Use the <strong>globe language switcher</strong> in the top-right bar to translate the portal into Hindi, Marathi, Tamil, Bengali, French, Spanish, Japanese, and other languages, and use the <strong>Sun / Moon button</strong> in the footer to switch between Light and Dark mode.
+            </div>
+          </div>
+
+          <div class="faq-item" data-cat="support">
+            <button type="button" class="faq-question-btn" onclick="toggleFaqItem(this)">
+              <span>How will I know my application was received?</span>
+              <span class="faq-chevron">+</span>
+            </button>
+            <div class="faq-answer">
+              Right after submission, you will see an on-screen confirmation with your Reference ID, and an official confirmation email will be sent to your inbox. For questions, email <a href="mailto:artistconnect@rivaniart.com" style="color: var(--accent-red); font-weight: 700;">artistconnect@rivaniart.com</a>.
+            </div>
+          </div>
+        </div>
+
+        <div class="about-cta-banner" style="margin-top: 1.5rem;">
+          <div style="font-family: var(--font-heading); font-weight: 700; font-size: 1rem; color: var(--text-primary); margin-bottom: 0.35rem;">Still need assistance with your application?</div>
+          <p style="font-size: 0.84rem; color: var(--text-secondary); margin: 0 0 1rem 0;">Our artist support team is happy to help with uploads, login issues, or open call questions.</p>
+          <div style="display: flex; gap: 0.65rem; justify-content: center; flex-wrap: wrap;">
+            <a href="mailto:artistconnect@rivaniart.com" class="btn-secondary" style="text-decoration: none; border-radius: 999px; padding: 0.68rem 1.35rem; font-size: 0.76rem;">&#9993; Email artistconnect@rivaniart.com</a>
+            <button type="button" class="btn-primary" onclick="closeModal('faqModal')" style="border-radius: 999px; padding: 0.68rem 1.45rem; font-size: 0.76rem;">Got It &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- PRIVACY & COOKIES (INDIA DPDPA 2023) CONSENT POPUP -->
   <div id="dpdpaConsentBanner" class="dpdpa-banner" role="dialog" aria-live="polite" aria-label="Privacy and Cookies Notice">
     <div class="dpdpa-kicker">Privacy &amp; Cookies (India DPDPA 2023)</div>
@@ -6034,11 +6509,301 @@ const landingGate = document.getElementById('landingGate');
 const lightboxModal = document.getElementById('lightboxModal');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxCaption = document.getElementById('lightboxCaption');
-function openLightbox(src, caption) {
-if (lightboxImg) lightboxImg.src = src;
-if (lightboxCaption) lightboxCaption.textContent = caption || '';
-openModal('lightboxModal');
+const _curatorFullImagesCache = {};
+let _lightboxState = {
+  items: [],
+  index: 0,
+  submission: null,
+  curatorMode: false
+};
+
+function parseArtistArtworksSummary(summaryText) {
+  const txt = String(summaryText || '').trim();
+  if (!txt || txt.indexOf('No individual artwork') === 0 || txt.indexOf('Uploaded via Bulk') === 0) return [];
+  return txt.split(/\n{2,}/).map((block, bIdx) => {
+    const cleanBlock = block.replace(/\n/g, ' ').trim();
+    const audioParts = cleanBlock.split(/\s*\|\s*Audio:\s*/i);
+    const beforeAudio = audioParts[0] || '';
+    const audioNote = audioParts[1] ? audioParts[1].trim() : '';
+    const priceParts = beforeAudio.split(/\s*\|\s*Valuation\/Price:\s*/i);
+    const core = priceParts[0] || '';
+    const price = priceParts[1] ? priceParts[1].trim() : '';
+    const m = core.match(/^(\d+)\.\s*"([^"]+)"\s*\(([^)]*)\)\s*-\s*(.*)$/);
+    if (m) {
+      const idxNum = parseInt(m[1], 10) || (bIdx + 1);
+      const title = m[2].trim();
+      const year = m[3].trim();
+      const rest = m[4].trim();
+      const lastComma = rest.lastIndexOf(',');
+      let medium = rest;
+      let size = 'N/A';
+      if (lastComma !== -1) {
+        medium = rest.slice(0, lastComma).trim();
+        size = rest.slice(lastComma + 1).trim();
+      }
+      return { index: idxNum, title, year, medium, size, price, audio: audioNote, raw: cleanBlock };
+    }
+    return { index: bIdx + 1, title: cleanBlock, year: '', medium: '', size: '', price, audio: audioNote, raw: cleanBlock };
+  }).filter(Boolean);
 }
+
+function matchArtworkToFilename(artworks, fileName) {
+  if (!artworks || artworks.length === 0) return null;
+  const fName = String(fileName || '');
+  const idxMatch = fName.match(/^Artwork(\d+)_/i);
+  if (idxMatch) {
+    const targetNum = parseInt(idxMatch[1], 10);
+    const byIdx = artworks.find(a => a.index === targetNum);
+    if (byIdx) return byIdx;
+  }
+  const lowFile = fName.toLowerCase();
+  const byTitle = artworks.find(a => {
+    const slug = String(a.title || '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '');
+    return slug && slug.length >= 3 && lowFile.indexOf(slug) !== -1;
+  });
+  if (byTitle) return byTitle;
+  if (artworks.length === 1 && !/^headshot_/i.test(fName)) return artworks[0];
+  return null;
+}
+
+function renderLightboxCurrentView() {
+  const st = _lightboxState;
+  const items = st.items || [];
+  const item = items[st.index] || null;
+  if (!item) return;
+
+  if (lightboxImg) {
+    lightboxImg.src = item.dataUrl || item.src || '';
+    lightboxImg.alt = item.name || 'Artwork Preview';
+  }
+  const hasMultiple = items.length > 1;
+  const prevBtn = document.getElementById('lightboxPrevBtn');
+  const nextBtn = document.getElementById('lightboxNextBtn');
+  if (prevBtn) prevBtn.style.display = hasMultiple ? 'flex' : 'none';
+  if (nextBtn) nextBtn.style.display = hasMultiple ? 'flex' : 'none';
+
+  const countLabel = items.length > 1 ? `(${st.index + 1} / ${items.length}) ` : '';
+  if (lightboxCaption) {
+    lightboxCaption.textContent = countLabel + (item.name || item.caption || '');
+  }
+
+  const thumbsBar = document.getElementById('lightboxThumbsBar');
+  if (thumbsBar) {
+    if (st.curatorMode && hasMultiple) {
+      thumbsBar.style.display = 'flex';
+      thumbsBar.innerHTML = items.map((it, idx) =>
+        `<img src="${it.dataUrl || it.src}" alt="${escapeHtml(it.name || '')}" class="lightbox-thumb-dot ${idx === st.index ? 'active' : ''}" onclick="jumpLightboxTo(${idx})">`
+      ).join('');
+      const actThumb = thumbsBar.children[st.index];
+      if (actThumb && actThumb.scrollIntoView) {
+        actThumb.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      }
+    } else {
+      thumbsBar.style.display = 'none';
+      thumbsBar.innerHTML = '';
+    }
+  }
+
+  const panel = document.getElementById('lightboxDetailsPanel');
+  if (panel) {
+    if (!st.curatorMode || !st.submission) {
+      panel.style.display = 'none';
+      panel.innerHTML = '';
+      return;
+    }
+    const sub = st.submission;
+    const parsedList = parseArtistArtworksSummary(sub.artworksSummary);
+    const isHeadshot = /^headshot_/i.test(item.name || '');
+    const matched = isHeadshot ? null : matchArtworkToFilename(parsedList, item.name);
+    const sizeKb = item.sizeBytes ? `${Math.round(item.sizeBytes / 1024)} KB` : '';
+
+    let matchedHtml = '';
+    if (isHeadshot) {
+      matchedHtml = `<div style="padding:0.75rem 0.85rem;border-radius:12px;background:rgba(212,175,55,0.12);border:1px solid rgba(212,175,55,0.35);font-size:0.82rem;"><strong>Artist Portrait / Headshot</strong></div>`;
+    } else if (matched) {
+      matchedHtml = `
+        <div style="padding:0.85rem;border-radius:12px;background:rgba(163,22,33,0.14);border:1px solid rgba(163,22,33,0.4);">
+          <div style="font-size:0.64rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:#ff808b;margin-bottom:0.25rem;">Matched Artwork #${matched.index}</div>
+          <div style="font-size:1.02rem;font-weight:700;color:#ffffff;margin-bottom:0.55rem;">${escapeHtml(matched.title)}${matched.year && matched.year !== 'N/A' ? ` (${escapeHtml(matched.year)})` : ''}</div>
+          <div class="lightbox-spec-grid">
+            <div class="lightbox-spec-tile">
+              <div class="lightbox-spec-label">Price / Valuation</div>
+              <div class="lightbox-spec-val" style="color:${matched.price ? '#34d399' : 'rgba(255,255,255,0.55)'};">${escapeHtml(matched.price || 'Not listed')}</div>
+            </div>
+            <div class="lightbox-spec-tile">
+              <div class="lightbox-spec-label">Size</div>
+              <div class="lightbox-spec-val">${escapeHtml(matched.size || 'N/A')}</div>
+            </div>
+            <div class="lightbox-spec-tile" style="grid-column:1 / -1;">
+              <div class="lightbox-spec-label">Medium</div>
+              <div class="lightbox-spec-val">${escapeHtml(matched.medium || 'N/A')}</div>
+            </div>
+          </div>
+          ${matched.audio ? `<div style="margin-top:0.5rem;font-size:0.75rem;color:#fbbf24;">&#9835; Audio Note Attached</div>` : ''}
+        </div>`;
+    }
+
+    const allArtworksHtml = parsedList.length > 0 ? `
+      <div>
+        <div class="lightbox-spec-label" style="margin-bottom:0.4rem;">Submitted Artworks Details (${parsedList.length})</div>
+        <div style="display:flex;flex-direction:column;gap:0.45rem;max-height:190px;overflow-y:auto;">
+          ${parsedList.map(a => {
+            const isActive = matched && a.index === matched.index;
+            return `<div style="padding:0.55rem 0.65rem;border-radius:10px;background:${isActive ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.05)'};border:1px solid ${isActive ? '#ff808b' : 'rgba(255,255,255,0.09)'};font-size:0.77rem;line-height:1.45;">
+              <div style="font-weight:700;color:#ffffff;">${a.index}. ${escapeHtml(a.title)}${a.year && a.year !== 'N/A' ? ` (${escapeHtml(a.year)})` : ''}</div>
+              <div style="color:rgba(255,255,255,0.75);">Medium: ${escapeHtml(a.medium || 'N/A')} &bull; Size: ${escapeHtml(a.size || 'N/A')}</div>
+              <div style="color:${a.price ? '#34d399' : 'rgba(255,255,255,0.55)'};font-weight:600;">Price: ${escapeHtml(a.price || 'Not specified')}</div>
+            </div>`;
+          }).join('')}
+        </div>
+      </div>` : `<div style="padding:0.65rem 0.75rem;border-radius:10px;background:rgba(255,255,255,0.05);font-size:0.78rem;color:rgba(255,255,255,0.72);">${escapeHtml(sub.artworksSummary || 'Uploaded via bulk archive / folder')}</div>`;
+
+    panel.style.display = 'flex';
+    panel.innerHTML = `
+      <div style="border-bottom:1px solid rgba(255,255,255,0.12);padding-bottom:0.75rem;">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <span style="font-size:0.65rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;color:#ff808b;">Photo ${st.index + 1} of ${items.length}${sizeKb ? ' &bull; ' + escapeHtml(sizeKb) : ''}</span>
+          <span style="font-size:0.68rem;font-family:monospace;color:rgba(255,255,255,0.6);">${escapeHtml(sub.refId || '')}</span>
+        </div>
+        <div style="font-family:var(--font-heading);font-size:1.15rem;font-weight:700;color:#ffffff;">${escapeHtml(sub.artistName || 'Artist')}</div>
+        <div style="font-size:0.74rem;color:rgba(255,255,255,0.68);margin-top:0.2rem;word-break:break-word;">${escapeHtml(item.name || '')}</div>
+      </div>
+      ${matchedHtml}
+      <div class="lightbox-spec-grid">
+        <div class="lightbox-spec-tile">
+          <div class="lightbox-spec-label">Genre</div>
+          <div class="lightbox-spec-val">${escapeHtml(sub.artGenre || 'N/A')}</div>
+        </div>
+        <div class="lightbox-spec-tile">
+          <div class="lightbox-spec-label">Practice</div>
+          <div class="lightbox-spec-val">${escapeHtml(sub.practiceYears || 'N/A')}</div>
+        </div>
+        <div class="lightbox-spec-tile">
+          <div class="lightbox-spec-label">Representation</div>
+          <div class="lightbox-spec-val">${escapeHtml(sub.galleryRep || 'Self-represented')}</div>
+        </div>
+        <div class="lightbox-spec-tile">
+          <div class="lightbox-spec-label">Sales Opt-In</div>
+          <div class="lightbox-spec-val" style="font-size:0.74rem;">${escapeHtml(String(sub.salesPreference || '').indexOf('YES') === 0 ? 'Yes (Sales/Commissions)' : 'Display Only')}</div>
+        </div>
+      </div>
+      ${allArtworksHtml}
+      ${sub.artistStatement && sub.artistStatement !== 'N/A' ? `
+        <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:0.65rem 0.75rem;font-size:0.76rem;line-height:1.5;color:rgba(255,255,255,0.78);max-height:105px;overflow-y:auto;">
+          <div class="lightbox-spec-label" style="margin-bottom:0.25rem;">Artist Statement</div>
+          ${escapeHtml(sub.artistStatement)}
+        </div>` : ''}
+      ${sub.driveFolderLink && sub.driveFolderLink !== '#' ? `
+        <a href="${escapeHtml(sub.driveFolderLink)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;padding:0.55rem 0.9rem;border-radius:999px;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.45);color:#34d399;font-size:0.72rem;font-weight:700;text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;">Open Full Drive Folder &rarr;</a>` : ''}
+      <div style="font-size:0.68rem;color:rgba(255,255,255,0.45);text-align:center;">Use &larr; / &rarr; arrow keys or Esc to close</div>
+    `;
+  }
+}
+
+function navigateLightbox(delta) {
+  const len = (_lightboxState.items || []).length;
+  if (len <= 1) return;
+  _lightboxState.index = (_lightboxState.index + delta + len) % len;
+  renderLightboxCurrentView();
+}
+
+function jumpLightboxTo(idx) {
+  const len = (_lightboxState.items || []).length;
+  if (idx < 0 || idx >= len) return;
+  _lightboxState.index = idx;
+  renderLightboxCurrentView();
+}
+
+function openLightbox(src, caption) {
+  _lightboxState = {
+    items: [{ dataUrl: src, src: src, name: caption || '' }],
+    index: 0,
+    submission: null,
+    curatorMode: false
+  };
+  renderLightboxCurrentView();
+  openModal('lightboxModal');
+}
+
+async function openCuratorLightbox(refId, startIndex, preferredId) {
+  const sub = (curatorSubmissions || []).find(s => s.refId === refId) || null;
+  let imgList = (_curatorFullImagesCache[refId] && _curatorFullImagesCache[refId].length)
+    ? _curatorFullImagesCache[refId]
+    : ((_submissionThumbsCache[refId] && Array.isArray(_submissionThumbsCache[refId].images)) ? _submissionThumbsCache[refId].images : []);
+  if (!imgList || imgList.length === 0) return;
+
+  let initialIdx = Math.max(0, Math.min(Number(startIndex) || 0, imgList.length - 1));
+  if (preferredId) {
+    const foundIdx = imgList.findIndex(im => im.id === preferredId);
+    if (foundIdx !== -1) initialIdx = foundIdx;
+  }
+
+  _lightboxState = {
+    items: imgList,
+    index: initialIdx,
+    submission: sub,
+    curatorMode: true
+  };
+  renderLightboxCurrentView();
+  openModal('lightboxModal');
+
+  // If opened from card thumbnail strip before full Drive folder was loaded, silently load all full-res folder images
+  if (!_curatorFullImagesCache[refId] && sub && sub.driveFolderLink && sub.driveFolderLink !== '#' && APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+    try {
+      const resp = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'getCuratorFolderFiles',
+          email: activeCuratorAuth.email,
+          phone: activeCuratorAuth.phone,
+          isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
+          refId: refId,
+          folderUrl: sub.driveFolderLink
+        })
+      });
+      const res = await resp.json();
+      if (res && res.status === 'success' && Array.isArray(res.files)) {
+        const fullImgs = res.files
+          .filter(f => f.mimeType && f.mimeType.startsWith('image/'))
+          .map(f => ({
+            id: f.id,
+            name: f.name,
+            sizeBytes: f.sizeBytes,
+            dataUrl: f.dataUrl || ('https://drive.google.com/thumbnail?id=' + encodeURIComponent(f.id) + '&sz=w1600')
+          }));
+        if (fullImgs.length > 0) {
+          _curatorFullImagesCache[refId] = fullImgs;
+          if (lightboxModal && lightboxModal.classList.contains('active') && _lightboxState.submission && _lightboxState.submission.refId === refId) {
+            const curItem = _lightboxState.items[_lightboxState.index];
+            let newIdx = _lightboxState.index;
+            if (curItem && curItem.id) {
+              const matchedIdx = fullImgs.findIndex(x => x.id === curItem.id);
+              if (matchedIdx !== -1) newIdx = matchedIdx;
+            }
+            _lightboxState.items = fullImgs;
+            _lightboxState.index = Math.max(0, Math.min(newIdx, fullImgs.length - 1));
+            renderLightboxCurrentView();
+          }
+        }
+      }
+    } catch (e) {}
+  }
+}
+
+document.addEventListener('keydown', (e) => {
+  if (!lightboxModal || !lightboxModal.classList.contains('active')) return;
+  if (e.key === 'ArrowLeft') {
+    e.preventDefault();
+    navigateLightbox(-1);
+  } else if (e.key === 'ArrowRight') {
+    e.preventDefault();
+    navigateLightbox(1);
+  } else if (e.key === 'Escape') {
+    e.preventDefault();
+    closeModal('lightboxModal');
+  }
+});
 function setupTooltipTouchSupport() {
 document.querySelectorAll('.info-tooltip-wrapper').forEach(wrapper => {
 wrapper.addEventListener('click', (e) => {
@@ -7016,6 +7781,27 @@ if (modal) modal.classList.add('active');
 function closeModal(id) {
 const modal = document.getElementById(id);
 if (modal) modal.classList.remove('active');
+}
+let _activeFaqCat = 'all';
+function toggleFaqItem(btn) {
+const item = btn?.closest('.faq-item');
+if (!item) return;
+item.classList.toggle('open');
+}
+function setFaqCategory(btn, cat) {
+_activeFaqCat = cat || 'all';
+document.querySelectorAll('.faq-cat-pill').forEach(p => p.classList.toggle('active', p === btn));
+filterFaqItems();
+}
+function filterFaqItems() {
+const q = (document.getElementById('faqSearchInput')?.value || '').trim().toLowerCase();
+const items = document.querySelectorAll('#faqAccordionList .faq-item');
+items.forEach(item => {
+  const catMatch = _activeFaqCat === 'all' || item.getAttribute('data-cat') === _activeFaqCat;
+  const textMatch = !q || item.textContent.toLowerCase().includes(q);
+  item.style.display = (catMatch && textMatch) ? '' : 'none';
+  if (q && catMatch && textMatch) item.classList.add('open');
+});
 }
 function openModalAndScrollToPrize() {
 openModal('aboutModal');
@@ -10199,7 +10985,7 @@ function renderThumbStripHtml(refId, folderUrl) {
     return `<div style="grid-column:1/-1;font-size:0.7rem;color:var(--text-muted);padding:0.45rem;background:var(--bg-input);border-radius:8px;text-align:center;">No images in folder${cached.audioCount ? ` · ${cached.audioCount} audio clip(s)` : ''}</div>`;
   }
   return cached.images.slice(0, 4).map((im, idx) =>
-    `<div onclick="openLightbox('${im.dataUrl}', '${escapeHtml(im.name)}')" style="position:relative;height:58px;border-radius:8px;overflow:hidden;border:1px solid var(--border-subtle);cursor:zoom-in;background:#141418;">` +
+    `<div onclick="openCuratorLightbox('${escapeHtml(refId)}', ${idx}, '${escapeHtml(im.id || '')}')" style="position:relative;height:58px;border-radius:8px;overflow:hidden;border:1px solid var(--border-subtle);cursor:zoom-in;background:#141418;">` +
       `<img src="${im.dataUrl}" alt="${escapeHtml(im.name)}" style="width:100%;height:100%;object-fit:cover;display:block;">` +
       (idx === 3 && cached.totalImages > 4 ? `<div style="position:absolute;inset:0;background:rgba(0,0,0,0.58);color:#fff;font-size:0.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;">+${cached.totalImages - 4}</div>` : '') +
     `</div>`
@@ -10266,7 +11052,7 @@ function renderCuratorGalleryWall(list) {
       const qSt = getSubmissionQueueState(sub);
       const borderCol = qSt === 'TBD' ? '#f59e0b' : (qSt === 'GRADED' ? '#10b981' : 'var(--border-subtle)');
       return `<div style="background:var(--bg-surface-solid);border:2px solid ${borderCol};border-radius:14px;overflow:hidden;display:flex;flex-direction:column;">` +
-        `<img src="${im.dataUrl}" alt="${escapeHtml(im.name)}" onclick="openLightbox('${im.dataUrl}', '${escapeHtml(im.name)}')" style="width:100%;height:190px;object-fit:cover;cursor:zoom-in;display:block;">` +
+        `<img src="${im.dataUrl}" alt="${escapeHtml(im.name)}" onclick="openCuratorLightbox('${escapeHtml(sub.refId)}', 0, '${escapeHtml(im.id || '')}')" style="width:100%;height:190px;object-fit:cover;cursor:zoom-in;display:block;">` +
         `<div style="padding:0.75rem;display:flex;flex-direction:column;gap:0.35rem;">` +
           `<div style="font-weight:700;font-size:0.85rem;color:var(--text-primary);">${escapeHtml(sub.artistName || 'Artist')}</div>` +
           `<div style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(im.name)}</div>` +
@@ -10737,8 +11523,14 @@ return;
 const allReviews = res.artworkReviews || {};
 const myEmail = (activeCuratorAuth.email || '').toLowerCase();
 const audioFiles = res.files.filter(f => f.dataUrl && f.mimeType && f.mimeType.startsWith('audio/'));
-const imageFiles = res.files.filter(f => f.dataUrl && f.mimeType && f.mimeType.startsWith('image/'));
-const otherFiles = res.files.filter(f => !(f.dataUrl && f.mimeType && (f.mimeType.startsWith('image/') || f.mimeType.startsWith('audio/'))));
+const imageFiles = res.files.filter(f => f.mimeType && f.mimeType.startsWith('image/')).map(f => ({
+  ...f,
+  dataUrl: f.dataUrl || ('https://drive.google.com/thumbnail?id=' + encodeURIComponent(f.id) + '&sz=w1600')
+}));
+if (refId && imageFiles.length > 0) {
+  _curatorFullImagesCache[refId] = imageFiles;
+}
+const otherFiles = res.files.filter(f => !(f.mimeType && f.mimeType.startsWith('image/')) && !(f.dataUrl && f.mimeType && f.mimeType.startsWith('audio/')));
 
 let htmlOut = '';
 if (audioFiles.length > 0) {
@@ -10762,7 +11554,7 @@ if (imageFiles.length > 0) {
       const teamAvg = revList.filter(r => r.stars > 0);
       const avgTxt = teamAvg.length ? `Team Avg: ${(teamAvg.reduce((a, b) => a + b.stars, 0) / teamAvg.length).toFixed(1)}&#9733;` : '';
       return `<div id="artCard_${escapeHtml(targetContainerId)}_${escapeHtml(f.id)}" style="border:1.5px solid ${myRev.curated ? '#34d399' : 'var(--border-subtle)'}; border-radius:12px; overflow:hidden; background:var(--bg-surface-solid); display:flex; flex-direction:column;">` +
-        `<img src="${f.dataUrl}" alt="${escapeHtml(f.name)}" onclick="openLightbox('${f.dataUrl}', '${escapeHtml(f.name)}')" style="width:100%; height:170px; object-fit:cover; display:block; cursor:zoom-in;">` +
+        `<img src="${f.dataUrl}" alt="${escapeHtml(f.name)}" onclick="openCuratorLightbox('${escapeHtml(refId || '')}', 0, '${escapeHtml(f.id)}')" style="width:100%; height:170px; object-fit:cover; display:block; cursor:zoom-in;">` +
         `<div style="padding:0.65rem; display:flex; flex-direction:column; gap:0.45rem;">` +
           `<div style="font-size:0.74rem; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;" title="${escapeHtml(f.name)}">${escapeHtml(f.name)}</div>` +
           `<div style="display:flex; gap:0.3rem;">` +
