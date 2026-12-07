@@ -6520,7 +6520,10 @@ if (data && data.status === 'cooldown') {
   if (landingOtpStatus) landingOtpStatus.textContent = data.message || 'Please wait before requesting another code.';
   return;
 }
-if (!data || data.status !== 'success') {
+if (!data || data.status !== 'success' || data.otpSent !== true) {
+  if (data && data.refId && !data.otpSent) {
+    throw new Error('OTP backend needs New Version deploy in Google Apps Script (Code.gs).');
+  }
   throw new Error(data?.message || 'Unable to send OTP via Gmail.');
 }
 if (landingOtpStatus) landingOtpStatus.textContent = 'OTP sent via Gmail to ' + emailClean;
@@ -6528,7 +6531,10 @@ if (isResend) showToast('A fresh 6-digit OTP has been sent to ' + emailClean);
 } catch (err) {
 _otpCooldownUntil = 0;
 _lastAutoOtpEmail = '';
-if (landingOtpStatus) landingOtpStatus.textContent = 'Unable to send OTP right now. Please click Resend OTP.';
+const otpErrMsg = (err && err.message) ? err.message : 'Unable to send OTP right now. Please click Resend OTP.';
+if (landingOtpStatus) {
+  landingOtpStatus.innerHTML = `${escapeHtml(otpErrMsg)} <a href="mailto:artistconnect@rivaniart.com" style="color: var(--accent-red); text-decoration: underline; font-weight: 700; margin-left: 0.25rem;">Contact us</a>`;
+}
 }
 }
 
