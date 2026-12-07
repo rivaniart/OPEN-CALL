@@ -9362,19 +9362,6 @@ if (!isOtpVerified || verifiedOtpEmail !== emailClean) {
 showToast('Curator access requires Email OTP verification first.');
 return;
 }
-if (supabaseClient) {
-try {
-const { data: sessionData } = await supabaseClient.auth.getSession();
-const sessionEmail = sessionData?.session?.user?.email?.toLowerCase() || '';
-if (sessionEmail !== emailClean) {
-showToast('Please verify your Email OTP before accessing the Curator Portal.');
-return;
-}
-} catch (e) {
-showToast('Could not verify OTP session.');
-return;
-}
-}
 const inferredRole = (emailClean === 'curator@rivaniart.com') ? 'main' : (assignedCuratorProfile?.role || 'subordinate');
 
 if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) {
