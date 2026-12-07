@@ -4733,7 +4733,7 @@
               <span class="inner-circle-num">01</span> <span><strong>Dedicated Marketing Spends:</strong> Promoted across all Rivani platforms with real marketing ad budgets.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">02</span> <span><strong>Free Art Materials:</strong> Free supplies from leading Indian and global art brands <span style="font-size: 0.7rem; color: var(--text-muted);">(*T&amp;C Apply)</span>.</span>
+              <span class="inner-circle-num">02</span> <span><strong>Complimentary Art Materials:</strong> Complimentary supplies from leading Indian and global art brands <span style="font-size: 0.7rem; color: var(--text-muted);">(*T&amp;C Apply)</span>.</span>
             </li>
             <li class="inner-circle-item">
               <span class="inner-circle-num">03</span> <span><strong>Master Mentorship:</strong> Direct 1-on-1 mentorship &amp; masterclasses from leading artists.</span>
@@ -4797,13 +4797,14 @@
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem;">
             <div>
               <div style="font-family: var(--font-heading); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-red); margin-bottom: 0.5rem;">
-                Assign Curator Access (OTP Login)
+                Master Curator Team Panel (Mandatory Email OTP Access)
               </div>
-              <div style="display: flex; gap: 0.5rem; margin-bottom: 0.6rem;">
-                <input type="email" id="newCuratorEmailInput" placeholder="user@domain.com" style="flex: 1; padding: 0.48rem 0.75rem; font-size: 0.82rem;">
+              <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
+                <input type="email" id="newCuratorEmailInput" placeholder="curator@domain.com" style="flex: 1.4; min-width: 170px; padding: 0.48rem 0.75rem; font-size: 0.82rem;">
+                <input type="text" id="newCuratorCodeInput" placeholder="Access Note / PIN (Optional)" style="flex: 1; min-width: 140px; padding: 0.48rem 0.75rem; font-size: 0.8rem;">
                 <button type="button" class="btn-primary" onclick="assignSubordinateCurator()" style="padding: 0.48rem 0.9rem; font-size: 0.72rem; white-space: nowrap;">GRANT ACCESS</button>
               </div>
-              <div id="curatorTeamList" style="display: flex; flex-wrap: wrap; gap: 0.4rem; font-size: 0.75rem; color: var(--text-secondary);"></div>
+              <div id="curatorTeamList" style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.75rem; color: var(--text-secondary);"></div>
             </div>
             <div>
               <div style="font-family: var(--font-heading); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-red); margin-bottom: 0.5rem;">
@@ -6666,18 +6667,25 @@ if (gateErr.toLowerCase().includes('email')) gateEmail.focus();
 else gatePhone.focus();
 return;
 }
-if (emailVal.toLowerCase() === 'curator@rivaniart.com') {
-if (!isOtpVerified || verifiedOtpEmail !== 'curator@rivaniart.com') {
-if (landingOtpStatus) landingOtpStatus.textContent = 'OTP required for Curator Portal access.';
-showToast('Curator access requires Email OTP verification. Enter the OTP sent to ' + emailVal);
-return;
+const emailLower = emailVal.toLowerCase();
+if (!isOtpVerified || verifiedOtpEmail !== emailLower) {
+  await checkAndEnableCuratorRole(emailLower);
 }
-loginCurator(emailVal, phoneVal, true);
-return;
-}
-if (isOtpVerified && verifiedOtpEmail === emailVal.toLowerCase() && assignedCuratorProfile && assignedCuratorProfile.email === emailVal.toLowerCase()) {
-loginCurator(emailVal, phoneVal, true);
-return;
+if (emailLower === 'curator@rivaniart.com' || (assignedCuratorProfile && assignedCuratorProfile.email === emailLower)) {
+  if (!isOtpVerified || verifiedOtpEmail !== emailLower) {
+    const otpOvReq = document.getElementById('landingOtpOverlay');
+    if (otpOvReq) {
+      otpOvReq.dataset.dismissed = 'false';
+      otpOvReq.classList.add('visible');
+      otpOvReq.setAttribute('aria-hidden', 'false');
+    }
+    if (landingOtpStatus) landingOtpStatus.textContent = 'Mandatory OTP required for Curator Portal access.';
+    showToast('Mandatory OTP required for Curator access. Enter the OTP sent to ' + emailVal);
+    if (typeof sendLandingOtp === 'function') sendLandingOtp(emailLower, phoneVal, false);
+    return;
+  }
+  loginCurator(emailVal, phoneVal, true);
+  return;
 }
 portalSessionStartTime = Date.now();
 portalLoginTimeFormatted = new Date().toLocaleString();
@@ -7708,6 +7716,12 @@ function setCardAudio(base64, mimeType, fileName, dataUrl) {
 newCard._audioData = { base64, mimeType, name: fileName };
 if (audioPlayer) audioPlayer.src = dataUrl;
 if (audioPreviewBox) audioPreviewBox.style.display = 'flex';
+if (typeof queueBackgroundDriveUpload === 'function') {
+  const safeT = (newCard.querySelector('.art-title')?.value?.trim() || 'Artwork').replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 24);
+  const ext = (fileName || '').split('.').pop() || 'webm';
+  const aKey = 'audio_' + (newCard.dataset.cardUid || (newCard.dataset.cardUid = 'c' + Date.now() + Math.floor(Math.random()*999)));
+  queueBackgroundDriveUpload(aKey, { isBase64Obj: true, base64, mimeType, name: fileName }, 'Audio_' + safeT + '_' + aKey + '.' + ext, 'Audio_' + safeT + '_' + aKey);
+}
 }
 
 if (recordAudioBtn) {
@@ -8009,6 +8023,12 @@ cloudInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
 return;
 }
 window._selectedBulkFiles = Array.from(fileList);
+if (typeof queueBackgroundDriveUpload === 'function') {
+  Array.from(fileList).forEach((bf, bIdx) => {
+    const cleanB = (bf.name || ('Bulk_' + (bIdx + 1))).replace(/[^a-zA-Z0-9._-]/g, '_');
+    queueBackgroundDriveUpload('bulk_' + bIdx + '_' + cleanB + '_' + bf.size, bf, 'Bulk_' + (bIdx + 1) + '_' + cleanB, '');
+  });
+}
 if (badge) {
 const displayName = fileList.length === 1 ? `${fileList[0].name} (${(totalBytes / (1024*1024)).toFixed(2)} MB)` : `Folder Archive (${fileList.length} files, ${(totalBytes / (1024*1024)).toFixed(2)} MB)`;
 badge.querySelector('.file-name').textContent = displayName;
@@ -8105,8 +8125,21 @@ caption.textContent = `${title} (${year})`;
 artworkCard.dataset.hasExistingFile = 'true';
 checkArtworkCompletion(artworkCard);
 saveDraft();
+if (typeof queueBackgroundDriveUpload === 'function') {
+  const uid = imgItem.dataset.imgUid || (imgItem.dataset.imgUid = 'img_' + Date.now() + '_' + Math.floor(Math.random()*999));
+  const safeT = title.replace(/[^a-zA-Z0-9_-]/g, '_').substring(0, 24);
+  const ext = (file.name || '').split('.').pop() || 'jpg';
+  queueBackgroundDriveUpload(uid, file, 'Artwork_' + safeT + '_' + uid + '.' + ext, 'Artwork_' + safeT + '_' + uid);
+}
 };
 reader.readAsDataURL(file);
+} else if (fileInput && (fileInput.id === 'cvFile' || fileInput.id === 'headshotFile')) {
+  if (typeof queueBackgroundDriveUpload === 'function') {
+    const isCv = fileInput.id === 'cvFile';
+    const prefix = isCv ? 'CV_' : 'Headshot_';
+    const ext = isCv ? 'pdf' : ((file.name || '').split('.').pop() || 'jpg');
+    queueBackgroundDriveUpload(fileInput.id, file, prefix + 'Artist.' + ext, prefix);
+  }
 }
 }
 function showToast(msg) {
@@ -8331,6 +8364,7 @@ showToast('Draft & uploaded artworks restored!');
 };
 document.getElementById('clearDraftBtn').onclick = () => {
 localStorage.removeItem('rivani_open_call_draft');
+resetDraftUploadState();
 draftBanner.classList.remove('active');
 showToast('Draft cleared.');
 };
@@ -8491,6 +8525,120 @@ async function uploadLargeFileToDriveChunked(file, folderId, onProgress) {
   }
 }
 
+window._draftUploadState = {
+  folderId: '',
+  folderPromise: null,
+  uploadedSlots: {},
+  uploadedSizes: {},
+  inFlight: []
+};
+
+function resetDraftUploadState() {
+  window._draftUploadState = {
+    folderId: '',
+    folderPromise: null,
+    uploadedSlots: {},
+    uploadedSizes: {},
+    inFlight: []
+  };
+}
+
+async function ensureDraftDriveFolder() {
+  const st = window._draftUploadState;
+  if (st.folderId) return st.folderId;
+  if (st.folderPromise) return st.folderPromise;
+  if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) return '';
+  st.folderPromise = (async () => {
+    try {
+      const artistNameVal = document.getElementById('fullName')?.value?.trim() || 'Artist';
+      const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim();
+      const resp = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'initDraftDriveFolder',
+          email: emailVal,
+          artistName: artistNameVal
+        })
+      });
+      const data = await resp.json();
+      if (data && data.status === 'success' && data.draftFolderId) {
+        st.folderId = data.draftFolderId;
+        return st.folderId;
+      }
+    } catch (e) {
+      console.warn('Draft folder init deferred to submit:', e);
+    }
+    st.folderPromise = null;
+    return '';
+  })();
+  return st.folderPromise;
+}
+
+function queueBackgroundDriveUpload(slotKey, fileOrObj, driveFilename, replacePrefix) {
+  if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http') || !fileOrObj || !slotKey) return;
+  if (!fileOrObj.isBase64Obj) {
+    if (isDangerousClientFile(fileOrObj) || (fileOrObj.size || 0) > 500 * 1024 * 1024) return;
+  }
+  const st = window._draftUploadState;
+  delete st.uploadedSlots[slotKey];
+  const taskPromise = (async () => {
+    try {
+      const folderId = await ensureDraftDriveFolder();
+      if (!folderId) return;
+      if (fileOrObj.isBase64Obj) {
+        const resp = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'uploadDraftFile',
+            draftFolderId: folderId,
+            fileObj: {
+              base64: fileOrObj.base64,
+              mimeType: fileOrObj.mimeType || 'audio/webm',
+              name: fileOrObj.name || driveFilename
+            },
+            fileName: driveFilename,
+            replacePrefix: replacePrefix || ''
+          })
+        });
+        const res = await resp.json();
+        if (res && res.status === 'success') {
+          st.uploadedSlots[slotKey] = true;
+          st.uploadedSizes[slotKey] = Math.round((fileOrObj.base64?.length || 0) * 0.75);
+        }
+      } else if (fileOrObj.size > 10 * 1024 * 1024) {
+        await uploadLargeFileToDriveChunked(fileOrObj, folderId);
+        st.uploadedSlots[slotKey] = true;
+        st.uploadedSizes[slotKey] = fileOrObj.size || 0;
+      } else {
+        const encoded = await fileToBase64(fileOrObj);
+        if (!encoded || !encoded.base64) return;
+        const resp = await fetch(APPS_SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({
+            action: 'uploadDraftFile',
+            draftFolderId: folderId,
+            fileObj: encoded,
+            fileName: driveFilename,
+            replacePrefix: replacePrefix || ''
+          })
+        });
+        const res = await resp.json();
+        if (res && res.status === 'success') {
+          st.uploadedSlots[slotKey] = true;
+          st.uploadedSizes[slotKey] = fileOrObj.size || 0;
+        }
+      }
+    } catch (e) {
+      console.warn('Background pre-upload fallback for ' + slotKey + ':', e);
+    }
+  })();
+  st.inFlight.push(taskPromise);
+  return taskPromise;
+}
+
 async function triggerActualSubmission() {
 const submitBtnEl = document.getElementById('preSubmitBtn');
 const submitBtnText = submitBtnEl ? submitBtnEl.querySelector('.btn-text') : null;
@@ -8531,22 +8679,44 @@ if (totalRawBytes > 500 * 1024 * 1024) {
   throw new Error('Total selected files exceed 500 MB. Please reduce size or use a Google Drive link in Step 2.');
 }
 
+// Await any active background Drive uploads so _Drafts folder can be moved/renamed cleanly
+const bgInFlight = window._draftUploadState?.inFlight || [];
+if (bgInFlight.length > 0) {
+  if (submitBtnText) submitBtnText.textContent = 'FINISHING CLOUD SYNC...';
+  await Promise.allSettled(bgInFlight);
+}
+const draftFolderId = window._draftUploadState?.folderId || '';
+const uploadedSlots = window._draftUploadState?.uploadedSlots || {};
+if (submitBtnText) submitBtnText.textContent = draftFolderId ? 'FINALIZING APPLICATION...' : 'UPLOADING PORTFOLIO...';
+
 // Keep inline base64 POST under ~25 MB raw; stream larger bulk files (up to 500 MB) directly to Drive in chunks
 const smallBulkFiles = [];
 const largeBulkFiles = [];
-let runningInlineBytes = (cvFile?.size || 0) + (headshotFile?.size || 0);
-for (const bf of bulkFilesList) {
+let preUploadedBytes = 0;
+const needCvUpload = !!(cvFile && !(draftFolderId && uploadedSlots['cvFile']));
+const needHeadshotUpload = !!(headshotFile && !(draftFolderId && uploadedSlots['headshotFile']));
+if (cvFile && !needCvUpload) preUploadedBytes += (cvFile.size || 0);
+if (headshotFile && !needHeadshotUpload) preUploadedBytes += (headshotFile.size || 0);
+
+let runningInlineBytes = (needCvUpload ? (cvFile?.size || 0) : 0) + (needHeadshotUpload ? (headshotFile?.size || 0) : 0);
+bulkFilesList.forEach((bf, bIdx) => {
+  const cleanB = (bf.name || ('Bulk_' + (bIdx + 1))).replace(/[^a-zA-Z0-9._-]/g, '_');
+  const bKey = 'bulk_' + bIdx + '_' + cleanB + '_' + bf.size;
+  if (draftFolderId && uploadedSlots[bKey]) {
+    preUploadedBytes += (bf.size || 0);
+    return;
+  }
   if (bf.size <= 10 * 1024 * 1024 && (runningInlineBytes + bf.size) <= 24 * 1024 * 1024) {
     smallBulkFiles.push(bf);
     runningInlineBytes += bf.size;
   } else {
     largeBulkFiles.push(bf);
   }
-}
+});
 
 const [cvEncoded, headshotEncoded, ...bulkEncodedArr] = await Promise.all([
-fileToBase64(cvFile),
-fileToBase64(headshotFile),
+needCvUpload ? fileToBase64(cvFile) : Promise.resolve(null),
+needHeadshotUpload ? fileToBase64(headshotFile) : Promise.resolve(null),
 ...smallBulkFiles.map(f => fileToBase64(f))
 ]);
 const validBulkFiles = bulkEncodedArr.filter(Boolean);
@@ -8564,11 +8734,32 @@ const unit = activeUnitBtn ? activeUnitBtn.getAttribute('data-unit') : 'in';
 const size = (lengthVal && breadthVal) ? `${lengthVal} x ${breadthVal} ${unit}` : 'N/A';
 const priceInput = card.querySelector('.art-price');
 const price = priceInput ? priceInput.value.trim() : '';
-const imageElements = Array.from(card.querySelectorAll('.frame-image'));
-const imagesSrc = (await Promise.all(imageElements.map(imgEl => compressDataUrl(imgEl.src)))).filter(Boolean);
-if (imagesSrc.length === 0 && !title && !year && !medium) {
+const imageItems = Array.from(card.querySelectorAll('.artwork-img-item'));
+const pendingImageSrcPromises = [];
+let totalCardImages = 0;
+if (imageItems.length > 0) {
+  for (const itemEl of imageItems) {
+    const imgEl = itemEl.querySelector('.frame-image');
+    if (!imgEl || !imgEl.src || !imgEl.src.startsWith('data:')) continue;
+    totalCardImages++;
+    const imgUid = itemEl.dataset.imgUid || '';
+    if (draftFolderId && imgUid && uploadedSlots[imgUid]) {
+      preUploadedBytes += (window._draftUploadState?.uploadedSizes?.[imgUid] || 0);
+      continue;
+    }
+    pendingImageSrcPromises.push(compressDataUrl(imgEl.src));
+  }
+} else {
+  const imageElements = Array.from(card.querySelectorAll('.frame-image'));
+  totalCardImages = imageElements.length;
+  imageElements.forEach(imgEl => pendingImageSrcPromises.push(compressDataUrl(imgEl.src)));
+}
+const imagesSrc = (await Promise.all(pendingImageSrcPromises)).filter(Boolean);
+if (totalCardImages === 0 && !title && !year && !medium) {
 continue; // Skip untouched empty card when bulk/cloud is used
 }
+const cUid = card.dataset.cardUid || '';
+const audioAlreadySynced = !!(draftFolderId && cUid && uploadedSlots['audio_' + cUid]);
 processedArtworks.push({
 title: title || 'Untitled',
 year: year || 'N/A',
@@ -8577,12 +8768,15 @@ size: size,
 price: price,
 file: imagesSrc[0] || null,
 files: imagesSrc,
-audio: card._audioData || null
+audio: audioAlreadySynced ? null : (card._audioData || null)
 });
 }
 
+const geoInfo = (typeof window._getVisitorGeoInfo === 'function') ? window._getVisitorGeoInfo() : {};
+
 const payload = {
 refId: generatedRefId,
+draftFolderId: draftFolderId,
 isEditUpdate: isEditUpdateMode,
 artistProfile: {
 fullName: artistNameVal,
@@ -8606,7 +8800,8 @@ tracking: {
 loginTime: portalLoginTimeFormatted,
 sessionDurationSeconds: Math.round((Date.now() - portalSessionStartTime) / 1000),
 loginCount: currentArtistLoginCount,
-progressPercent: calculateProgress() + "%"
+progressPercent: calculateProgress() + "%",
+clientIp: geoInfo.ip || ''
 },
 files: {
 cv: cvEncoded,
@@ -8619,8 +8814,9 @@ artworks: processedArtworks
 };
 const rawPayloadStr = JSON.stringify(payload);
 const payloadBytes = new Blob([rawPayloadStr]).size;
-payload.tracking.submissionSizeFormatted = ((payloadBytes + largeBulkFiles.reduce((a, f) => a + f.size, 0)) / (1024 * 1024)).toFixed(2) + " MB";
-payload.tracking.submissionSizeBytes = payloadBytes + largeBulkFiles.reduce((a, f) => a + f.size, 0);
+const totalReportedBytes = payloadBytes + largeBulkFiles.reduce((a, f) => a + f.size, 0) + preUploadedBytes;
+payload.tracking.submissionSizeFormatted = (totalReportedBytes / (1024 * 1024)).toFixed(2) + " MB";
+payload.tracking.submissionSizeBytes = totalReportedBytes;
 const payloadStr = JSON.stringify(payload);
 
 let targetFolderId = '';
@@ -8663,6 +8859,7 @@ try {
 localStorage.setItem('rivani_artist_profile_' + emailVal.toLowerCase(), JSON.stringify(payload.artistProfile));
 } catch (e) {}
 localStorage.removeItem('rivani_open_call_draft');
+resetDraftUploadState();
 try {
 recordArtistLead(emailVal, phoneVal, { status: 'SUBMITTED' });
 logArtistActivityToSupabase('application_submitted', 'Submitted application ' + generatedRefId, { ref_id: generatedRefId });
@@ -9193,23 +9390,56 @@ function switchCuratorView(mode) {
 function renderCuratorTeamList() {
 const container = document.getElementById('curatorTeamList');
 if (!container) return;
-const subs = (curatorTeamList || []).filter(c => c.role !== 'main' && c.active !== false);
+const subs = (curatorTeamList || []).filter(c => c.role !== 'main');
 if (subs.length === 0) {
-container.innerHTML = '<span style="opacity:0.7;">No subordinate curators assigned yet.</span>';
+container.innerHTML = '<div style="padding:0.65rem 0.75rem; opacity:0.75; border:1px dashed var(--border-subtle); border-radius:8px;">No subordinate curators assigned yet. Add an email above to grant subordinate curator access (login requires mandatory email OTP).</div>';
 return;
 }
-container.innerHTML = subs.map(c =>
-`<span style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.25rem 0.6rem; border-radius:999px; border:1px solid var(--border-subtle); background:var(--bg-surface-solid);">` +
-`<span>${escapeHtml(c.email)}</span>` +
-`<button type="button" onclick="revokeSubordinateCurator('${escapeHtml(c.email)}')" title="Revoke access" style="background:none; border:none; color:var(--accent-red); cursor:pointer; font-weight:700; padding:0;">&times;</button>` +
-`</span>`
-).join('');
+container.innerHTML = `
+<div style="overflow-x:auto; border:1px solid var(--border-subtle); border-radius:10px; background:var(--bg-surface-solid);">
+  <table style="width:100%; border-collapse:collapse; font-size:0.78rem; text-align:left;">
+    <thead>
+      <tr style="border-bottom:1px solid var(--border-subtle); background:var(--bg-input); font-size:0.68rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--text-muted);">
+        <th style="padding:0.5rem 0.65rem;">Curator Email ID</th>
+        <th style="padding:0.5rem 0.65rem;">Auth / Access Code</th>
+        <th style="padding:0.5rem 0.65rem;">Status</th>
+        <th style="padding:0.5rem 0.65rem; text-align:right;">Controls</th>
+      </tr>
+    </thead>
+    <tbody>
+      ${subs.map(c => {
+        const isAct = c.active !== false;
+        const safeEmail = escapeHtml(c.email);
+        const codeLabel = escapeHtml(c.accessCode || 'Mandatory Email OTP');
+        return `<tr style="border-bottom:1px solid var(--border-subtle);">
+          <td style="padding:0.55rem 0.65rem; font-weight:600; color:var(--text-primary);">${safeEmail}</td>
+          <td style="padding:0.55rem 0.65rem; font-family:monospace; color:var(--text-secondary);">${codeLabel} <span style="opacity:0.65;font-family:inherit;font-size:0.68rem;">(+ OTP)</span></td>
+          <td style="padding:0.55rem 0.65rem;">
+            <span style="display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.66rem; font-weight:800; letter-spacing:0.05em; background:${isAct ? 'rgba(52,211,153,0.16)' : 'rgba(163,22,33,0.14)'}; color:${isAct ? '#34d399' : 'var(--accent-red)'}; border:1px solid ${isAct ? 'rgba(52,211,153,0.4)' : 'rgba(163,22,33,0.35)'};">
+              ${isAct ? 'ACTIVE' : 'DISABLED'}
+            </span>
+          </td>
+          <td style="padding:0.55rem 0.65rem; text-align:right; white-space:nowrap;">
+            <button type="button" onclick="toggleCuratorStatus('${safeEmail}', ${isAct ? 'false' : 'true'})" style="padding:0.25rem 0.6rem; font-size:0.66rem; font-weight:700; text-transform:uppercase; border-radius:6px; cursor:pointer; border:1px solid ${isAct ? 'rgba(245,158,11,0.5)' : 'rgba(52,211,153,0.5)'}; background:transparent; color:${isAct ? '#f59e0b' : '#34d399'}; margin-right:0.35rem;">
+              ${isAct ? 'Disable' : 'Enable'}
+            </button>
+            <button type="button" onclick="revokeSubordinateCurator('${safeEmail}')" title="Delete curator permanently" style="padding:0.25rem 0.55rem; font-size:0.66rem; font-weight:700; text-transform:uppercase; border-radius:6px; cursor:pointer; border:1px solid rgba(163,22,33,0.45); background:rgba(163,22,33,0.08); color:var(--accent-red);">
+              Remove
+            </button>
+          </td>
+        </tr>`;
+      }).join('')}
+    </tbody>
+  </table>
+</div>`;
 }
 
 async function assignSubordinateCurator() {
 if (activeCuratorAuth.role !== 'main') return;
 const input = document.getElementById('newCuratorEmailInput');
+const codeInput = document.getElementById('newCuratorCodeInput');
 const targetEmail = (input?.value || '').trim().toLowerCase();
+const targetCode = (codeInput?.value || '').trim();
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
 showToast('Please enter a valid email address.');
 return;
@@ -9233,12 +9463,18 @@ action: 'manageCuratorRole',
 email: activeCuratorAuth.email,
 phone: activeCuratorAuth.phone,
 targetEmail: targetEmail,
+accessCode: targetCode,
 active: true
 })
 }).catch(() => {});
 }
 curatorTeamList = curatorTeamList.filter(c => c.email !== targetEmail);
-curatorTeamList.push({ email: targetEmail, role: 'subordinate', active: true });
+curatorTeamList.push({
+email: targetEmail,
+role: 'subordinate',
+active: true,
+accessCode: targetCode || 'Mandatory Email OTP'
+});
 try {
 const localMap = JSON.parse(localStorage.getItem('rivani_local_curator_roles') || '{}');
 localMap[targetEmail] = 'subordinate';
@@ -9246,11 +9482,52 @@ localStorage.setItem('rivani_local_curator_roles', JSON.stringify(localMap));
 } catch (e4) {}
 renderCuratorTeamList();
 if (input) input.value = '';
+if (codeInput) codeInput.value = '';
 showToast('Granted Curator Portal access to ' + targetEmail);
+}
+
+async function toggleCuratorStatus(targetEmail, nextActive) {
+if (activeCuratorAuth.role !== 'main') return;
+if (supabaseClient) {
+try {
+await supabaseClient.from('curator_roles').update({ active: !!nextActive }).eq('email', targetEmail);
+} catch (e) {}
+}
+if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+fetch(APPS_SCRIPT_URL, {
+method: 'POST',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify({
+action: 'manageCuratorRole',
+email: activeCuratorAuth.email,
+phone: activeCuratorAuth.phone,
+targetEmail: targetEmail,
+active: !!nextActive
+})
+}).catch(() => {});
+}
+const item = (curatorTeamList || []).find(c => c.email === targetEmail);
+if (item) {
+item.active = !!nextActive;
+} else {
+curatorTeamList.push({ email: targetEmail, role: 'subordinate', active: !!nextActive, accessCode: 'Mandatory Email OTP' });
+}
+try {
+const localMap = JSON.parse(localStorage.getItem('rivani_local_curator_roles') || '{}');
+if (nextActive) {
+localMap[targetEmail] = 'subordinate';
+} else {
+delete localMap[targetEmail];
+}
+localStorage.setItem('rivani_local_curator_roles', JSON.stringify(localMap));
+} catch (e4) {}
+renderCuratorTeamList();
+showToast((nextActive ? 'Enabled' : 'Disabled') + ' curator access for ' + targetEmail);
 }
 
 async function revokeSubordinateCurator(targetEmail) {
 if (activeCuratorAuth.role !== 'main') return;
+if (!confirm('Permanently remove ' + targetEmail + ' from the Curator team? (Use Disable if you want to keep them on the list.)')) return;
 if (supabaseClient) {
 try {
 await supabaseClient.from('curator_roles').update({ active: false }).eq('email', targetEmail);
@@ -9265,13 +9542,19 @@ action: 'manageCuratorRole',
 email: activeCuratorAuth.email,
 phone: activeCuratorAuth.phone,
 targetEmail: targetEmail,
-active: false
+active: false,
+remove: true
 })
 }).catch(() => {});
 }
 curatorTeamList = curatorTeamList.filter(c => c.email !== targetEmail);
+try {
+const localMap = JSON.parse(localStorage.getItem('rivani_local_curator_roles') || '{}');
+delete localMap[targetEmail];
+localStorage.setItem('rivani_local_curator_roles', JSON.stringify(localMap));
+} catch (e4) {}
 renderCuratorTeamList();
-showToast('Revoked curator access for ' + targetEmail);
+showToast('Removed curator access for ' + targetEmail);
 }
 
 async function saveCuratorWebhooks() {
@@ -9592,7 +9875,7 @@ card.innerHTML = `
 <div>
 <span style="display: inline-block; background: ${gradeBg}; color: #060608; font-weight: 800; font-size: 0.725rem; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; margin-bottom: 0.35rem;">
 GRADE ${sub.grade} (${sub.gradeScore} pts)
-</span>${queueBadgeHtml}${apps.length > 1 ? `<span style="display:inline-block;background:var(--accent-red);color:#fff;font-weight:800;font-size:0.66rem;padding:2px 7px;border-radius:999px;margin-left:0.35rem;">${apps.length} APPS</span>` : ''}
+</span>${queueBadgeHtml}${apps.length > 1 ? `<span style="display:inline-block;background:var(--accent-red);color:#fff;font-weight:800;font-size:0.66rem;padding:2px 7px;border-radius:999px;margin-left:0.35rem;">${apps.length} APPS</span>` : ''}${(isMain && sub.ipFlag && sub.ipFlag.indexOf('FLAGGED') === 0) ? `<span title="${escapeHtml(sub.ipFlag)}" style="display:inline-block;background:rgba(245,158,11,0.18);color:#f59e0b;border:1px solid rgba(245,158,11,0.5);font-weight:800;font-size:0.64rem;padding:2px 7px;border-radius:999px;margin-left:0.35rem;">&#9888; SHARED IP</span>` : ''}
 <h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--text-primary); margin: 0; font-weight: 700;">
 ${escapeHtml(sub.artistName || 'Unknown Artist')}
 </h3>
@@ -9612,6 +9895,7 @@ ${renderThumbStripHtml(sub.refId, sub.driveFolderLink)}
 <div><strong>Practice:</strong> ${escapeHtml(sub.practiceYears || 'N/A')} &bull; <strong>Logins:</strong> ${escapeHtml(String(sub.loginCount || 1))}</div>
 <div><strong>Email:</strong> ${escapeHtml(sub.email || 'N/A')}</div>
 <div><strong>Drive:</strong> ${sub.driveFolderLink && sub.driveFolderLink !== '#' ? `<a href="${escapeHtml(sub.driveFolderLink)}" target="_blank" style="color: #34d399; font-weight: 600;">Open Folder &rarr;</a>` : 'Not linked'}</div>
+${(isMain && (sub.ipFlag || sub.submissionIp)) ? `<div style="font-size:0.75rem;color:${sub.ipFlag ? '#f59e0b' : 'var(--text-muted)'};margin-top:0.15rem;"><strong>${sub.ipFlag ? 'IP Alert' : 'IP'}:</strong> ${escapeHtml(sub.ipFlag || sub.submissionIp)}</div>` : ''}
 </div>
 
 <!-- My Evaluation (Private to This Curator + Visible to Main Curator) -->
@@ -10761,6 +11045,13 @@ updateLangSwitcherUI(initialLangCode);
     scrollDepth: 0,
     exitStatus: 'active'
   };
+
+  window._getVisitorGeoInfo = () => ({
+    ip: state.ip || '',
+    city: state.city || '',
+    region: state.region || '',
+    country: state.country || ''
+  });
 
   const stepRank = { gate: 0, step0: 1, step1: 2, step2: 3, step3: 4, submitted: 5 };
   function detectCurrentStep() {
