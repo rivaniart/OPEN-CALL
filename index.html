@@ -4372,6 +4372,225 @@
         max-height: none;
       }
     }
+
+    /* Curator Option B: Two-Column Workbench Card Layout (Main & Subordinate Curators) */
+    .curator-workbench-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 680px), 1fr));
+      gap: 1.25rem;
+    }
+
+    .cur-wb-accent-bar {
+      height: 4px;
+      width: 100%;
+    }
+
+    .cur-wb-body {
+      display: grid;
+      grid-template-columns: minmax(250px, 43%) minmax(0, 57%);
+    }
+
+    .cur-wb-left {
+      padding: 1.2rem 1.3rem;
+      border-right: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .cur-wb-right {
+      padding: 1.2rem 1.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      min-width: 0;
+    }
+
+    .cur-thumb-grid-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.45rem;
+    }
+
+    .cur-micro-label {
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .cur-stars-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.18rem;
+    }
+
+    .cur-star-btn {
+      background: transparent;
+      border: none;
+      padding: 0 2px;
+      font-size: 1.38rem;
+      line-height: 1;
+      cursor: pointer;
+      transition: transform 0.14s ease, color 0.14s ease;
+    }
+
+    .cur-star-btn:hover {
+      transform: scale(1.16);
+    }
+
+    .cur-seg-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .cur-seg-pill {
+      padding: 0.28rem 0.68rem;
+      border-radius: 999px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-solid);
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .cur-seg-pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .cur-seg-pill.active {
+      border-color: var(--accent-red);
+      background: rgba(163, 22, 33, 0.12);
+      color: var(--accent-red);
+      font-weight: 700;
+    }
+
+    .cur-notes-input {
+      width: 100%;
+      min-height: 54px;
+      padding: 0.55rem 0.75rem;
+      border-radius: 11px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      resize: vertical;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .cur-notes-input:focus {
+      border-color: var(--accent-red);
+    }
+
+    .cur-status-select {
+      height: 34px;
+      padding: 0 0.7rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-input);
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      min-width: 155px;
+    }
+
+    .cur-pub-primary {
+      height: 34px;
+      padding: 0 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--accent-red);
+      background: var(--accent-red);
+      color: #ffffff;
+      font-family: var(--font-heading);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .cur-pub-primary:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+
+    .cur-pub-outline {
+      height: 34px;
+      padding: 0 0.95rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      font-family: var(--font-heading);
+      font-size: 0.71rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .cur-pub-outline:hover {
+      border-color: var(--text-primary);
+      transform: translateY(-1px);
+    }
+
+    .cur-util-btn {
+      height: 31px;
+      padding: 0 0.7rem;
+      border-radius: 9px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-solid);
+      color: var(--text-primary);
+      font-size: 0.71rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.32rem;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .cur-util-btn:hover {
+      background: var(--bg-input);
+      border-color: var(--border-strong);
+    }
+
+    .cur-util-btn.danger {
+      color: var(--text-muted);
+    }
+
+    .cur-util-btn.danger:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      background: rgba(163, 22, 33, 0.08);
+    }
+
+    @media (max-width: 820px) {
+      .cur-wb-body {
+        grid-template-columns: 1fr;
+      }
+      .cur-wb-left {
+        border-right: none;
+        border-bottom: 1px solid var(--border-subtle);
+      }
+    }
   </style>
 </head>
 <body>
@@ -5367,8 +5586,8 @@
         </div>
       </div>
 
-      <!-- Live Artist Gallery Grid -->
-      <div id="curatorArtistGrid" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(360px, 1fr)); gap: 1.5rem;">
+      <!-- Live Artist Gallery Grid (Option B Two-Column Workbench) -->
+      <div id="curatorArtistGrid" class="curator-workbench-grid">
         <!-- Dynamic Curator Cards inserted via JS -->
       </div>
 
@@ -10757,8 +10976,9 @@ const card = document.createElement('div');
 card.id = 'curatorCard_' + (sub.refId || '');
 card.className = 'form-card curator-artist-card';
 card.style.position = 'relative';
-card.style.padding = '1.4rem';
+card.style.padding = '0';
 card.style.borderRadius = '16px';
+card.style.overflow = 'hidden';
 const gradeBg = sub.grade === 'A+' ? '#d4af37' : (sub.grade === 'A' ? '#34d399' : '#60a5fa');
 const statusColor = sub.status === 'APPROVED' ? '#34d399' : (sub.status === 'SHORTLISTED' ? '#d4af37' : 'var(--text-secondary)');
 const isMain = activeCuratorAuth.role === 'main';
@@ -10766,24 +10986,22 @@ const myEval = sub.myEvaluation || { rating: 0, destination: 'undecided', notes:
 const qState = getSubmissionQueueState(sub);
 
 // Per-Curator Card Colors: Amber = To Be Decided, Emerald = Already Graded, Default = Unrated
+const topAccentColor = qState === 'TBD' ? '#f59e0b' : (qState === 'GRADED' ? '#10b981' : (sub.grade === 'A+' ? '#d4af37' : 'var(--accent-red)'));
 if (qState === 'TBD') {
-  card.style.background = 'linear-gradient(155deg, rgba(245, 158, 11, 0.11), rgba(254, 243, 199, 0.22))';
-  card.style.border = '2px solid #f59e0b';
-  card.style.borderTop = '5px solid #f59e0b';
+  card.style.background = 'linear-gradient(155deg, rgba(245, 158, 11, 0.08), rgba(254, 243, 199, 0.14))';
+  card.style.border = '1.5px solid #f59e0b';
 } else if (qState === 'GRADED') {
-  card.style.background = 'linear-gradient(155deg, rgba(16, 185, 129, 0.09), rgba(209, 250, 229, 0.2))';
-  card.style.border = '2px solid #10b981';
-  card.style.borderTop = '5px solid #10b981';
+  card.style.background = 'linear-gradient(155deg, rgba(16, 185, 129, 0.07), rgba(209, 250, 229, 0.14))';
+  card.style.border = '1.5px solid #10b981';
 } else {
-  card.style.border = sub.grade === 'A+' ? '1.5px solid #d4af37' : '1.5px solid rgba(26, 25, 23, 0.2)';
-  card.style.borderTop = '4px solid ' + (sub.grade === 'A+' ? '#d4af37' : 'var(--accent-red)');
+  card.style.border = sub.grade === 'A+' ? '1.5px solid #d4af37' : '1px solid rgba(26, 25, 23, 0.14)';
 }
-card.style.boxShadow = '0 14px 34px rgba(18, 18, 22, 0.11)';
+card.style.boxShadow = '0 10px 28px rgba(18, 18, 22, 0.07)';
 
 const queueBadgeHtml = qState === 'TBD'
-  ? `<span style="display:inline-block;background:#f59e0b;color:#111;font-weight:800;font-size:0.68rem;padding:2px 8px;border-radius:999px;margin-left:0.35rem;">&#9203; TO BE DECIDED</span>`
+  ? `<span style="display:inline-flex;align-items:center;gap:4px;background:#fef3c7;color:#b45309;border:1px solid rgba(245,158,11,0.45);font-weight:800;font-size:0.65rem;padding:2px 8px;border-radius:999px;">&#9203; TBD</span>`
   : (qState === 'GRADED'
-    ? `<span style="display:inline-block;background:#10b981;color:#fff;font-weight:800;font-size:0.68rem;padding:2px 8px;border-radius:999px;margin-left:0.35rem;">&#10003; GRADED (${myEval.rating}/5)</span>`
+    ? `<span style="display:inline-flex;align-items:center;gap:4px;background:#ecfdf5;color:#047857;border:1px solid rgba(16,185,129,0.45);font-weight:800;font-size:0.65rem;padding:2px 8px;border-radius:999px;">&#10003; ${myEval.rating}/5</span>`
     : '');
 
 const allEvals = isMain ? (sub.allEvaluations || []) : [];
@@ -10797,35 +11015,53 @@ allEvals.forEach(ev => {
 });
 const voteSummaryTxt = Object.entries(voteCounts).map(([k, v]) => `${v}× ${k.replace('_', ' ').toUpperCase()}`).join(' · ');
 
-const ratingButtonsHtml = [1, 2, 3, 4, 5].map(num => {
-const isSelected = Number(myEval.rating) === num;
-return `<button type="button" onclick="setCuratorRating('${escapeHtml(sub.refId)}', ${num})" style="flex:1; padding:0.32rem 0; border-radius:6px; border:1px solid ${isSelected ? 'var(--accent-red)' : 'var(--border-subtle)'}; background:${isSelected ? 'var(--accent-red)' : 'var(--bg-surface-solid)'}; color:${isSelected ? '#FFFFFF' : 'var(--text-primary)'}; font-family:var(--font-heading); font-size:0.75rem; font-weight:700; cursor:pointer;">${num}</button>`;
-}).join('');
+const ratingButtonsHtml = `<div class="cur-stars-row">` + [1, 2, 3, 4, 5].map(num => {
+const isFilled = Number(myEval.rating) >= num;
+return `<button type="button" class="cur-star-btn ${isFilled ? 'is-filled' : ''}" onclick="setCuratorRating('${escapeHtml(sub.refId)}', ${num})" title="Rate ${num} of 5">&#9733;</button>`;
+}).join('') + `<span style="margin-left:auto;font-family:var(--font-mono);font-size:0.74rem;font-weight:700;color:${Number(myEval.rating) > 0 ? '#b45309' : 'var(--text-muted)'};">${Number(myEval.rating) > 0 ? myEval.rating + ' / 5' : 'Unrated'}</span></div>`;
+
+const destOptions = [
+  { val: 'rivani_main', label: 'Rivani Main' },
+  { val: 'newvoices', label: 'NewVoices' },
+  { val: 'both', label: 'Both' },
+  { val: 'scholarship', label: 'Scholarship' },
+  { val: 'hold', label: 'On Hold' },
+  { val: 'tbd', label: 'TBD' }
+];
+const placementPillsHtml = `<div class="cur-seg-group">${destOptions.map(opt => {
+  const activeCls = myEval.destination === opt.val ? 'is-active' : '';
+  return `<button type="button" class="cur-seg-pill ${activeCls}" onclick="setCuratorDestination('${escapeHtml(sub.refId)}', '${opt.val}')">${opt.label}</button>`;
+}).join('')}</div>`;
 
 const teamBreakdownHtml = isMain ? `
-<div style="background: var(--bg-input); padding: 0.75rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); margin-bottom: 0.85rem;">
-<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.45rem;">
-<span style="font-size: 0.72rem; font-weight: 700; color: var(--accent-red); letter-spacing: 0.08em; text-transform: uppercase;">Team Consensus (${allEvals.length})</span>
-${avgScore ? `<span style="font-size: 0.72rem; font-weight: 700; color: var(--text-primary);">Avg: ${avgScore} / 5</span>` : ''}
+<div style="border-top: 1px solid var(--border-subtle); padding-top: 0.7rem; margin-bottom: 0.85rem;">
+<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+<span class="cur-micro-label" style="margin-bottom:0; color:var(--accent-red);">Team Consensus (${allEvals.length})</span>
+${avgScore ? `<span style="font-size: 0.72rem; font-weight: 700; color: var(--text-primary);">Avg ${avgScore}/5</span>` : ''}
 </div>
-${voteSummaryTxt ? `<div style="font-size:0.7rem; font-weight:700; color:var(--text-primary); margin-bottom:0.4rem;">Votes: ${escapeHtml(voteSummaryTxt)}</div>` : ''}
+${voteSummaryTxt ? `<div style="font-size:0.7rem; font-weight:700; color:var(--text-primary); margin-bottom:0.35rem;">${escapeHtml(voteSummaryTxt)}</div>` : ''}
 ${allEvals.length === 0 ? '<div style="font-size:0.74rem; color:var(--text-muted);">No curator evaluations logged yet.</div>' : allEvals.map(ev => `
-<div style="font-size:0.74rem; padding:0.35rem 0; border-top:1px solid var(--border-subtle); color:var(--text-secondary);">
+<div style="font-size:0.73rem; padding:0.3rem 0; border-top:1px dashed var(--border-subtle); color:var(--text-secondary);">
 <div style="display:flex; justify-content:space-between; gap:0.5rem;">
 <strong style="color:var(--text-primary);">${escapeHtml(ev.curatorEmail)}</strong>
 <span><strong>${ev.rating || '-'}/5</strong> &bull; ${escapeHtml((ev.destination || 'undecided').replace('_', ' ').toUpperCase())}</span>
 </div>
-${ev.notes ? `<div style="margin-top:0.2rem; opacity:0.85;">${escapeHtml(ev.notes)}</div>` : ''}
+${ev.notes ? `<div style="margin-top:0.15rem; opacity:0.85;">${escapeHtml(ev.notes)}</div>` : ''}
 </div>
 `).join('')}
 </div>
-` : '';
+` : `
+<div style="border-top: 1px solid var(--border-subtle); padding-top: 0.65rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+<span style="font-size:0.72rem; color:var(--text-muted);">Submitted privately to Lead Curator</span>
+<span style="font-size:0.68rem; font-weight:700; color:${qState === 'GRADED' ? '#047857' : (qState === 'TBD' ? '#b45309' : 'var(--text-muted)')};">${qState === 'GRADED' ? '&#10003; Saved' : (qState === 'TBD' ? 'Queued TBD' : 'Auto-saves')}</span>
+</div>
+`;
 
 const mainPublishHtml = isMain ? `
-<div style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); margin-bottom: 0.85rem;">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.5rem;">
-<span style="font-size: 0.72rem; font-weight: 700; color: var(--text-primary);">MASTER STATUS:</span>
-<select onchange="updateSubStatus('${escapeHtml(sub.refId)}', this.value)" style="padding: 2px 6px; font-size: 0.72rem; background: var(--bg-surface-solid); border: 1px solid var(--border-subtle); color: ${statusColor}; font-weight: 700; border-radius: 4px; cursor: pointer;">
+<div style="border-top: 1px solid var(--border-subtle); padding-top: 0.75rem;">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.6rem;">
+<span class="cur-micro-label" style="margin-bottom:0;">Master Decision</span>
+<select class="cur-status-select" onchange="updateSubStatus('${escapeHtml(sub.refId)}', this.value)" style="color: ${statusColor};">
 <option value="ENROLLED" ${sub.status === 'ENROLLED' ? 'selected' : ''}>INBOX / ENROLLED</option>
 <option value="SHORTLISTED" ${sub.status === 'SHORTLISTED' ? 'selected' : ''}>SHORTLISTED</option>
 <option value="PUBLISHED: RIVANI MAIN" ${sub.status === 'PUBLISHED: RIVANI MAIN' ? 'selected' : ''}>RIVANI MAIN</option>
@@ -10835,16 +11071,16 @@ const mainPublishHtml = isMain ? `
 <option value="APPROVED" ${sub.status === 'APPROVED' ? 'selected' : ''}>INNER CIRCLE APPROVED</option>
 </select>
 </div>
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; margin-bottom: 0.45rem;">
-<button type="button" onclick="openPrePublishModal('${escapeHtml(sub.refId)}', 'rivani_main')" style="padding:0.42rem 0.4rem; font-size:0.66rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.05em; text-transform:uppercase; border-radius:6px; border:1px solid var(--accent-red); background:var(--accent-red); color:#FFFFFF; cursor:pointer;">&rarr; RIVANI MAIN</button>
-<button type="button" onclick="openPrePublishModal('${escapeHtml(sub.refId)}', 'newvoices')" style="padding:0.42rem 0.4rem; font-size:0.66rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.05em; text-transform:uppercase; border-radius:6px; border:1px solid var(--text-primary); background:transparent; color:var(--text-primary); cursor:pointer;">&rarr; NEWVOICES</button>
-<button type="button" onclick="updateSubStatus('${escapeHtml(sub.refId)}', 'SCHOLARSHIP / GRANT')" style="padding:0.4rem 0.4rem; font-size:0.66rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.05em; text-transform:uppercase; border-radius:6px; border:1px solid #d4af37; background:rgba(212,175,55,0.14); color:var(--text-primary); cursor:pointer;">&#9733; SCHOLARSHIP</button>
-<button type="button" onclick="updateSubStatus('${escapeHtml(sub.refId)}', 'ON HOLD (FUTURE)')" style="padding:0.4rem 0.4rem; font-size:0.66rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.05em; text-transform:uppercase; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface-solid); color:var(--text-secondary); cursor:pointer;">&#9208; ON HOLD</button>
+<div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;">
+<button type="button" class="cur-pub-primary" onclick="openPrePublishModal('${escapeHtml(sub.refId)}', 'rivani_main')">&rarr; Rivani Main</button>
+<button type="button" class="cur-pub-outline" onclick="openPrePublishModal('${escapeHtml(sub.refId)}', 'newvoices')">&rarr; NewVoices</button>
+<button type="button" class="cur-util-btn" onclick="updateSubStatus('${escapeHtml(sub.refId)}', 'SCHOLARSHIP / GRANT')" title="Mark for Scholarship / Grant">&#9733; Grant</button>
+<button type="button" class="cur-util-btn" onclick="updateSubStatus('${escapeHtml(sub.refId)}', 'ON HOLD (FUTURE)')" title="Place On Hold">&#9208; Hold</button>
 </div>
-<button type="button" onclick="openCuratorEmailModal('${escapeHtml(sub.refId)}')" style="width:100%; padding:0.4rem 0.5rem; font-size:0.68rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; border-radius:6px; border:1px solid var(--border-strong); background:var(--bg-surface-solid); color:var(--text-primary); cursor:pointer; margin-bottom:0.45rem;">&#9993; EMAIL ARTIST (REQUEST INFO / AUDIO)</button>
-<div style="display:flex; gap:0.45rem;">
-<button type="button" onclick="openEditSubmissionModal('${escapeHtml(sub.refId)}')" style="flex:1; padding:0.38rem 0.5rem; font-size:0.66rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; border-radius:6px; border:1px solid var(--border-strong); background:transparent; color:var(--text-primary); cursor:pointer;">EDIT ENTRY</button>
-<button type="button" onclick="deleteCuratorSubmission('${escapeHtml(sub.refId)}')" style="flex:1; padding:0.38rem 0.5rem; font-size:0.66rem; font-family:var(--font-heading); font-weight:700; letter-spacing:0.06em; text-transform:uppercase; border-radius:6px; border:1px solid rgba(163,22,33,0.45); background:rgba(163,22,33,0.08); color:var(--accent-red); cursor:pointer;">DELETE</button>
+<div style="display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; margin-top: 0.5rem;">
+<button type="button" class="cur-util-btn" onclick="openCuratorEmailModal('${escapeHtml(sub.refId)}')">&#9993; Email Artist</button>
+<button type="button" class="cur-util-btn" onclick="openEditSubmissionModal('${escapeHtml(sub.refId)}')">&#9998; Edit Entry</button>
+<button type="button" class="cur-util-btn danger" onclick="deleteCuratorSubmission('${escapeHtml(sub.refId)}')" style="margin-left:auto;">&#128465; Delete</button>
 </div>
 </div>
 ` : '';
@@ -10865,80 +11101,78 @@ ${apps.map((appItem, appIdx) => {
 ` : '';
 
 card.innerHTML = `
-<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; margin-bottom: 0.75rem;">
-<div>
-<span style="display: inline-block; background: ${gradeBg}; color: #060608; font-weight: 800; font-size: 0.725rem; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.05em; margin-bottom: 0.35rem;">
-GRADE ${sub.grade} (${sub.gradeScore} pts)
-</span>${queueBadgeHtml}${apps.length > 1 ? `<span style="display:inline-block;background:var(--accent-red);color:#fff;font-weight:800;font-size:0.66rem;padding:2px 7px;border-radius:999px;margin-left:0.35rem;">${apps.length} APPS</span>` : ''}${(isMain && sub.ipFlag && sub.ipFlag.indexOf('FLAGGED') === 0) ? `<span title="${escapeHtml(sub.ipFlag)}" style="display:inline-block;background:rgba(245,158,11,0.18);color:#f59e0b;border:1px solid rgba(245,158,11,0.5);font-weight:800;font-size:0.64rem;padding:2px 7px;border-radius:999px;margin-left:0.35rem;">&#9888; SHARED IP</span>` : ''}
-<h3 style="font-family: var(--font-heading); font-size: 1.15rem; color: var(--text-primary); margin: 0; font-weight: 700;">
-${escapeHtml(sub.artistName || 'Unknown Artist')}
-</h3>
-</div>
-<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 0.35rem;">
-<button type="button" id="expandBtn_${escapeHtml(sub.refId)}" onclick="toggleExpandCuratorCard('${escapeHtml(sub.refId)}')" title="Expand Complete Application, Gallery & Voice Notes" style="padding: 0.28rem 0.6rem; font-size: 0.66rem; font-family: var(--font-heading); font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--bg-input); color: var(--text-primary); cursor: pointer;">&#10530; EXPAND</button>
-<span style="font-size: 0.72rem; color: var(--text-muted); font-family: monospace;">${escapeHtml(sub.refId || '')}</span>
-</div>
-</div>
-${multiAppsHtml}
-<!-- Instant Artwork Thumbnail Strip -->
-<div id="thumbStrip_${escapeHtml(sub.refId)}" style="display:grid; grid-template-columns:repeat(4, 1fr); gap:0.35rem; margin-bottom:0.8rem;">
-${renderThumbStripHtml(sub.refId, sub.driveFolderLink)}
-</div>
-<div style="font-size: 0.825rem; color: var(--text-secondary); line-height: 1.5; margin-bottom: 0.9rem;">
-<div><strong>Genre:</strong> ${escapeHtml(sub.artGenre || 'N/A')}</div>
-<div><strong>Practice:</strong> ${escapeHtml(sub.practiceYears || 'N/A')} &bull; <strong>Logins:</strong> ${escapeHtml(String(sub.loginCount || 1))}</div>
-<div><strong>Email:</strong> ${escapeHtml(sub.email || 'N/A')}</div>
-<div><strong>Drive:</strong> ${sub.driveFolderLink && sub.driveFolderLink !== '#' ? `<a href="${escapeHtml(sub.driveFolderLink)}" target="_blank" style="color: #34d399; font-weight: 600;">Open Folder &rarr;</a>` : 'Not linked'}</div>
-${(isMain && (sub.ipFlag || sub.submissionIp)) ? `<div style="font-size:0.75rem;color:${sub.ipFlag ? '#f59e0b' : 'var(--text-muted)'};margin-top:0.15rem;"><strong>${sub.ipFlag ? 'IP Alert' : 'IP'}:</strong> ${escapeHtml(sub.ipFlag || sub.submissionIp)}</div>` : ''}
+<div class="cur-wb-accent-bar" style="background: ${topAccentColor};"></div>
+<div class="cur-wb-body">
+  <div class="cur-wb-left">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:0.4rem; margin-bottom:0.55rem;">
+      <span style="display:inline-flex; align-items:center; background:${gradeBg}; color:#060608; font-weight:800; font-size:0.68rem; padding:2px 8px; border-radius:6px; letter-spacing:0.04em;">GRADE ${sub.grade} &middot; ${sub.gradeScore}</span>
+      ${queueBadgeHtml}
+      ${apps.length > 1 ? `<span style="display:inline-flex;align-items:center;background:var(--accent-red);color:#fff;font-weight:800;font-size:0.64rem;padding:2px 7px;border-radius:999px;">${apps.length} APPS</span>` : ''}
+      ${(isMain && sub.ipFlag && sub.ipFlag.indexOf('FLAGGED') === 0) ? `<span title="${escapeHtml(sub.ipFlag)}" style="display:inline-flex;align-items:center;background:rgba(245,158,11,0.16);color:#b45309;border:1px solid rgba(245,158,11,0.45);font-weight:800;font-size:0.64rem;padding:2px 7px;border-radius:999px;">&#9888; SHARED IP</span>` : ''}
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:baseline; gap:0.5rem; margin-bottom:0.75rem;">
+      <h3 style="font-family:var(--font-heading); font-size:1.18rem; color:var(--text-primary); margin:0; font-weight:700; line-height:1.25;">${escapeHtml(sub.artistName || 'Unknown Artist')}</h3>
+      <span style="font-size:0.7rem; color:var(--text-muted); font-family:monospace; white-space:nowrap;">${escapeHtml(sub.refId || '')}</span>
+    </div>
+
+    ${multiAppsHtml}
+
+    <div id="thumbStrip_${escapeHtml(sub.refId)}" class="cur-thumb-grid-2x2">
+      ${renderThumbStripHtml(sub.refId, sub.driveFolderLink)}
+    </div>
+
+    <div style="font-size:0.8rem; color:var(--text-secondary); line-height:1.55; margin-bottom:0.85rem;">
+      <div><strong style="color:var(--text-primary);">Genre:</strong> ${escapeHtml(sub.artGenre || 'N/A')}</div>
+      <div><strong style="color:var(--text-primary);">Practice:</strong> ${escapeHtml(sub.practiceYears || 'N/A')} &bull; <strong>Logins:</strong> ${escapeHtml(String(sub.loginCount || 1))}</div>
+      <div style="overflow:hidden; text-overflow:ellipsis;"><strong style="color:var(--text-primary);">Email:</strong> ${escapeHtml(sub.email || 'N/A')}</div>
+      ${(isMain && (sub.ipFlag || sub.submissionIp)) ? `<div style="font-size:0.73rem;color:${sub.ipFlag ? '#b45309' : 'var(--text-muted)'};margin-top:0.1rem;"><strong>${sub.ipFlag ? 'IP Alert' : 'IP'}:</strong> ${escapeHtml(sub.ipFlag || sub.submissionIp)}</div>` : ''}
+    </div>
+
+    <div style="margin-top:auto; padding-top:0.65rem; border-top:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
+      ${sub.driveFolderLink && sub.driveFolderLink !== '#' ? `<a href="${escapeHtml(sub.driveFolderLink)}" target="_blank" style="font-size:0.76rem; color:#047857; font-weight:700; text-decoration:none;">&#128193; Drive Folder &rarr;</a>` : '<span style="font-size:0.75rem;color:var(--text-muted);">No Drive Folder</span>'}
+      <button type="button" id="expandBtn_${escapeHtml(sub.refId)}" class="cur-util-btn" onclick="toggleExpandCuratorCard('${escapeHtml(sub.refId)}')" title="Open Full Dossier, Gallery & Voice Notes" style="border-radius:999px; font-weight:700;">View Full Dossier &rarr;</button>
+    </div>
+  </div>
+
+  <div class="cur-wb-right">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+        <span class="cur-micro-label" style="margin-bottom:0;">Curator Rating</span>
+        <button type="button" onclick="markCuratorTBD('${escapeHtml(sub.refId)}')" style="padding: 2px 9px; font-size: 0.65rem; font-weight: 700; border-radius: 999px; cursor: pointer; border: 1px solid #f59e0b; background: ${qState === 'TBD' ? '#f59e0b' : 'transparent'}; color: ${qState === 'TBD' ? '#111' : '#b45309'};">&#9203; To Be Decided</button>
+      </div>
+      ${ratingButtonsHtml}
+    </div>
+
+    <div>
+      <span class="cur-micro-label">Recommend Placement</span>
+      ${placementPillsHtml}
+    </div>
+
+    <div>
+      <span class="cur-micro-label">Private Curator Remarks</span>
+      <textarea class="cur-notes-input" placeholder="Private evaluation remarks (saved automatically on blur)..." onblur="saveMyCuratorEvaluation('${escapeHtml(sub.refId)}', undefined, undefined, this.value)">${escapeHtml(myEval.notes || '')}</textarea>
+    </div>
+
+    ${teamBreakdownHtml}
+    ${mainPublishHtml}
+  </div>
 </div>
 
-<!-- My Evaluation (Private to This Curator + Visible to Main Curator) -->
-<div style="background: var(--bg-input); padding: 0.85rem; border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); margin-bottom: 0.85rem;">
-<div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 0.45rem;">
-<span style="font-size: 0.72rem; font-weight: 700; color: var(--text-primary); letter-spacing: 0.06em; text-transform: uppercase;">
-My Rating (1 to 5):
-</span>
-<button type="button" onclick="markCuratorTBD('${escapeHtml(sub.refId)}')" style="padding: 2px 8px; font-size: 0.66rem; font-weight: 700; border-radius: 999px; cursor: pointer; border: 1px solid #f59e0b; background: ${qState === 'TBD' ? '#f59e0b' : 'transparent'}; color: ${qState === 'TBD' ? '#111' : '#b45309'};">&#9203; TO BE DECIDED</button>
-</div>
-<div style="display: flex; gap: 0.35rem; margin-bottom: 0.65rem;">
-${ratingButtonsHtml}
-</div>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; margin-bottom: 0.55rem;">
-<span style="font-size: 0.72rem; font-weight: 700; color: var(--text-primary);">RECOMMEND FOR:</span>
-<select onchange="setCuratorDestination('${escapeHtml(sub.refId)}', this.value)" style="padding: 3px 8px; font-size: 0.74rem; background: var(--bg-surface-solid); border: 1px solid var(--border-subtle); color: var(--text-primary); font-weight: 600; border-radius: 6px; cursor: pointer;">
-<option value="undecided" ${myEval.destination === 'undecided' ? 'selected' : ''}>Undecided</option>
-<option value="tbd" ${myEval.destination === 'tbd' ? 'selected' : ''}>To Be Decided (Come Back Later)</option>
-<option value="rivani_main" ${myEval.destination === 'rivani_main' ? 'selected' : ''}>Rivani Main Website</option>
-<option value="newvoices" ${myEval.destination === 'newvoices' ? 'selected' : ''}>NewVoices</option>
-<option value="both" ${myEval.destination === 'both' ? 'selected' : ''}>Both Platforms</option>
-<option value="scholarship" ${myEval.destination === 'scholarship' ? 'selected' : ''}>Scholarship / Grant</option>
-<option value="hold" ${myEval.destination === 'hold' ? 'selected' : ''}>On Hold (Future Reference)</option>
-</select>
-</div>
-<textarea placeholder="Add your private evaluation notes..." onblur="saveMyCuratorEvaluation('${escapeHtml(sub.refId)}', undefined, undefined, this.value)" style="width: 100%; height: 48px; padding: 0.45rem; font-size: 0.775rem; background: var(--bg-surface-solid); border: 1px solid var(--border-subtle); color: var(--text-primary); resize: vertical;">${escapeHtml(myEval.notes || '')}</textarea>
-</div>
-
-${teamBreakdownHtml}
-${mainPublishHtml}
-
-<button type="button" onclick="toggleExpandCuratorCard('${escapeHtml(sub.refId)}')" class="btn-secondary" style="width: 100%; padding: 0.55rem 0.75rem; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; border-radius: 10px;">
-VIEW COMPLETE APPLICATION &rarr;
-</button>
-
-<div id="expandedPanel_${escapeHtml(sub.refId)}" style="display: none; margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1.5px solid var(--border-strong);">
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; background: var(--bg-input); padding: 1rem; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 1rem; font-size: 0.82rem; line-height: 1.55;">
-<div><strong>Phone:</strong> ${escapeHtml(sub.phone || 'N/A')}</div>
-<div><strong>Version:</strong> ${escapeHtml(sub.version || 'Ver.1')}</div>
-<div><strong>Submitted:</strong> ${escapeHtml(String(sub.timestamp || 'N/A'))}</div>
-<div><strong>Gallery Rep:</strong> ${escapeHtml(sub.galleryRep || 'Self-represented')}</div>
-<div><strong>Exhibitions:</strong> ${escapeHtml(sub.exhibitions || 'N/A')}</div>
-<div><strong>Links:</strong> ${escapeHtml(sub.socialLinks || 'N/A')}</div>
-<div style="grid-column: 1 / -1;"><strong>Artist Statement:</strong><div style="margin-top:0.25rem; white-space:pre-wrap; color:var(--text-secondary);">${escapeHtml(sub.artistStatement || 'N/A')}</div></div>
-<div style="grid-column: 1 / -1;"><strong>Artworks Logged:</strong><div style="margin-top:0.25rem; white-space:pre-wrap; color:var(--text-secondary);">${escapeHtml(sub.artworksSummary || 'N/A')}</div></div>
-</div>
-<div id="inlineFiles_${escapeHtml(sub.refId)}" style="background: var(--bg-input); padding: 1rem; border-radius: 12px; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 0.82rem;">
-Click Expand to load all uploaded images, voice notes, and per-artwork grading...
-</div>
+<div id="expandedPanel_${escapeHtml(sub.refId)}" style="display: none; padding: 1.25rem 1.4rem; border-top: 1px solid var(--border-subtle); background: var(--bg-input);">
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; background: var(--bg-surface-solid); padding: 1rem; border-radius: 12px; border: 1px solid var(--border-subtle); margin-bottom: 1rem; font-size: 0.82rem; line-height: 1.55;">
+    <div><strong>Phone:</strong> ${escapeHtml(sub.phone || 'N/A')}</div>
+    <div><strong>Version:</strong> ${escapeHtml(sub.version || 'Ver.1')}</div>
+    <div><strong>Submitted:</strong> ${escapeHtml(String(sub.timestamp || 'N/A'))}</div>
+    <div><strong>Gallery Rep:</strong> ${escapeHtml(sub.galleryRep || 'Self-represented')}</div>
+    <div><strong>Exhibitions:</strong> ${escapeHtml(sub.exhibitions || 'N/A')}</div>
+    <div><strong>Links:</strong> ${escapeHtml(sub.socialLinks || 'N/A')}</div>
+    <div style="grid-column: 1 / -1;"><strong>Artist Statement:</strong><div style="margin-top:0.25rem; white-space:pre-wrap; color:var(--text-secondary);">${escapeHtml(sub.artistStatement || 'N/A')}</div></div>
+    <div style="grid-column: 1 / -1;"><strong>Artworks Logged:</strong><div style="margin-top:0.25rem; white-space:pre-wrap; color:var(--text-secondary);">${escapeHtml(sub.artworksSummary || 'N/A')}</div></div>
+  </div>
+  <div id="inlineFiles_${escapeHtml(sub.refId)}" style="background: var(--bg-surface-solid); padding: 1rem; border-radius: 12px; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 0.82rem;">
+    Loading uploaded images, voice notes, and per-artwork grading...
+  </div>
 </div>
 `;
 grid.appendChild(card);
@@ -10954,11 +11188,11 @@ function toggleExpandCuratorCard(refId) {
   if (isOpen) {
     panel.style.display = 'none';
     card.style.gridColumn = '';
-    if (btn) btn.innerHTML = '&#10530; EXPAND';
+    if (btn) btn.innerHTML = 'View Full Dossier &rarr;';
   } else {
     panel.style.display = 'block';
     card.style.gridColumn = '1 / -1';
-    if (btn) btn.innerHTML = '&#10531; COLLAPSE';
+    if (btn) btn.innerHTML = 'Collapse Dossier &uarr;';
     const sub = curatorSubmissions.find(s => s.refId === refId);
     if (sub) {
       const targetId = 'inlineFiles_' + refId;
@@ -10979,15 +11213,15 @@ function renderThumbStripHtml(refId, folderUrl) {
     return '<div style="grid-column:1/-1;font-size:0.7rem;color:var(--text-muted);padding:0.45rem;background:var(--bg-input);border-radius:8px;text-align:center;">No Drive folder linked</div>';
   }
   if (!cached) {
-    return [1, 2, 3, 4].map(() => '<div style="height:54px;border-radius:8px;background:var(--bg-input);border:1px solid var(--border-subtle);opacity:0.65;"></div>').join('');
+    return [1, 2, 3, 4].map(() => '<div style="height:74px;border-radius:10px;background:var(--bg-input);border:1px solid var(--border-subtle);opacity:0.65;"></div>').join('');
   }
   if (!cached.images || cached.images.length === 0) {
-    return `<div style="grid-column:1/-1;font-size:0.7rem;color:var(--text-muted);padding:0.45rem;background:var(--bg-input);border-radius:8px;text-align:center;">No images in folder${cached.audioCount ? ` · ${cached.audioCount} audio clip(s)` : ''}</div>`;
+    return `<div style="grid-column:1/-1;font-size:0.72rem;color:var(--text-muted);padding:0.65rem;background:var(--bg-input);border-radius:10px;text-align:center;">No images in folder${cached.audioCount ? ` · ${cached.audioCount} audio clip(s)` : ''}</div>`;
   }
   return cached.images.slice(0, 4).map((im, idx) =>
-    `<div onclick="openCuratorLightbox('${escapeHtml(refId)}', ${idx}, '${escapeHtml(im.id || '')}')" style="position:relative;height:58px;border-radius:8px;overflow:hidden;border:1px solid var(--border-subtle);cursor:zoom-in;background:#141418;">` +
+    `<div onclick="openCuratorLightbox('${escapeHtml(refId)}', ${idx}, '${escapeHtml(im.id || '')}')" style="position:relative;height:74px;border-radius:10px;overflow:hidden;border:1px solid var(--border-subtle);cursor:zoom-in;background:#141418;">` +
       `<img src="${im.dataUrl}" alt="${escapeHtml(im.name)}" style="width:100%;height:100%;object-fit:cover;display:block;">` +
-      (idx === 3 && cached.totalImages > 4 ? `<div style="position:absolute;inset:0;background:rgba(0,0,0,0.58);color:#fff;font-size:0.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;">+${cached.totalImages - 4}</div>` : '') +
+      (idx === 3 && cached.totalImages > 4 ? `<div style="position:absolute;inset:0;background:rgba(0,0,0,0.58);color:#fff;font-size:0.74rem;font-weight:800;display:flex;align-items:center;justify-content:center;">+${cached.totalImages - 4}</div>` : '') +
     `</div>`
   ).join('');
 }
@@ -11096,24 +11330,24 @@ function renderCuratorJudgeQueue(list) {
           <div><strong>Practice:</strong> ${escapeHtml(sub.practiceYears || 'N/A')}</div>
           <div><strong>Statement:</strong><div style="margin-top:0.35rem;color:var(--text-secondary);white-space:pre-wrap;max-height:140px;overflow-y:auto;">${escapeHtml(sub.artistStatement || 'N/A')}</div></div>
         </div>
-        <div style="background:var(--bg-input);padding:1rem;border-radius:12px;border:1px solid var(--border-subtle);">
-          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.55rem;">
-            <strong style="font-size:0.76rem;text-transform:uppercase;">Rate Artist (1–5)</strong>
-            <button type="button" onclick="markCuratorTBD('${escapeHtml(sub.refId)}')" style="padding:3px 10px;font-size:0.68rem;font-weight:700;border-radius:999px;cursor:pointer;border:1px solid #f59e0b;background:${qSt === 'TBD' ? '#f59e0b' : 'transparent'};color:${qSt === 'TBD' ? '#111' : '#b45309'};">&#9203; TO BE DECIDED</button>
+        <div style="background:var(--bg-surface-solid);padding:1.1rem;border-radius:14px;border:1px solid var(--border-subtle);display:flex;flex-direction:column;gap:0.7rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div>
+              <div class="cur-micro-label">My Evaluation</div>
+              <div class="cur-stars-row">
+                ${[1,2,3,4,5].map(n => `<button type="button" class="cur-star-btn" onclick="setCuratorRating('${escapeHtml(sub.refId)}', ${n})" style="color:${n <= (Number(myEval.rating)||0) ? '#f59e0b' : 'var(--border-strong)'};">&#9733;</button>`).join('')}
+                <span style="font-size:0.76rem;font-weight:700;margin-left:0.35rem;color:${Number(myEval.rating) ? '#d97706' : 'var(--text-muted)'};">${Number(myEval.rating) ? (myEval.rating + ' / 5') : 'Unrated'}</span>
+              </div>
+            </div>
+            <button type="button" onclick="markCuratorTBD('${escapeHtml(sub.refId)}')" style="padding:4px 10px;font-size:0.68rem;font-weight:700;border-radius:999px;cursor:pointer;border:1px solid ${qSt === 'TBD' ? '#f59e0b' : 'rgba(245,158,11,0.45)'};background:${qSt === 'TBD' ? '#f59e0b' : 'rgba(245,158,11,0.1)'};color:${qSt === 'TBD' ? '#111' : '#d97706'};">&#9203; To Be Decided</button>
           </div>
-          <div style="display:flex;gap:0.4rem;margin-bottom:0.75rem;">
-            ${[1,2,3,4,5].map(n => `<button type="button" onclick="setCuratorRating('${escapeHtml(sub.refId)}', ${n})" style="flex:1;padding:0.45rem;border-radius:8px;border:1px solid ${Number(myEval.rating) === n ? 'var(--accent-red)' : 'var(--border-subtle)'};background:${Number(myEval.rating) === n ? 'var(--accent-red)' : 'var(--bg-surface-solid)'};color:${Number(myEval.rating) === n ? '#fff' : 'var(--text-primary)'};font-weight:800;cursor:pointer;">${n}</button>`).join('')}
+          <div>
+            <div class="cur-micro-label">Recommend Placement</div>
+            <div class="cur-seg-group">
+              ${[['undecided','Undecided'],['rivani_main','Rivani Main'],['newvoices','NewVoices'],['both','Both'],['scholarship','Scholarship'],['hold','On Hold']].map(([v,l]) => `<button type="button" class="cur-seg-pill ${(myEval.destination || 'undecided') === v ? 'active' : ''}" onclick="setCuratorDestination('${escapeHtml(sub.refId)}', '${v}')">${l}</button>`).join('')}
+            </div>
           </div>
-          <select onchange="setCuratorDestination('${escapeHtml(sub.refId)}', this.value)" style="width:100%;padding:0.45rem;margin-bottom:0.65rem;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-surface-solid);color:var(--text-primary);font-weight:600;">
-            <option value="undecided" ${myEval.destination === 'undecided' ? 'selected' : ''}>Recommend: Undecided</option>
-            <option value="tbd" ${myEval.destination === 'tbd' ? 'selected' : ''}>To Be Decided (Come Back Later)</option>
-            <option value="rivani_main" ${myEval.destination === 'rivani_main' ? 'selected' : ''}>Rivani Main Website</option>
-            <option value="newvoices" ${myEval.destination === 'newvoices' ? 'selected' : ''}>NewVoices</option>
-            <option value="both" ${myEval.destination === 'both' ? 'selected' : ''}>Both Platforms</option>
-            <option value="scholarship" ${myEval.destination === 'scholarship' ? 'selected' : ''}>Scholarship / Grant</option>
-            <option value="hold" ${myEval.destination === 'hold' ? 'selected' : ''}>On Hold (Future Reference)</option>
-          </select>
-          <textarea placeholder="Private evaluation notes..." onblur="saveMyCuratorEvaluation('${escapeHtml(sub.refId)}', undefined, undefined, this.value)" style="width:100%;height:60px;padding:0.5rem;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-surface-solid);color:var(--text-primary);">${escapeHtml(myEval.notes || '')}</textarea>
+          <textarea class="cur-notes-input" placeholder="Private curator remarks..." onblur="saveMyCuratorEvaluation('${escapeHtml(sub.refId)}', undefined, undefined, this.value)">${escapeHtml(myEval.notes || '')}</textarea>
         </div>
       </div>
 
