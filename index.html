@@ -4686,7 +4686,7 @@
 
           <div class="landing-footer-note">
             <div>01 / ROLLING SUBMISSIONS</div>
-            <div style="color: var(--text-muted);">MUMBAI, LONDON, GLOBAL</div>
+            <div style="color: var(--text-muted);">MUMBAI / GLOBAL</div>
           </div>
         </div>
       </div>
@@ -4839,7 +4839,7 @@
             <h3 style="font-family: var(--font-heading); font-size: 1.25rem; color: var(--text-primary); margin: 0; font-weight: 800; letter-spacing: -0.015em;">
               How Rivani Works With Artists
             </h3>
-            <span style="font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);">Mumbai &bull; London &bull; Global</span>
+            <span style="font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted);">Mumbai / Global</span>
           </div>
 
           <div class="step0-split-grid">
@@ -5527,6 +5527,7 @@
           <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
             <button type="button" class="btn-secondary" onclick="switchCuratorView('submissions')" style="padding: 0.45rem 0.9rem; font-size: 0.72rem; font-weight: 700; border-radius: 8px;">&larr; BACK TO SUBMISSIONS</button>
             <button type="button" class="btn-secondary" onclick="loadCuratorAnalyticsReport()" style="padding: 0.45rem 0.9rem; font-size: 0.72rem; font-weight: 700; border-radius: 8px;">REFRESH REPORT</button>
+            <button type="button" class="btn-secondary" onclick="exportCuratorAnalyticsCsv()" style="padding: 0.45rem 0.9rem; font-size: 0.72rem; font-weight: 700; border-radius: 8px;">EXPORT CSV</button>
           </div>
         </div>
 
@@ -5537,12 +5538,21 @@
             <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Submitted</div><div id="kpiSubmitted" style="font-size: 1.4rem; font-weight: 800; color: var(--accent-red);">—</div></div>
             <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Avg. Time</div><div id="kpiAvgTime" style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">—</div></div>
             <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Avg. Scroll</div><div id="kpiAvgScroll" style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">—</div></div>
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">OTP Verified</div><div id="kpiOtpRate" style="font-size: 1.4rem; font-weight: 800; color: #047857;">—</div></div>
           </div>
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
             <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem;">
               <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.75rem;">Funnel &amp; Exit Drop-Offs</div>
               <div id="analyticsFunnelBox" style="font-size: 0.8rem; color: var(--text-secondary);">Click REFRESH REPORT to load funnel metrics.</div>
+            </div>
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem;">
+              <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.75rem;">Top Countries &amp; Cities</div>
+              <div id="analyticsLocationsBox" style="font-size: 0.8rem; color: var(--text-secondary);">No location breakdown loaded yet.</div>
+            </div>
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem;">
+              <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.75rem;">Step Timings, Languages &amp; Blockers</div>
+              <div id="analyticsInsightsBox" style="font-size: 0.8rem; color: var(--text-secondary);">No step timing or language data loaded yet.</div>
             </div>
             <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem;">
               <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.75rem;">Most Refused / Skipped Fields</div>
@@ -5566,15 +5576,15 @@
           </div>
 
           <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem; overflow-x: auto;">
-            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.65rem;">Recent Visitors &amp; Logins (IP, Location, Device &amp; Exit Point)</div>
+            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.65rem;">Recent Visitors &amp; Logins (IP, City/Region/ISP, Language, Step Timings &amp; Exit Point)</div>
             <table style="width: 100%; border-collapse: collapse; font-size: 0.76rem; text-align: left;">
               <thead>
                 <tr style="border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); text-transform: uppercase; font-size: 0.68rem;">
                   <th style="padding: 0.45rem;">Last Seen</th>
                   <th style="padding: 0.45rem;">Artist / Login</th>
-                  <th style="padding: 0.45rem;">IP &amp; Location</th>
-                  <th style="padding: 0.45rem;">Device / Source</th>
-                  <th style="padding: 0.45rem;">Max Step &amp; Last Field</th>
+                  <th style="padding: 0.45rem;">IP &amp; Full Location / ISP</th>
+                  <th style="padding: 0.45rem;">Device / Lang / UTM</th>
+                  <th style="padding: 0.45rem;">Max Step, OTP &amp; Blockers</th>
                   <th style="padding: 0.45rem;">Time / Scroll</th>
                 </tr>
               </thead>
@@ -6166,7 +6176,8 @@
           <li><strong>Identity & contact information:</strong> name, age/date of birth, email address, phone number, country/city of residence, and social media or portfolio links.</li>
           <li><strong>Application content:</strong> CV or artist bio, artist statement, and the artwork images or files you upload, along with your choice on the gallery representation opt-in.</li>
           <li><strong>Winner-only information:</strong> for selected awardees only: bank account details, government-issued identification, and tax identification details (e.g., PAN in India, or the equivalent in your home country), collected solely to disburse awards and meet our tax and legal obligations.</li>
-          <li><strong>Technical information:</strong> IP address, browser and device information, and cookies or similar technologies collected automatically when you use our website (see Section 10).</li>
+          <li><strong>Technical &amp; security information (strictly necessary):</strong> IP address, browser and device headers collected at login/submission solely for rate limiting, anti-spam protection, duplicate-submission prevention, and portal security (see Section 10).</li>
+          <li><strong>Optional analytics &amp; UX diagnostics (with your consent):</strong> when you choose &ldquo;Accept All&rdquo; on our privacy banner, we also collect approximate city, region/state, country, timezone, and ISP (derived from IP), device/browser/screen size, preferred browser language, network type, referral/UTM source, time spent per form step, skipped-field IDs (never typed field values or unsubmitted artwork files), and normalized click coordinates to diagnose upload friction and improve the portal.</li>
         </ol>
 
         <h3 style="font-family: var(--font-heading); color: var(--text-primary); margin-top: 1.5rem; font-size: 1.05rem;">3. How and Why We Use Your Information</h3>
@@ -6175,7 +6186,8 @@
           <li>To communicate with you about your application status, results, and (where you have opted in) future opportunities.</li>
           <li>To disburse awards and comply with applicable tax, accounting, and legal obligations.</li>
           <li>Where you have consented: to promote the Open Call and Rivani Arts using your name and submitted work, and to present your work to potential buyers if you opted into gallery representation.</li>
-          <li>To maintain the security, integrity, and proper functioning of our website and application systems.</li>
+          <li>To maintain the security, integrity, and proper functioning of our website and application systems, including automated spam prevention, OTP rate-limiting, and duplicate-account detection.</li>
+          <li>Where you have consented to analytics cookies/storage: to understand geographic reach (city/region/country), diagnose form drop-offs and upload issues across devices/networks, and improve portal usability.</li>
         </ol>
 
         <h3 style="font-family: var(--font-heading); color: var(--text-primary); margin-top: 1.5rem; font-size: 1.05rem;">4. Our Legal Basis for Processing</h3>
@@ -6216,7 +6228,12 @@
         </ol>
 
         <h3 style="font-family: var(--font-heading); color: var(--text-primary); margin-top: 1.5rem; font-size: 1.05rem;">10. Cookies, Essential Browser Storage &amp; Analytics (India DPDPA 2023)</h3>
-        <p style="margin-bottom: 1rem;">23. Under India's Digital Personal Data Protection Act, 2023 (DPDPA 2023), we use essential browser storage (such as <code>localStorage</code> and functional language/session cookies) strictly to retain your application shortlist, inquiry preferences, draft progress, and selected display language, alongside analytics tools such as Google Analytics and Meta Pixel where enabled. You can control or clear browser storage and cookies anytime through your browser settings; doing so may affect saved draft or language preferences.</p>
+        <p style="margin-bottom: 1rem;">23. Under India's Digital Personal Data Protection Act, 2023 (DPDPA 2023) and applicable international privacy principles, we distinguish between strictly necessary processing and optional analytics:</p>
+        <ul style="padding-left: 1.25rem; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.4rem; list-style-type: lower-alpha;">
+          <li><strong>Essential storage &amp; submission security:</strong> we use <code>localStorage</code>/<code>sessionStorage</code> strictly to retain your draft progress, shortlist, OTP session state, and display language, and we record your IP address on OTP/application submission to prevent automated abuse and duplicate submissions.</li>
+          <li><strong>Optional visitor analytics (opt-in):</strong> only if you click &ldquo;Accept All&rdquo; on our consent banner do we enable approximate IP geolocation (via third-party IP lookup providers), step-drop-off funnel metrics, skipped-field telemetry, language/device metrics, UTM attribution, and viewport click heatmaps (plus Google Analytics / Meta Pixel where enabled). Clicking &ldquo;Essential Only&rdquo; disables optional analytics and heatmaps.</li>
+          <li><strong>Managing choices:</strong> you can control or clear browser storage and cookies anytime through your browser settings; clearing essential storage may reset saved drafts or language preferences.</li>
+        </ul>
 
         <h3 style="font-family: var(--font-heading); color: var(--text-primary); margin-top: 1.5rem; font-size: 1.05rem;">11. Children's Data</h3>
         <p style="margin-bottom: 1rem;">24. The Open Call is intended for applicants aged 18 and above (see Terms & Conditions, Section 2). We do not knowingly collect personal data from minors, and if we become aware that we have inadvertently done so, we will take steps to delete it.</p>
@@ -6665,7 +6682,7 @@
   <div id="dpdpaConsentBanner" class="dpdpa-banner" role="dialog" aria-live="polite" aria-label="Privacy and Cookies Notice">
     <div class="dpdpa-kicker">Privacy &amp; Cookies (India DPDPA 2023)</div>
     <p class="dpdpa-text">
-      We use essential browser storage for your shortlist and inquiry preferences. By clicking &ldquo;Accept All&rdquo;, you consent to our Privacy Policy &amp; Terms.
+      We use essential storage for your draft progress, language, and submission security. Choose &ldquo;Accept All&rdquo; to allow optional location &amp; UX drop-off analytics, or &ldquo;Essential Only&rdquo; to opt out.
     </p>
     <div class="dpdpa-actions">
       <div class="dpdpa-links">
@@ -7483,6 +7500,7 @@ _lastAutoOtpEmail = emailClean;
 _otpCooldownUntil = nowMs + 30000;
 
 recordArtistLead(emailClean, phoneClean, { otpRequested: true, status: 'OTP_REQUESTED' });
+if (typeof window._trackAnalyticsOtp === 'function') window._trackAnalyticsOtp('requested');
 if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) {
 if (landingOtpStatus) landingOtpStatus.textContent = 'Email verification endpoint not configured.';
 return;
@@ -7560,6 +7578,7 @@ isOtpVerified = true;
 verifiedOtpEmail = emailVal;
 if (landingOtpStatus) landingOtpStatus.textContent = 'Email verified! Entering portal...';
 await recordArtistLead(emailVal, phoneVal, { otpRequested: true, otpVerified: true, status: 'OTP_VERIFIED' });
+if (typeof window._trackAnalyticsOtp === 'function') window._trackAnalyticsOtp('verified');
 if (supabaseClient) {
   try {
     const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', emailVal).maybeSingle();
@@ -8351,6 +8370,7 @@ if (step1VerifyOtpBtn) {
       isOtpVerified = true;
       verifiedOtpEmail = emailVal;
       await recordArtistLead(emailVal, phoneVal, { otpRequested: true, otpVerified: true, status: 'OTP_VERIFIED' });
+if (typeof window._trackAnalyticsOtp === 'function') window._trackAnalyticsOtp('verified');
       closeModal('postStep1OtpModal');
       showToast('Email verified! Your progress is saved for anytime login.');
       if (_pendingFinalSubmitAfterOtp) {
@@ -9355,6 +9375,7 @@ reader.readAsDataURL(file);
 function showToast(msg) {
 toast.textContent = msg;
 toast.classList.add('show');
+if (typeof window._trackAnalyticsToast === 'function') window._trackAnalyticsToast(msg);
 setTimeout(() => toast.classList.remove('show'), 4000);
 }
 function fileToBase64(file) {
@@ -9997,9 +10018,13 @@ audioPreUploaded: audioAlreadySynced
 });
 }
 
-const geoInfo = (typeof window._getVisitorGeoInfo === 'function') ? window._getVisitorGeoInfo() : {};
+let geoInfo = (typeof window._getVisitorGeoInfo === 'function') ? window._getVisitorGeoInfo() : {};
+if (!geoInfo.ip && typeof window._fetchSubmitSecurityIp === 'function') {
+  geoInfo = await window._fetchSubmitSecurityIp();
+}
 
 const payload = {
+action: 'artistSubmission',
 refId: generatedRefId,
 draftFolderId: draftFolderId,
 bulkUploadedCount: bulkFilesList.length,
@@ -12237,7 +12262,20 @@ updateLangSwitcherUI(initialLangCode);
       }));
     } catch (e) {}
     banner.classList.remove('visible');
+    if (mode === 'all' && typeof window._onAnalyticsConsentGranted === 'function') {
+      window._onAnalyticsConsentGranted();
+    }
   }
+  window._hasAnalyticsConsent = () => {
+    try {
+      const raw = localStorage.getItem('rivani_dpdpa_consent');
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return !!(parsed && parsed.analytics === true);
+    } catch (e) {
+      return false;
+    }
+  };
   acceptBtn.addEventListener('click', () => saveConsent('all'));
   if (essentialBtn) {
     essentialBtn.addEventListener('click', () => saveConsent('essential'));
@@ -12246,6 +12284,7 @@ updateLangSwitcherUI(initialLangCode);
 
 // ============================================================================
 // FULL VISITOR ANALYTICS, IP/GEO, FIELD REFUSAL, EXIT & HEATMAP TRACKER
+// (Gated on DPDPA "Accept All" consent; essential security IP only on submit)
 // ============================================================================
 (function initFullVisitorAnalytics() {
   let sid = '';
@@ -12255,29 +12294,56 @@ updateLangSwitcherUI(initialLangCode);
     try { sessionStorage.setItem('rivani_analytics_sid', sid); } catch (e) {}
   }
 
+  let visitCount = 1;
+  try {
+    const counted = sessionStorage.getItem('rivani_visit_counted');
+    const prevCount = parseInt(localStorage.getItem('rivani_visit_count') || '0', 10) || 0;
+    if (!counted) {
+      visitCount = prevCount + 1;
+      localStorage.setItem('rivani_visit_count', String(visitCount));
+      sessionStorage.setItem('rivani_visit_counted', '1');
+    } else {
+      visitCount = Math.max(prevCount, 1);
+    }
+  } catch (e) {}
+
   const startMs = Date.now();
   const ua = navigator.userAgent || '';
   const deviceType = /Mobi|Android|iPhone|iPod/i.test(ua) ? 'Mobile' : (/iPad|Tablet/i.test(ua) ? 'Tablet' : 'Desktop');
   const os = /Mac OS X/i.test(ua) ? 'macOS' : (/Windows/i.test(ua) ? 'Windows' : (/Android/i.test(ua) ? 'Android' : (/iPhone|iPad/i.test(ua) ? 'iOS' : 'Other')));
   const browser = /Edg\//i.test(ua) ? 'Edge' : (/Chrome\//i.test(ua) && !/Edg/i.test(ua) ? 'Chrome' : (/Safari\//i.test(ua) && !/Chrome/i.test(ua) ? 'Safari' : (/Firefox\//i.test(ua) ? 'Firefox' : 'Other')));
   const urlParams = new URLSearchParams(window.location.search || '');
+  const browserTz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+  const connType = (navigator.connection && navigator.connection.effectiveType) ? String(navigator.connection.effectiveType) : '';
 
   const state = {
     sessionId: sid,
-    ip: '', city: '', region: '', country: '', timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || '', isp: '',
+    ip: '', city: '', region: '', country: '', timezone: browserTz, ipTimezone: '', isp: '',
+    timezoneMismatch: false,
     deviceType, os, browser,
+    language: navigator.language || (navigator.languages && navigator.languages[0]) || '',
+    connectionType: connType,
     screenSize: window.innerWidth + 'x' + window.innerHeight,
     referrer: document.referrer || 'Direct',
+    landingPath: ((window.location.pathname || '/') + (window.location.search || '')).slice(0, 220),
     utmSource: urlParams.get('utm_source') || '',
     utmMedium: urlParams.get('utm_medium') || '',
     utmCampaign: urlParams.get('utm_campaign') || '',
+    utmContent: urlParams.get('utm_content') || '',
+    utmTerm: urlParams.get('utm_term') || '',
+    clickSource: urlParams.get('fbclid') ? 'fbclid' : (urlParams.get('gclid') ? 'gclid' : ''),
+    visitCount: visitCount,
     currentStep: 'gate',
     maxStepReached: 'gate',
     furthestField: '',
     refusedFields: new Set(),
     heatmapPoints: [],
     scrollDepth: 0,
-    exitStatus: 'active'
+    exitStatus: 'active',
+    otpState: 'none',
+    uploadMode: 'none',
+    stepDurations: { gate: 0, step0: 0, step1: 0, step2: 0, step3: 0 },
+    lastErrors: []
   };
 
   window._getVisitorGeoInfo = () => ({
@@ -12286,6 +12352,21 @@ updateLangSwitcherUI(initialLangCode);
     region: state.region || '',
     country: state.country || ''
   });
+
+  window._trackAnalyticsOtp = (evState) => {
+    if (evState === 'verified') state.otpState = 'verified';
+    else if (evState === 'requested' && state.otpState !== 'verified') state.otpState = 'requested';
+  };
+
+  window._trackAnalyticsToast = (msg) => {
+    const txt = String(msg || '').trim();
+    if (!txt || !/(error|fail|limit|invalid|expired|required|blocked|unable|exceeds|must|please complete|please enter)/i.test(txt)) return;
+    const scrubbed = txt.replace(/[^\s@]+@[^\s@]+\.[^\s@]+/g, '[email]').slice(0, 90);
+    if (state.lastErrors[state.lastErrors.length - 1] !== scrubbed) {
+      state.lastErrors.push(scrubbed);
+      if (state.lastErrors.length > 3) state.lastErrors.shift();
+    }
+  };
 
   const stepRank = { gate: 0, step0: 1, step1: 2, step2: 3, step3: 4, submitted: 5 };
   function detectCurrentStep() {
@@ -12321,46 +12402,84 @@ updateLangSwitcherUI(initialLangCode);
     });
   }
 
-  // Fetch IP & Geolocation once per session
-  (async function fetchGeo() {
+  let _geoFetchPromise = null;
+  async function fetchGeoCore(timeoutMs) {
     try {
       const cached = sessionStorage.getItem('rivani_geo_cache');
       if (cached) {
         Object.assign(state, JSON.parse(cached));
-        return;
+        return window._getVisitorGeoInfo();
       }
     } catch (e) {}
+    const ctrl = (typeof AbortController !== 'undefined' && timeoutMs) ? new AbortController() : null;
+    const tid = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    const opt = ctrl ? { signal: ctrl.signal } : {};
     try {
-      const r = await fetch('https://ipapi.co/json/');
+      const r = await fetch('https://ipapi.co/json/', opt);
       if (r.ok) {
         const g = await r.json();
         state.ip = g.ip || '';
         state.city = g.city || '';
         state.region = g.region || '';
         state.country = g.country_name || g.country || '';
-        state.timezone = g.timezone || state.timezone;
+        state.ipTimezone = g.timezone || '';
+        state.timezone = state.ipTimezone || state.timezone;
         state.isp = g.org || '';
+        state.timezoneMismatch = !!(state.ipTimezone && browserTz && state.ipTimezone !== browserTz);
       }
     } catch (e) {
       try {
-        const r2 = await fetch('https://ipwho.is/');
+        const r2 = await fetch('https://ipwho.is/', opt);
         if (r2.ok) {
           const g2 = await r2.json();
           state.ip = g2.ip || '';
           state.city = g2.city || '';
           state.region = g2.region || '';
           state.country = g2.country || '';
+          state.ipTimezone = (g2.timezone && g2.timezone.id) ? g2.timezone.id : '';
+          state.timezone = state.ipTimezone || state.timezone;
           state.isp = (g2.connection && g2.connection.isp) ? g2.connection.isp : '';
+          state.timezoneMismatch = !!(state.ipTimezone && browserTz && state.ipTimezone !== browserTz);
         }
       } catch (e2) {}
+    } finally {
+      if (tid) clearTimeout(tid);
     }
     try {
       sessionStorage.setItem('rivani_geo_cache', JSON.stringify({
-        ip: state.ip, city: state.city, region: state.region, country: state.country, timezone: state.timezone, isp: state.isp
+        ip: state.ip, city: state.city, region: state.region, country: state.country,
+        timezone: state.timezone, ipTimezone: state.ipTimezone, isp: state.isp,
+        timezoneMismatch: state.timezoneMismatch
       }));
     } catch (e) {}
-    flushAnalytics(false);
-  })();
+    return window._getVisitorGeoInfo();
+  }
+
+  window._fetchSubmitSecurityIp = () => fetchGeoCore(1800);
+
+  let _analyticsStarted = false;
+  let _lastTickMs = Date.now();
+  function tickStepDuration() {
+    const now = Date.now();
+    const dt = Math.max(0, Math.round((now - _lastTickMs) / 1000));
+    _lastTickMs = now;
+    const s = detectCurrentStep();
+    if (dt > 0 && state.stepDurations[s] !== undefined) {
+      state.stepDurations[s] += Math.min(dt, 60);
+    }
+  }
+
+  function detectUploadMode() {
+    const hasCardImg = !!document.querySelector('.artwork-card .frame-image');
+    const hasBulk = !!(window._selectedBulkFiles && window._selectedBulkFiles.length > 0) ||
+      !!(document.getElementById('bulkZipFile')?.files?.length);
+    const hasCloud = !!(document.getElementById('cloudLinkInput')?.value?.trim());
+    if (hasCardImg && (hasBulk || hasCloud)) return 'mixed';
+    if (hasBulk) return 'bulk';
+    if (hasCloud) return 'cloud';
+    if (hasCardImg) return 'artworks';
+    return state.uploadMode || 'none';
+  }
 
   document.addEventListener('focusin', (e) => {
     const t = e.target;
@@ -12371,6 +12490,8 @@ updateLangSwitcherUI(initialLangCode);
 
   let _clickFlushTimer = null;
   document.addEventListener('click', (e) => {
+    if (!_analyticsStarted && !(typeof window._hasAnalyticsConsent === 'function' && window._hasAnalyticsConsent())) return;
+    tickStepDuration();
     updateStepTracking();
     if (state.heatmapPoints.length < 80) {
       const xPct = Math.round((e.clientX / Math.max(window.innerWidth, 1)) * 100);
@@ -12382,16 +12503,36 @@ updateLangSwitcherUI(initialLangCode);
   });
 
   window.addEventListener('scroll', () => {
+    if (!_analyticsStarted) return;
     const docH = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
     const pct = Math.min(100, Math.round((window.scrollY / docH) * 100));
     if (pct > state.scrollDepth) state.scrollDepth = pct;
   }, { passive: true });
 
   function buildPayload(isExit) {
+    tickStepDuration();
     updateStepTracking();
     scanRefusedFields();
+    state.uploadMode = detectUploadMode();
     const emailVal = (document.getElementById('email')?.value || document.getElementById('gateEmail')?.value || '').trim().toLowerCase();
     const phoneVal = (document.getElementById('phone')?.value || document.getElementById('gatePhone')?.value || '').trim();
+    const extraMeta = {
+      ipTimezone: state.ipTimezone || '',
+      browserTimezone: browserTz || '',
+      timezoneMismatch: !!state.timezoneMismatch,
+      language: state.language || '',
+      connectionType: state.connectionType || '',
+      landingPath: state.landingPath || '',
+      utmMedium: state.utmMedium || '',
+      utmContent: state.utmContent || '',
+      utmTerm: state.utmTerm || '',
+      clickSource: state.clickSource || '',
+      visitCount: state.visitCount || 1,
+      otpState: state.otpState || 'none',
+      uploadMode: state.uploadMode || 'none',
+      stepDurations: state.stepDurations,
+      lastErrors: state.lastErrors
+    };
     return {
       action: 'logVisitorAnalytics',
       sessionId: state.sessionId,
@@ -12417,11 +12558,13 @@ updateLangSwitcherUI(initialLangCode);
       heatmapPoints: state.heatmapPoints,
       scrollDepth: state.scrollDepth,
       durationSeconds: Math.round((Date.now() - startMs) / 1000),
-      exitStatus: isExit && state.currentStep !== 'submitted' ? ('exited_' + state.currentStep) : state.exitStatus
+      exitStatus: isExit && state.currentStep !== 'submitted' ? ('exited_' + state.currentStep) : state.exitStatus,
+      extraMeta: extraMeta
     };
   }
 
   function flushAnalytics(isExit) {
+    if (typeof window._hasAnalyticsConsent === 'function' && !window._hasAnalyticsConsent()) return;
     const p = buildPayload(isExit);
     if (supabaseClient) {
       try {
@@ -12471,8 +12614,24 @@ updateLangSwitcherUI(initialLangCode);
     }
   }
 
-  setTimeout(() => flushAnalytics(false), 1500);
-  setInterval(() => flushAnalytics(false), 30000);
+  function startConsentedAnalytics() {
+    if (_analyticsStarted) return;
+    _analyticsStarted = true;
+    _lastTickMs = Date.now();
+    if (!_geoFetchPromise) {
+      _geoFetchPromise = fetchGeoCore(4500).then(() => flushAnalytics(false));
+    }
+    setTimeout(() => flushAnalytics(false), 1500);
+    setInterval(() => {
+      tickStepDuration();
+      flushAnalytics(false);
+    }, 30000);
+  }
+
+  window._onAnalyticsConsentGranted = startConsentedAnalytics;
+  if (typeof window._hasAnalyticsConsent === 'function' && window._hasAnalyticsConsent()) {
+    startConsentedAnalytics();
+  }
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'hidden') flushAnalytics(true);
   });
@@ -12485,7 +12644,7 @@ function buildSummaryFromSupabaseRows(rows) {
   const total = rows.length;
   let gatePassed = 0, submitted = 0, sumDur = 0, sumScroll = 0;
   const funnel = { gate: 0, step0: 0, step1: 0, step2: 0, step3: 0, submitted: 0 };
-  const exits = {}, refusedFields = {}, allHeatmap = [], recentSessions = [];
+  const exits = {}, refusedFields = {}, countries = {}, cities = {}, devices = {}, allHeatmap = [], recentSessions = [];
 
   rows.forEach(r => {
     const email = (r.email || '').trim();
@@ -12494,6 +12653,10 @@ function buildSummaryFromSupabaseRows(rows) {
     const exitStat = r.exit_status || 'active';
     const dur = Number(r.duration_seconds || 0);
     const scr = Number(r.scroll_depth || 0);
+    const country = (r.country || 'Unknown').trim() || 'Unknown';
+    const city = (r.city || '').trim();
+    const region = (r.region || '').trim();
+    const dev = (r.device_type || 'Desktop').trim() || 'Desktop';
     if (email) gatePassed++;
     if (maxStep === 'submitted' || exitStat === 'submitted') submitted++;
     sumDur += dur;
@@ -12508,6 +12671,12 @@ function buildSummaryFromSupabaseRows(rows) {
     if (maxStep !== 'submitted' && exitStat !== 'submitted') {
       exits[curStep] = (exits[curStep] || 0) + 1;
     }
+    countries[country] = (countries[country] || 0) + 1;
+    if (city) {
+      const cityKey = city + (country && country !== 'Unknown' ? ', ' + country : '');
+      cities[cityKey] = (cities[cityKey] || 0) + 1;
+    }
+    devices[dev] = (devices[dev] || 0) + 1;
     if (Array.isArray(r.refused_fields)) {
       r.refused_fields.forEach(f => { if (f) refusedFields[f] = (refusedFields[f] || 0) + 1; });
     }
@@ -12519,9 +12688,12 @@ function buildSummaryFromSupabaseRows(rows) {
       email: email,
       phone: r.phone || '',
       ip: r.ip_address || '',
-      city: r.city || '',
-      country: r.country || 'Unknown',
-      device: (r.device_type || '') + (r.browser ? ' (' + r.browser + ')' : ''),
+      city: city,
+      region: region,
+      country: country,
+      timezone: r.timezone || '',
+      isp: r.isp || '',
+      device: dev + (r.browser ? ' (' + r.browser + ')' : ''),
       referrer: r.referrer || 'Direct',
       utm: r.utm_source || '',
       maxStep: maxStep,
@@ -12537,9 +12709,9 @@ function buildSummaryFromSupabaseRows(rows) {
     submittedCount: submitted,
     avgDuration: total ? Math.round(sumDur / total) : 0,
     avgScroll: total ? Math.round(sumScroll / total) : 0,
-    funnel, exits, refusedFields,
+    funnel, exits, refusedFields, countries, cities, devices,
     heatmapPoints: allHeatmap,
-    recentSessions: recentSessions.slice(0, 60)
+    recentSessions: recentSessions.slice(0, 80)
   };
 }
 
@@ -12598,6 +12770,9 @@ function renderCuratorAnalyticsReport(s) {
   const secs = (s.avgDuration || 0) % 60;
   setTxt('kpiAvgTime', mins + 'm ' + secs + 's');
   setTxt('kpiAvgScroll', (s.avgScroll || 0) + '%');
+  const otpReq = s.otpStats?.requested || 0;
+  const otpVer = s.otpStats?.verified || 0;
+  setTxt('kpiOtpRate', otpReq > 0 ? `${otpVer}/${otpReq} (${Math.round((otpVer / otpReq) * 100)}%)` : '—');
 
   const funnelEl = document.getElementById('analyticsFunnelBox');
   if (funnelEl) {
@@ -12625,6 +12800,47 @@ function renderCuratorAnalyticsReport(s) {
     }).join('');
   }
 
+  const locEl = document.getElementById('analyticsLocationsBox');
+  if (locEl) {
+    const topCountries = Object.entries(s.countries || {}).sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const topCities = Object.entries(s.cities || {}).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    let locHtml = '';
+    if (topCountries.length) {
+      locHtml += `<div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.3rem;">Countries</div>`;
+      locHtml += topCountries.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:0.25rem 0;border-bottom:1px solid var(--border-subtle);"><span>${escapeHtml(k)}</span><strong>${v}</strong></div>`).join('');
+    }
+    if (topCities.length) {
+      locHtml += `<div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin:0.6rem 0 0.3rem;">Top Cities</div>`;
+      locHtml += topCities.map(([k, v]) => `<div style="display:flex;justify-content:space-between;padding:0.22rem 0;border-bottom:1px dashed var(--border-subtle);"><span>${escapeHtml(k)}</span><strong>${v}</strong></div>`).join('');
+    }
+    locEl.innerHTML = locHtml || 'No geographic data recorded yet.';
+  }
+
+  const insEl = document.getElementById('analyticsInsightsBox');
+  if (insEl) {
+    const sd = s.avgStepDurations || {};
+    const stepLabels = [['gate', 'Gate'], ['step0', 'Step 0'], ['step1', 'Step 1'], ['step2', 'Step 2'], ['step3', 'Step 3']];
+    const hasStepTimes = stepLabels.some(([k]) => (sd[k] || 0) > 0);
+    const langs = Object.entries(s.languages || {}).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    const errs = Object.entries(s.errorCounts || {}).sort((a, b) => b[1] - a[1]).slice(0, 4);
+    let insHtml = '';
+    if (hasStepTimes) {
+      insHtml += `<div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.3rem;">Avg Time / Step</div>`;
+      insHtml += `<div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.55rem;">` +
+        stepLabels.map(([k, lbl]) => `<span style="padding:2px 7px;border-radius:6px;background:var(--bg-surface-solid);border:1px solid var(--border-subtle);font-size:0.7rem;"><strong>${lbl}:</strong> ${sd[k] || 0}s</span>`).join('') +
+        `</div>`;
+    }
+    if (langs.length) {
+      insHtml += `<div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.25rem;">Browser Languages</div>`;
+      insHtml += `<div style="margin-bottom:0.55rem;font-size:0.75rem;">` + langs.map(([l, c]) => `${escapeHtml(l)} (${c})`).join(' &middot; ') + `</div>`;
+    }
+    if (errs.length) {
+      insHtml += `<div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--accent-red);margin-bottom:0.25rem;">Frequent User Errors</div>`;
+      insHtml += errs.map(([em, c]) => `<div style="font-size:0.72rem;padding:0.2rem 0;border-bottom:1px dashed var(--border-subtle);color:var(--text-secondary);">${escapeHtml(em)} <strong>(&times;${c})</strong></div>`).join('');
+    }
+    insEl.innerHTML = insHtml || 'Collects per-step time, languages, and form errors automatically.';
+  }
+
   const refEl = document.getElementById('analyticsRefusedBox');
   if (refEl) {
     const entries = Object.entries(s.refusedFields || {}).sort((a, b) => b[1] - a[1]).slice(0, 8);
@@ -12636,19 +12852,68 @@ function renderCuratorAnalyticsReport(s) {
   const tbody = document.getElementById('analyticsVisitorsTbody');
   if (tbody) {
     const rows = s.recentSessions || [];
-    tbody.innerHTML = rows.length ? rows.map(r => `
+    tbody.innerHTML = rows.length ? rows.map(r => {
+      const locParts = [r.city, r.region, r.country].filter(Boolean).join(', ') || 'Unknown';
+      const stepTimeTxt = r.stepDurations
+        ? ['gate', 'step0', 'step1', 'step2', 'step3'].filter(k => (r.stepDurations[k] || 0) > 0).map(k => `${k}:${r.stepDurations[k]}s`).join(' ')
+        : '';
+      const errTxt = (r.lastErrors && r.lastErrors.length) ? r.lastErrors[r.lastErrors.length - 1] : '';
+      return `
       <tr style="border-bottom:1px solid var(--border-subtle);">
-        <td style="padding:0.45rem;white-space:nowrap;">${escapeHtml(r.lastSeen)}</td>
+        <td style="padding:0.45rem;white-space:nowrap;">${escapeHtml(r.lastSeen)}${r.visitCount > 1 ? `<div style="color:var(--text-muted);font-size:0.68rem;">Visit #${r.visitCount}</div>` : ''}</td>
         <td style="padding:0.45rem;"><strong>${escapeHtml(r.email || 'Anonymous')}</strong><div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(r.phone || '')}</div></td>
-        <td style="padding:0.45rem;">${escapeHtml(r.ip || '—')}<div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml([r.city, r.country].filter(Boolean).join(', ') || 'Unknown')}</div></td>
-        <td style="padding:0.45rem;">${escapeHtml(r.device || '')}<div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(r.utm || r.referrer || 'Direct')}</div></td>
-        <td style="padding:0.45rem;"><strong>${escapeHtml(r.maxStep)}</strong><div style="color:var(--text-muted);font-size:0.7rem;">Field: ${escapeHtml(r.furthestField || '—')}</div></td>
-        <td style="padding:0.45rem;white-space:nowrap;">${r.durationSeconds}s / ${r.scrollDepth}%</td>
-      </tr>
-    `).join('') : '<tr><td colspan="6" style="padding:0.75rem;color:var(--text-muted);">No visitor sessions recorded yet.</td></tr>';
+        <td style="padding:0.45rem;">
+          <div>${escapeHtml(r.ip || '—')}${r.timezoneMismatch ? ` <span title="Browser TZ differs from IP TZ" style="color:#b45309;font-weight:700;font-size:0.66rem;">(TZ/VPN)</span>` : ''}</div>
+          <div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(locParts)}</div>
+          ${r.isp ? `<div style="color:var(--text-muted);font-size:0.66rem;">${escapeHtml(r.isp)}</div>` : ''}
+        </td>
+        <td style="padding:0.45rem;">
+          <div>${escapeHtml(r.device || '')}${r.language ? ` &middot; ${escapeHtml(r.language)}` : ''}${r.connectionType ? ` (${escapeHtml(r.connectionType)})` : ''}</div>
+          <div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(r.utm || r.referrer || 'Direct')}</div>
+        </td>
+        <td style="padding:0.45rem;">
+          <div><strong>${escapeHtml(r.maxStep)}</strong>${r.otpState && r.otpState !== 'none' ? ` &middot; <span style="font-size:0.68rem;color:${r.otpState === 'verified' ? '#047857' : '#b45309'};">OTP:${escapeHtml(r.otpState)}</span>` : ''}${r.uploadMode && r.uploadMode !== 'none' ? ` &middot; <span style="font-size:0.68rem;">${escapeHtml(r.uploadMode)}</span>` : ''}</div>
+          <div style="color:var(--text-muted);font-size:0.7rem;">Field: ${escapeHtml(r.furthestField || '—')}</div>
+          ${errTxt ? `<div style="color:var(--accent-red);font-size:0.67rem;margin-top:2px;">&#9888; ${escapeHtml(errTxt)}</div>` : ''}
+        </td>
+        <td style="padding:0.45rem;white-space:nowrap;">
+          <div>${r.durationSeconds}s / ${r.scrollDepth}%</div>
+          ${stepTimeTxt ? `<div style="color:var(--text-muted);font-size:0.66rem;">${escapeHtml(stepTimeTxt)}</div>` : ''}
+        </td>
+      </tr>`;
+    }).join('') : '<tr><td colspan="6" style="padding:0.75rem;color:var(--text-muted);">No visitor sessions recorded yet.</td></tr>';
   }
 
   renderCuratorHeatmap();
+}
+
+function exportCuratorAnalyticsCsv() {
+  if (!_cachedAnalyticsSummary || !Array.isArray(_cachedAnalyticsSummary.recentSessions) || !_cachedAnalyticsSummary.recentSessions.length) {
+    showToast('Load or refresh the analytics report first.');
+    return;
+  }
+  const cols = ['Last Seen', 'Email', 'Phone', 'IP', 'City', 'Region', 'Country', 'ISP', 'Timezone', 'Timezone Mismatch', 'Device', 'Language', 'Connection', 'Source/UTM', 'Visit #', 'Max Step', 'OTP State', 'Upload Mode', 'Last Field', 'Duration (s)', 'Scroll %', 'Exit Status', 'Last Error'];
+  const csvEsc = (v) => '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"';
+  const lines = [cols.map(csvEsc).join(',')];
+  _cachedAnalyticsSummary.recentSessions.forEach(r => {
+    lines.push([
+      r.lastSeen, r.email || 'Anonymous', r.phone || '', r.ip || '',
+      r.city || '', r.region || '', r.country || '', r.isp || '', r.timezone || '',
+      r.timezoneMismatch ? 'YES' : 'NO', r.device || '', r.language || '', r.connectionType || '',
+      r.utm || r.referrer || 'Direct', r.visitCount || 1, r.maxStep || '',
+      r.otpState || '', r.uploadMode || '', r.furthestField || '',
+      r.durationSeconds || 0, r.scrollDepth || 0, r.exitStatus || '',
+      (r.lastErrors && r.lastErrors.length) ? r.lastErrors.join(' | ') : ''
+    ].map(csvEsc).join(','));
+  });
+  const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'rivani_visitor_analytics_' + new Date().toISOString().slice(0, 10) + '.csv';
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('Visitor Analytics CSV exported.');
 }
 
 function renderCuratorHeatmap() {
