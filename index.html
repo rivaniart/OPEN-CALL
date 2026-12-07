@@ -2251,9 +2251,9 @@
     .step-number {
       width: 38px;
       height: 38px;
-      border-radius: 0;
+      border-radius: 10px;
       background: var(--bg-surface-solid);
-      border: 1px solid var(--text-primary);
+      border: 1px solid var(--border-strong);
       color: var(--text-muted);
       font-family: var(--font-heading);
       font-size: 0.85rem;
@@ -2316,13 +2316,17 @@
 
     .form-card {
       background: var(--bg-surface-solid);
-      border: 1px solid var(--text-primary);
-      border-radius: 0;
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
       padding: 2.5rem;
       margin-bottom: 2rem;
       position: relative;
-      box-shadow: none;
-      transition: background-color var(--transition-smooth), border-color var(--transition-smooth);
+      box-shadow: 0 20px 55px rgba(18, 16, 14, 0.06);
+      transition: background-color var(--transition-smooth), border-color var(--transition-smooth), box-shadow var(--transition-smooth);
+    }
+
+    html:not(.light-mode) .form-card {
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.42);
     }
 
     .section-header {
@@ -2943,6 +2947,17 @@
       transform: none;
     }
 
+    .form-card .btn-primary {
+      border-radius: 999px;
+      box-shadow: 0 10px 26px rgba(163, 22, 33, 0.22);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .form-card .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 32px rgba(163, 22, 33, 0.3);
+    }
+
     .btn-primary {
       background: var(--accent-red);
       color: #FFFFFF;
@@ -3385,8 +3400,8 @@
         gap: 1.25rem;
       }
       .form-card {
-        padding: 1.25rem 1rem;
-        border-radius: 0;
+        padding: 1.35rem 1.05rem;
+        border-radius: 16px;
       }
       .artwork-card {
         padding: 1.25rem 1rem;
@@ -3449,37 +3464,148 @@
       }
     }
 
-    /* Saved Profile Retention Card */
+    /* Saved Profile Retention Card — Editorial Museum Glass */
     .profile-retained-card {
-      background: var(--bg-surface-solid);
-      border: 1px solid var(--text-primary);
-      border-radius: 0;
-      padding: 1.75rem;
-      margin-bottom: 2rem;
-      box-shadow: none;
+      background: linear-gradient(155deg, var(--bg-surface-solid) 0%, var(--bg-input) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: 20px;
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 14px 38px rgba(18, 16, 14, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    html:not(.light-mode) .profile-retained-card {
+      box-shadow: 0 18px 46px rgba(0, 0, 0, 0.32);
+    }
+
+    .profile-retained-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--accent-red), rgba(212, 175, 55, 0.75), transparent);
+      opacity: 0.85;
     }
 
     .profile-retained-header {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
       border-bottom: 1px solid var(--border-subtle);
-      padding-bottom: 1rem;
-      margin-bottom: 1.25rem;
+      padding-bottom: 1.35rem;
+      margin-bottom: 1.35rem;
     }
 
     .retained-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      background: var(--accent-red);
-      color: #FFFFFF;
-      padding: 0.3rem 0.75rem;
-      border-radius: 0;
-      font-size: 0.75rem;
+      gap: 0.45rem;
+      background: rgba(163, 22, 33, 0.09);
+      color: var(--accent-red);
+      border: 1px solid rgba(163, 22, 33, 0.24);
+      padding: 0.34rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+    }
+
+    .retained-contact-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 0.65rem;
+    }
+
+    .retained-contact-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-subtle);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .retained-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .retained-meta-tile {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 0.95rem 1.1rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .retained-meta-tile:hover {
+      border-color: var(--border-strong);
+    }
+
+    .retained-meta-label {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .retained-meta-val {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .retained-statement-tile {
+      grid-column: 1 / -1;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.05rem 1.2rem;
+    }
+
+    .step1-editorial-tip {
+      margin-top: 1.5rem;
+      padding: 1rem 1.25rem;
+      background: linear-gradient(135deg, rgba(163, 22, 33, 0.05), var(--bg-input));
+      border: 1px solid rgba(163, 22, 33, 0.16);
+      border-radius: 14px;
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .step1-editorial-tip-icon {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      background: rgba(163, 22, 33, 0.1);
+      color: var(--accent-red);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
     }
 
     /* Landing Page 10s Frosted-Glass Rotating Pillars */
@@ -4056,12 +4182,11 @@
       <div class="brutalist-right-pane">
         <div id="landingArtWall" class="landing-art-wall"></div>
 
-        <!-- Optional Email OTP Card (Revealed Over Moving Artworks After Email + Phone Entry) -->
+        <!-- Mandatory Email OTP Card (Revealed Over Moving Artworks After Email + Phone Entry) -->
         <div id="landingOtpOverlay" class="landing-otp-overlay" aria-hidden="true">
           <div class="landing-otp-card" style="position: relative;">
-            <button type="button" id="closeOtpOverlayBtn" class="landing-otp-close-btn" aria-label="Skip OTP and close" title="Skip OTP">&times;</button>
-            <div class="landing-otp-kicker">OPTIONAL EMAIL OTP</div>
-            <h3 class="landing-otp-title">Enter the OTP sent to your <span class="landing-otp-email-highlight">email</span></h3>
+            <div class="landing-otp-kicker">MANDATORY EMAIL VERIFICATION</div>
+            <h3 class="landing-otp-title">Enter the 6-digit OTP sent to your <span class="landing-otp-email-highlight">email</span></h3>
             <div class="landing-otp-row">
               <input type="text" id="gateOtpInput" class="landing-otp-input" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="ENTER OTP" aria-label="Email OTP Code">
               <button type="button" id="gateOtpVerifyBtn" class="btn-primary" style="padding: 0 1rem; border-radius: 10px; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.06em; white-space: nowrap;">VERIFY &rarr;</button>
@@ -4071,7 +4196,7 @@
               <button type="button" id="resendOtpLink" class="landing-otp-resend-link">Resend OTP</button>
             </div>
             <p class="landing-otp-note">
-              Optional: Enter the OTP if you want to log back into your account later or receive regular email updates about your application. OTP verification is preferred.
+              Mandatory for all artists &amp; curators. Sent via Gmail from Rivani Artist Connect &mdash; check Spam or Promotions if you don&rsquo;t see it right away.
             </p>
           </div>
         </div>
@@ -4250,15 +4375,17 @@
           <div id="retainedProfileBanner" class="profile-retained-card" style="display: none;">
             <div class="profile-retained-header">
               <div>
-                <span class="retained-badge">✓ SAVED ARTIST PROFILE FOUND</span>
-                <h3 style="font-family: var(--font-heading); font-size: 1.35rem; color: var(--text-primary); margin-top: 0.5rem;" id="retainedArtistName">Artist Profile Loaded</h3>
-                <p style="font-size: 0.85rem; color: var(--text-secondary);" id="retainedArtistMeta">Your details are saved and retained from your previous login.</p>
+                <span class="retained-badge">&#10003; VERIFIED &middot; SAVED ARTIST PROFILE</span>
+                <h3 style="font-family: 'Cormorant Garamond', Georgia, serif; font-size: clamp(1.65rem, 2.8vw, 2.2rem); font-weight: 600; letter-spacing: -0.01em; color: var(--text-primary); margin: 0.65rem 0 0.25rem 0; line-height: 1.15;" id="retainedArtistName">Artist Profile Loaded</h3>
+                <div class="retained-contact-pills" id="retainedArtistMeta">
+                  <span class="retained-contact-chip">Saved details retained from your previous login</span>
+                </div>
               </div>
-              <button type="button" id="editProfileToggleBtn" class="btn-primary" style="padding: 0.6rem 1.25rem; font-size: 0.775rem; font-weight: 700;">
-                EDIT INFO
+              <button type="button" id="editProfileToggleBtn" class="btn-primary" style="padding: 0.65rem 1.35rem; font-size: 0.74rem; font-weight: 700; letter-spacing: 0.1em; border-radius: 999px;">
+                &#9998; EDIT INFO
               </button>
             </div>
-            <div id="retainedProfileSummary" style="font-size: 0.875rem; color: var(--text-secondary); display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; line-height: 1.6;">
+            <div id="retainedProfileSummary" class="retained-meta-grid">
               <!-- Dynamic profile summary rendered via JS -->
             </div>
           </div>
@@ -4426,8 +4553,9 @@
             </div>
           </div>
 
-          <div style="margin-top: 1.5rem; padding: 0.85rem 1.15rem; background: var(--bg-secondary); border-left: 3px solid var(--accent-red); font-size: 0.825rem; color: var(--text-secondary); line-height: 1.5;">
-            Providing a detailed artist bio, exhibition history, and contact links speeds up curatorial evaluation for commercial sales and exhibition selections.
+          <div class="step1-editorial-tip">
+            <span class="step1-editorial-tip-icon">&#10022;</span>
+            <span>Providing a detailed artist bio, exhibition history, and contact links speeds up curatorial evaluation for commercial sales and exhibition selections.</span>
           </div>
 
           <div class="nav-buttons" style="justify-content: flex-end;">
@@ -6368,81 +6496,95 @@ if (landingOtpStatus) landingOtpStatus.textContent = `Please wait ${waitSec}s be
 return;
 }
 _lastAutoOtpEmail = emailClean;
-_otpCooldownUntil = nowMs + 60000;
+_otpCooldownUntil = nowMs + 30000;
 
 recordArtistLead(emailClean, phoneClean, { otpRequested: true, status: 'OTP_REQUESTED' });
-if (!supabaseClient) {
-if (landingOtpStatus) landingOtpStatus.textContent = 'Verification service unavailable.';
+if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) {
+if (landingOtpStatus) landingOtpStatus.textContent = 'Email verification endpoint not configured.';
 return;
 }
-if (landingOtpStatus) landingOtpStatus.textContent = 'Sending OTP to ' + emailClean + '...';
+if (landingOtpStatus) landingOtpStatus.textContent = 'Sending 6-digit OTP via Gmail to ' + emailClean + '...';
 try {
-const { error } = await supabaseClient.auth.signInWithOtp({
-email: emailClean,
-options: {
-shouldCreateUser: true,
-emailRedirectTo: window.location.origin + window.location.pathname
-}
+const resp = await fetch(APPS_SCRIPT_URL, {
+  method: 'POST',
+  headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+  body: JSON.stringify({
+    action: 'sendEmailOtp',
+    email: emailClean,
+    phone: phoneClean
+  })
 });
-if (error) throw error;
-if (landingOtpStatus) landingOtpStatus.textContent = 'OTP sent to ' + emailClean;
-if (isResend) showToast('A new OTP has been sent to ' + emailClean);
+const data = await resp.json();
+if (data && data.status === 'cooldown') {
+  _otpCooldownUntil = Date.now() + ((data.waitSeconds || 25) * 1000);
+  if (landingOtpStatus) landingOtpStatus.textContent = data.message || 'Please wait before requesting another code.';
+  return;
+}
+if (!data || data.status !== 'success') {
+  throw new Error(data?.message || 'Unable to send OTP via Gmail.');
+}
+if (landingOtpStatus) landingOtpStatus.textContent = 'OTP sent via Gmail to ' + emailClean;
+if (isResend) showToast('A fresh 6-digit OTP has been sent to ' + emailClean);
 } catch (err) {
 _otpCooldownUntil = 0;
-if (landingOtpStatus) landingOtpStatus.textContent = 'Unable to send OTP right now. Please try again shortly.';
+_lastAutoOtpEmail = '';
+if (landingOtpStatus) landingOtpStatus.textContent = 'Unable to send OTP right now. Please click Resend OTP.';
 }
 }
 
 async function verifySupabaseOtpWithFallback(emailVal, rawToken) {
 const token = String(rawToken || '').replace(/\s+/g, '').trim();
-const typesToTry = ['email', 'signup', 'magiclink'];
-let lastError = null;
-for (const otpType of typesToTry) {
-const { data, error } = await supabaseClient.auth.verifyOtp({
-email: emailVal,
-token: token,
-type: otpType
-});
-if (!error && data) {
-return data;
+const phoneVal = (gatePhone?.value || document.getElementById('phone')?.value || '').trim();
+if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+  const resp = await fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify({
+      action: 'verifyEmailOtp',
+      email: emailVal,
+      phone: phoneVal,
+      token: token
+    })
+  });
+  const res = await resp.json();
+  if (res && res.status === 'success' && res.verified) {
+    return res;
+  }
+  throw new Error(res?.message || 'Wrong or expired OTP');
 }
-lastError = error;
-}
-throw lastError || new Error('Invalid or expired OTP');
+throw new Error('Verification service unavailable');
 }
 
 async function verifyOtpToken(token) {
 if (_isVerifyingOtp || isOtpVerified) return;
 const emailVal = gateEmail.value.trim().toLowerCase();
 const phoneVal = gatePhone.value.trim();
-if (!emailVal || !token || token.length < 4) return;
-if (!supabaseClient) {
-if (landingOtpStatus) landingOtpStatus.textContent = 'Supabase not configured yet.';
-return;
-}
+if (!emailVal || !token || token.length < 6) return;
 _isVerifyingOtp = true;
 window._otpFlowHandlingRedirect = true;
 if (gateOtpInput) gateOtpInput.classList.remove('otp-error');
-if (landingOtpStatus) landingOtpStatus.textContent = 'Verifying OTP...';
+if (landingOtpStatus) landingOtpStatus.textContent = 'Verifying 6-digit OTP...';
 try {
-await verifySupabaseOtpWithFallback(emailVal, token);
+const verifyRes = await verifySupabaseOtpWithFallback(emailVal, token);
 isOtpVerified = true;
 verifiedOtpEmail = emailVal;
-if (landingOtpStatus) landingOtpStatus.textContent = 'Verified! Entering portal...';
+if (landingOtpStatus) landingOtpStatus.textContent = 'Email verified! Entering portal...';
 await recordArtistLead(emailVal, phoneVal, { otpRequested: true, otpVerified: true, status: 'OTP_VERIFIED' });
-try {
-const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', emailVal).maybeSingle();
-if (appRow && appRow.form_snapshot) {
-populateRetainedProfile(appRow.form_snapshot);
+if (supabaseClient) {
+  try {
+    const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', emailVal).maybeSingle();
+    if (appRow && appRow.form_snapshot) {
+      populateRetainedProfile(appRow.form_snapshot);
+    }
+  } catch (e) {}
 }
-} catch (e) {}
 await checkAndEnableCuratorRole(emailVal);
 const otpOvNow = document.getElementById('landingOtpOverlay');
 if (otpOvNow) {
   otpOvNow.classList.remove('visible');
   otpOvNow.setAttribute('aria-hidden', 'true');
 }
-if (emailVal === 'curator@rivaniart.com' || (assignedCuratorProfile && assignedCuratorProfile.email === emailVal)) {
+if (verifyRes?.isCurator || emailVal === 'curator@rivaniart.com' || (assignedCuratorProfile && assignedCuratorProfile.email === emailVal)) {
   await loginCurator(emailVal, phoneVal, true);
 } else {
   enterPortalBtn.click();
@@ -6453,8 +6595,9 @@ gateOtpInput.classList.remove('otp-error');
 void gateOtpInput.offsetWidth;
 gateOtpInput.classList.add('otp-error');
 }
-if (landingOtpStatus) landingOtpStatus.textContent = 'Wrong or expired OTP. Please try again.';
-showToast('Wrong or expired OTP. Please check your email and try again.');
+const msg = (err && err.message) ? err.message : 'Wrong or expired OTP. Please try again.';
+if (landingOtpStatus) landingOtpStatus.textContent = msg;
+showToast(msg);
 } finally {
 _isVerifyingOtp = false;
 window._otpFlowHandlingRedirect = false;
@@ -6619,6 +6762,15 @@ showToast('Email verified! Welcome back to Rivani Artist Connect.');
 });
 }
 gateEmail.addEventListener('input', () => {
+const currentLow = gateEmail.value.trim().toLowerCase();
+if (verifiedOtpEmail && currentLow !== verifiedOtpEmail) {
+  isOtpVerified = false;
+  verifiedOtpEmail = '';
+  _lastAutoOtpEmail = '';
+  _otpCooldownUntil = 0;
+  if (gateOtpInput) gateOtpInput.value = '';
+  if (landingOtpStatus) landingOtpStatus.textContent = '';
+}
 const otpOv = document.getElementById('landingOtpOverlay');
 if (otpOv) otpOv.dataset.dismissed = 'false';
 validateGateInputs();
@@ -6670,27 +6822,32 @@ return;
 const emailLower = emailVal.toLowerCase();
 if (!isOtpVerified || verifiedOtpEmail !== emailLower) {
   await checkAndEnableCuratorRole(emailLower);
+  const otpOvReq = document.getElementById('landingOtpOverlay');
+  if (otpOvReq) {
+    otpOvReq.dataset.dismissed = 'false';
+    otpOvReq.classList.add('visible');
+    otpOvReq.setAttribute('aria-hidden', 'false');
+  }
+  if (landingOtpStatus) landingOtpStatus.textContent = 'Please verify the 6-digit OTP sent via Gmail to ' + emailVal;
+  showToast('Mandatory Email OTP: enter the 6-digit code sent to ' + emailVal);
+  if (typeof sendLandingOtp === 'function') sendLandingOtp(emailLower, phoneVal, false);
+  const gInp = document.getElementById('gateOtpInput');
+  if (gInp) setTimeout(() => gInp.focus(), 100);
+  return;
 }
 if (emailLower === 'curator@rivaniart.com' || (assignedCuratorProfile && assignedCuratorProfile.email === emailLower)) {
-  if (!isOtpVerified || verifiedOtpEmail !== emailLower) {
-    const otpOvReq = document.getElementById('landingOtpOverlay');
-    if (otpOvReq) {
-      otpOvReq.dataset.dismissed = 'false';
-      otpOvReq.classList.add('visible');
-      otpOvReq.setAttribute('aria-hidden', 'false');
-    }
-    if (landingOtpStatus) landingOtpStatus.textContent = 'Mandatory OTP required for Curator Portal access.';
-    showToast('Mandatory OTP required for Curator access. Enter the OTP sent to ' + emailVal);
-    if (typeof sendLandingOtp === 'function') sendLandingOtp(emailLower, phoneVal, false);
-    return;
-  }
   loginCurator(emailVal, phoneVal, true);
   return;
 }
 portalSessionStartTime = Date.now();
 portalLoginTimeFormatted = new Date().toLocaleString();
 currentArtistLoginCount = getArtistLoginCount(emailVal);
-document.getElementById('email').value = emailVal;
+const step1EmailEl = document.getElementById('email');
+if (step1EmailEl) {
+  step1EmailEl.value = emailVal;
+  step1EmailEl.readOnly = true;
+  step1EmailEl.title = 'Verified via Email OTP';
+}
 document.getElementById('phone').value = phoneVal;
 landingGate.classList.add('hidden');
 const otpOv = document.getElementById('landingOtpOverlay');
@@ -6752,13 +6909,42 @@ if (banner && summaryContainer) {
 banner.style.display = 'block';
 if (formFields) formFields.style.display = 'none';
 if (nameEl) nameEl.textContent = profile.fullName || 'Registered Artist';
-if (metaEl) metaEl.textContent = `Email: ${profile.email} | Phone: ${profile.phone}`;
+if (metaEl) {
+  metaEl.innerHTML =
+    `<span class="retained-contact-chip">&#9993; ${escapeHtml(profile.email || 'Not provided')}</span>` +
+    `<span class="retained-contact-chip">&#9742; ${escapeHtml(profile.phone || 'Not provided')}</span>`;
+}
+const cleanVal = (v, fallback) => {
+  const s = String(v || '').trim();
+  if (!s || s === 'N/A') return `<span style="opacity:0.55;font-weight:500;font-style:italic;">${escapeHtml(fallback || 'Not added yet')}</span>`;
+  return escapeHtml(s);
+};
+const stText = String(profile.artistStatement || '').trim();
+const hasStatement = stText && stText !== 'N/A';
+const statementPreview = hasStatement ? (stText.length > 180 ? stText.substring(0, 180) + '...' : stText) : 'Add an artist statement in Edit Info to help curators understand your vision.';
 summaryContainer.innerHTML = `
-<div><strong>Genre:</strong> ${profile.artGenre || 'N/A'}</div>
-<div><strong>Practice:</strong> ${profile.practiceYears || 'N/A'}</div>
-<div><strong>Location:</strong> ${profile.locationPracticeBirth || 'N/A'}</div>
-<div><strong>Gallery Rep:</strong> ${profile.galleryRep || 'Self-represented'}</div>
-<div style="grid-column: 1 / -1;"><strong>Artist Statement:</strong> ${profile.artistStatement ? profile.artistStatement.substring(0, 140) + '...' : 'N/A'}</div>
+  <div class="retained-meta-tile">
+    <div class="retained-meta-label">Primary Genre</div>
+    <div class="retained-meta-val">${cleanVal(profile.artGenre)}</div>
+  </div>
+  <div class="retained-meta-tile">
+    <div class="retained-meta-label">Practice Duration</div>
+    <div class="retained-meta-val">${cleanVal(profile.practiceYears)}</div>
+  </div>
+  <div class="retained-meta-tile">
+    <div class="retained-meta-label">Studio Location</div>
+    <div class="retained-meta-val">${cleanVal(profile.locationPracticeBirth)}</div>
+  </div>
+  <div class="retained-meta-tile">
+    <div class="retained-meta-label">Gallery Representation</div>
+    <div class="retained-meta-val">${cleanVal(profile.galleryRep || 'Self-represented')}</div>
+  </div>
+  <div class="retained-statement-tile">
+    <div class="retained-meta-label">Artist Statement</div>
+    <div style="font-size:0.88rem;line-height:1.65;color:${hasStatement ? 'var(--text-primary)' : 'var(--text-muted)'};font-style:${hasStatement ? 'italic' : 'normal'};">
+      ${hasStatement ? ('&ldquo;' + escapeHtml(statementPreview) + '&rdquo;') : escapeHtml(statementPreview)}
+    </div>
+  </div>
 `;
 }
 }
@@ -7118,13 +7304,6 @@ function openPostStep1OtpReminder(forFinalSubmit) {
 
 document.getElementById('toStep2Btn').addEventListener('click', () => {
 if (validateStep1()) {
-const emailNow = (document.getElementById('email')?.value || '').trim().toLowerCase();
-const isEmailVerifiedNow = isOtpVerified && verifiedOtpEmail === emailNow;
-if (!isEmailVerifiedNow && supabaseClient && !hasShownPostStep1Otp) {
-hasShownPostStep1Otp = true;
-openPostStep1OtpReminder(false);
-return;
-}
 playLevelSound();
 goToStep(2);
 }
@@ -8393,12 +8572,6 @@ console.warn('Sparkle audio error:', e);
 preSubmitBtn.addEventListener('click', () => {
 playSparkleSound();
 if (!validateStep1() || !validateStep2()) return;
-const emailNow = (document.getElementById('email')?.value || '').trim().toLowerCase();
-const isEmailVerifiedNow = isOtpVerified && verifiedOtpEmail === emailNow;
-if (!isEmailVerifiedNow && supabaseClient && !_skipFinalOtpOnce) {
-openPostStep1OtpReminder(true);
-return;
-}
 _skipFinalOtpOnce = false;
 const tips = [];
 const artCount = document.querySelectorAll('.artwork-card').length;
