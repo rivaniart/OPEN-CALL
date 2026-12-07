@@ -4185,7 +4185,7 @@
         <!-- Mandatory Email OTP Card (Revealed Over Moving Artworks After Email + Phone Entry) -->
         <div id="landingOtpOverlay" class="landing-otp-overlay" aria-hidden="true">
           <div class="landing-otp-card" style="position: relative;">
-            <div class="landing-otp-kicker">MANDATORY EMAIL VERIFICATION</div>
+            <div class="landing-otp-kicker">QUICK EMAIL VERIFICATION</div>
             <h3 class="landing-otp-title">Enter the 6-digit OTP sent to your <span class="landing-otp-email-highlight">email</span></h3>
             <div class="landing-otp-row">
               <input type="text" id="gateOtpInput" class="landing-otp-input" inputmode="numeric" maxlength="8" autocomplete="one-time-code" placeholder="ENTER OTP" aria-label="Email OTP Code">
@@ -4196,7 +4196,7 @@
               <button type="button" id="resendOtpLink" class="landing-otp-resend-link">Resend OTP</button>
             </div>
             <p class="landing-otp-note">
-              Mandatory for all artists &amp; curators. Sent via Gmail from Rivani Artist Connect &mdash; check Spam or Promotions if you don&rsquo;t see it right away. Need help? Contact us via email at <a href="mailto:artistconnect@rivaniart.com" style="color: var(--accent-red); font-weight: 700; text-decoration: underline;">artistconnect@rivaniart.com</a>.
+              Required for all artists &amp; curators. Sent via Gmail from Rivani Artist Connect &mdash; check Spam or Promotions if you don&rsquo;t see it right away. Need help? Contact us via email at <a href="mailto:artistconnect@rivaniart.com" style="color: var(--accent-red); font-weight: 700; text-decoration: underline;">artistconnect@rivaniart.com</a>.
             </p>
           </div>
         </div>
@@ -6837,7 +6837,7 @@ if (!isOtpVerified || verifiedOtpEmail !== emailLower) {
     otpOvReq.setAttribute('aria-hidden', 'false');
   }
   if (landingOtpStatus) landingOtpStatus.textContent = 'Please verify the 6-digit OTP sent via Gmail to ' + emailVal;
-  showToast('Mandatory Email OTP: enter the 6-digit code sent to ' + emailVal);
+  showToast('Email verification: enter the 6-digit code sent to ' + emailVal);
   if (typeof sendLandingOtp === 'function') sendLandingOtp(emailLower, phoneVal, false);
   const gInp = document.getElementById('gateOtpInput');
   if (gInp) setTimeout(() => gInp.focus(), 100);
@@ -8055,6 +8055,10 @@ newCard._audioData = null;
 if (audioPlayer) audioPlayer.src = '';
 if (audioPreviewBox) audioPreviewBox.style.display = 'none';
 if (audioFileInput) audioFileInput.value = '';
+const cUid = newCard.dataset.cardUid || '';
+if (cUid && typeof trashBackgroundDraftFile === 'function') {
+  trashBackgroundDraftFile('audio_' + cUid, 'audio_' + cUid);
+}
 showToast('Audio note removed.');
 });
 }
@@ -8074,11 +8078,15 @@ openLightbox(img.src, caption ? caption.textContent : '');
 }
 });
 }
-const removeImgBtn = imgItem.querySelector('.remove-img-item-btn');
-if (removeImgBtn) {
-removeImgBtn.addEventListener('click', (e) => {
-e.stopPropagation();
-const list = imgItem.parentElement;
+  const removeImgBtn = imgItem.querySelector('.remove-img-item-btn');
+  if (removeImgBtn) {
+  removeImgBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  const imgUid = imgItem.dataset.imgUid || '';
+  if (imgUid && typeof trashBackgroundDraftFile === 'function') {
+    trashBackgroundDraftFile(imgUid, imgUid);
+  }
+  const list = imgItem.parentElement;
 if (list.children.length <= 1) {
 fileInput.value = '';
 const dropzone = imgItem.querySelector('.file-dropzone');
@@ -8223,6 +8231,13 @@ badge.classList.add('active');
 const removeBtn = badge.querySelector('.remove-file-btn');
 if (removeBtn) {
 removeBtn.onclick = () => {
+if (typeof trashBackgroundDraftFile === 'function') {
+  (window._selectedBulkFiles || []).forEach((bf, bIdx) => {
+    const cleanB = (bf.name || ('Bulk_' + (bIdx + 1))).replace(/[^a-zA-Z0-9._-]/g, '_');
+    const bKey = 'bulk_' + bIdx + '_' + cleanB + '_' + bf.size;
+    trashBackgroundDraftFile(bKey, cleanB);
+  });
+}
 if (fileInput) fileInput.value = '';
 window._selectedBulkFiles = [];
 badge.classList.remove('active');
@@ -8285,6 +8300,9 @@ badge.classList.add('active');
 const removeBtn = badge.querySelector('.remove-file-btn');
 if (removeBtn) {
 removeBtn.onclick = () => {
+if (fileInput && (fileInput.id === 'cvFile' || fileInput.id === 'headshotFile') && typeof trashBackgroundDraftFile === 'function') {
+  trashBackgroundDraftFile(fileInput.id, fileInput.id === 'cvFile' ? 'CV_' : 'Headshot_');
+}
 fileInput.value = '';
 badge.classList.remove('active');
 if (artworkCard) checkArtworkCompletion(artworkCard);
@@ -8820,6 +8838,26 @@ function queueBackgroundDriveUpload(slotKey, fileOrObj, driveFilename, replacePr
   return taskPromise;
 }
 
+function trashBackgroundDraftFile(slotKey, matchText) {
+  const st = window._draftUploadState;
+  if (!st) return;
+  if (slotKey) {
+    delete st.uploadedSlots[slotKey];
+    delete st.uploadedSizes[slotKey];
+  }
+  if (st.folderId && matchText && APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({
+        action: 'trashDraftFile',
+        draftFolderId: st.folderId,
+        matchText: matchText
+      })
+    }).catch(() => {});
+  }
+}
+
 async function triggerActualSubmission() {
 const submitBtnEl = document.getElementById('preSubmitBtn');
 const submitBtnText = submitBtnEl ? submitBtnEl.querySelector('.btn-text') : null;
@@ -8949,7 +8987,8 @@ size: size,
 price: price,
 file: imagesSrc[0] || null,
 files: imagesSrc,
-audio: audioAlreadySynced ? null : (card._audioData || null)
+audio: audioAlreadySynced ? null : (card._audioData || null),
+audioPreUploaded: audioAlreadySynced
 });
 }
 
@@ -8958,6 +8997,7 @@ const geoInfo = (typeof window._getVisitorGeoInfo === 'function') ? window._getV
 const payload = {
 refId: generatedRefId,
 draftFolderId: draftFolderId,
+bulkUploadedCount: bulkFilesList.length,
 isEditUpdate: isEditUpdateMode,
 artistProfile: {
 fullName: artistNameVal,
