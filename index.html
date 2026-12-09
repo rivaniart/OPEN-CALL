@@ -1822,73 +1822,119 @@
        HEADER & BRANDING (EDITORIAL MASTHEAD)
        ========================================================================== */
     .header {
-      margin-bottom: 2.25rem;
+      margin-bottom: 2rem;
       text-align: left;
       position: relative;
-      border-bottom: 1px solid var(--border-strong);
-      padding-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 1.65rem;
     }
 
     .portal-topbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-bottom: 0.85rem;
-      margin-bottom: 1.25rem;
-      border-bottom: 1px solid var(--border-subtle);
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      padding: 0.5rem 0.65rem 0.5rem 1.1rem;
+      margin-bottom: 2rem;
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      box-shadow: 0 4px 20px rgba(18, 18, 22, 0.04);
       font-family: var(--font-heading);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
-      color: var(--text-muted);
+      color: var(--text-secondary);
+    }
+
+    .portal-topbar-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      white-space: nowrap;
+    }
+
+    .portal-topbar-pulse {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent-red);
+      box-shadow: 0 0 0 3px rgba(163, 22, 33, 0.15);
+      flex-shrink: 0;
     }
 
     .portal-topbar-nav {
       display: flex;
-      gap: 1.5rem;
+      gap: 0.25rem;
       align-items: center;
+      flex-wrap: wrap;
     }
 
-    .portal-topbar-nav button {
-      background: none;
-      border: none;
+    .portal-topbar-nav > button {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 999px;
       color: var(--text-primary);
       font-family: var(--font-heading);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       cursor: pointer;
-      padding: 0;
+      padding: 0.38rem 0.72rem;
+      transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
     }
 
-    .portal-topbar-nav button:hover {
+    .portal-topbar-nav > button:hover {
+      background: var(--bg-input);
       color: var(--accent-red);
+    }
+
+    .portal-topbar-divider {
+      width: 1px;
+      height: 16px;
+      background: var(--border-subtle);
+      margin: 0 0.35rem;
+    }
+
+    @media (max-width: 720px) {
+      .portal-topbar {
+        border-radius: 16px;
+        padding: 0.75rem 0.9rem;
+        justify-content: center;
+      }
+      .portal-topbar-nav {
+        justify-content: center;
+      }
     }
 
     .brand-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
       font-family: var(--font-heading);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       font-weight: 700;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.15em;
       text-transform: uppercase;
-      color: var(--text-primary);
-      padding: 0.35rem 0.75rem;
-      border: 1px solid var(--border-strong);
-      border-radius: 0;
+      color: var(--accent-red);
+      padding: 0.38rem 0.95rem;
+      border: 1px solid rgba(163, 22, 33, 0.24);
+      border-radius: 999px;
       margin-bottom: 1rem;
-      background: var(--bg-surface-solid);
+      background: rgba(163, 22, 33, 0.055);
     }
 
     .brand-dot {
       width: 6px;
       height: 6px;
       background: var(--accent-red);
-      border-radius: 0;
+      border-radius: 999px;
+      box-shadow: 0 0 0 3px rgba(163, 22, 33, 0.14);
       flex-shrink: 0;
     }
 
@@ -4667,6 +4713,13 @@
               <button type="button" id="enterPortalBtn" class="btn-primary landing-enter-btn is-disabled" aria-disabled="true">
                 ACCESS PORTAL &rarr;
               </button>
+              <p style="margin: 0.7rem 0 0 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.45;">
+                By continuing to use this website, you agree to our
+                <button type="button" onclick="openModal('privacyModal')" style="background:none;border:none;padding:0;color:var(--text-primary);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit;">Privacy Policy</button>
+                &amp;
+                <button type="button" onclick="openModal('termsModal')" style="background:none;border:none;padding:0;color:var(--text-primary);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit;">Terms</button>,
+                including basic usage, security, and diagnostic data collection to build a better platform.
+              </p>
             </form>
           </div>
         </div>
@@ -4686,7 +4739,7 @@
 
           <div class="landing-footer-note">
             <div>01 / ROLLING SUBMISSIONS</div>
-            <div style="color: var(--text-muted);">MUMBAI / GLOBAL</div>
+            <div style="color: var(--text-muted);">MUMBAI / GLOBAL &bull; <a href="https://www.instagram.com/rivaniart.co/" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); text-decoration: none; font-weight: 700;">IG @rivaniart.co</a></div>
             <div style="margin-top: 0.35rem; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.04em; text-transform: lowercase; color: var(--text-muted); opacity: 0.72;">
               <a href="http://ash.studios" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">created by ashstudios</a>
             </div>
@@ -4730,13 +4783,17 @@
     
     <!-- HEADER -->
     <div class="portal-topbar">
-      <span>OPEN CALL <span class="dynamic-year">2026</span>, ARTIST ENROLMENT PORTAL</span>
+      <span class="portal-topbar-brand">
+        <span class="portal-topbar-pulse" aria-hidden="true"></span>
+        <span>OPEN CALL <span class="dynamic-year">2026</span> &middot; ARTIST ENROLMENT PORTAL</span>
+      </span>
       <div class="portal-topbar-nav">
-        <button type="button" id="curatorPortalSwitchBtn" style="display: none; color: var(--accent-red); font-weight: 700;" onclick="openAssignedCuratorPortal()">CURATOR PORTAL &rarr;</button>
+        <button type="button" id="curatorPortalSwitchBtn" style="display: none; background: rgba(163, 22, 33, 0.08); border-color: rgba(163, 22, 33, 0.24); color: var(--accent-red); font-weight: 700;" onclick="openAssignedCuratorPortal()">CURATOR PORTAL &rarr;</button>
         <button type="button" onclick="goToStep(0)">HOME</button>
         <button type="button" onclick="openModal('aboutModal')">ABOUT</button>
         <button type="button" onclick="openModal('faqModal')">USER GUIDE</button>
         <button type="button" onclick="openModal('termsModal')">TERMS</button>
+        <span class="portal-topbar-divider" aria-hidden="true"></span>
         <div class="lang-switcher-wrap notranslate" translate="no">
           <button type="button" class="lang-switcher-btn" aria-haspopup="true" aria-expanded="false" onclick="toggleLangMenu(this)" title="Change website language">
             <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
@@ -5407,6 +5464,18 @@
           </ul>
         </div>
 
+        <div style="max-width: 520px; margin: 1.5rem auto 0; padding: 1.15rem 1.35rem; border-radius: 14px; border: 1px solid rgba(163, 22, 33, 0.25); background: rgba(163, 22, 33, 0.05); text-align: center;">
+          <div style="font-family: var(--font-heading); font-size: 0.72rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-red); margin-bottom: 0.35rem;">
+            Stay In Touch
+          </div>
+          <p style="margin: 0 0 0.85rem 0; font-size: 0.86rem; color: var(--text-secondary); line-height: 1.55;">
+            Follow Rivani on Instagram for open call updates, exhibition announcements, and artist features.
+          </p>
+          <a href="https://www.instagram.com/rivaniart.co/" target="_blank" rel="noopener noreferrer" class="btn-primary" style="display: inline-flex; align-items: center; gap: 0.45rem; text-decoration: none; padding: 0.65rem 1.35rem; border-radius: 999px; font-size: 0.78rem;">
+            Stay in Touch &mdash; Follow @rivaniart.co &rarr;
+          </a>
+        </div>
+
         <div class="inner-circle-actions">
           <button type="button" class="btn-secondary" onclick="goToStep(0)">Return to Portal Home</button>
           <button type="button" class="btn-primary" onclick="openModal('curatorialContactModal')">Contact Curatorial Team &rarr;</button>
@@ -5433,6 +5502,21 @@
             </button>
             <button type="button" class="btn-secondary" onclick="logoutCurator()" style="padding: 0.55rem 1rem; font-size: 0.75rem; font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 8px;">
               EXIT CURATOR PORTAL
+            </button>
+          </div>
+        </div>
+
+        <!-- MAIN ADMIN ONLY: Quick Tab / Switcher to View As Subordinate Admin -->
+        <div id="curatorViewAsBar" style="display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; padding: 0.7rem 1rem; margin-bottom: 1.15rem; border-radius: 10px; border: 1px solid rgba(163, 22, 33, 0.28); background: rgba(163, 22, 33, 0.06); font-size: 0.78rem;">
+          <div id="curatorViewAsStatus" style="font-weight: 700; color: var(--text-primary);">
+            Subordinate View Inspector
+          </div>
+          <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
+            <select id="curatorViewAsSelect" onchange="if(this.value) viewAsSubCurator(this.value);" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-surface-solid); color: var(--text-primary); font-weight: 600;">
+              <option value="">View As Subordinate Admin...</option>
+            </select>
+            <button type="button" id="curatorExitViewAsBtn" onclick="exitViewAsSubCurator()" class="btn-primary" style="display: none; padding: 0.36rem 0.85rem; font-size: 0.7rem; font-weight: 700; border-radius: 999px;">
+              &larr; Return to Main Admin
             </button>
           </div>
         </div>
@@ -5686,6 +5770,10 @@
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
             <a href="mailto:artist@rivaniart.com">artist@rivaniart.com</a>
           </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <a href="https://www.instagram.com/rivaniart.co/" target="_blank" rel="noopener noreferrer">@rivaniart.co (Instagram)</a>
+          </div>
         </div>
       </div>
 
@@ -5700,6 +5788,8 @@
           <button type="button" class="btn-text-link" onclick="openModal('termsModal')">Terms & Conditions</button>
           <span style="color: var(--border-subtle);">&bull;</span>
           <button type="button" class="btn-text-link" onclick="openModal('privacyModal')">Privacy Policy & Disclaimer</button>
+          <span style="color: var(--border-subtle);">&bull;</span>
+          <a href="https://www.instagram.com/rivaniart.co/" target="_blank" rel="noopener noreferrer" class="btn-text-link" style="text-decoration: none;">Instagram</a>
         </div>
 
         <div class="footer-actions">
@@ -5708,6 +5798,14 @@
             <svg class="moon-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
         </div>
+      </div>
+
+      <div style="margin-top: 1.15rem; padding: 0.7rem 0.9rem; border-radius: 10px; background: var(--bg-input); border: 1px solid var(--border-subtle); font-size: 0.72rem; color: var(--text-muted); line-height: 1.5; text-align: center;">
+        <strong>Privacy Notice:</strong> By accessing and using this Open Call website, you acknowledge and agree to our
+        <button type="button" onclick="openModal('privacyModal')" class="btn-text-link" style="font-size: inherit; text-decoration: underline;">Privacy Policy</button>
+        &amp;
+        <button type="button" onclick="openModal('termsModal')" class="btn-text-link" style="font-size: inherit; text-decoration: underline;">Terms</button>,
+        including essential application storage, security checks, and basic usage &amp; diagnostic data collection to build a better platform.
       </div>
 
       <div class="copyright-text" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; width: 100%;">
@@ -6726,7 +6824,7 @@
   <div id="dpdpaConsentBanner" class="dpdpa-banner" role="dialog" aria-live="polite" aria-label="Privacy and Cookies Notice">
     <div class="dpdpa-kicker">Privacy &amp; Cookies (India DPDPA 2023)</div>
     <p class="dpdpa-text">
-      We use essential storage for your draft progress, language, and submission security. Choose &ldquo;Accept All&rdquo; to allow optional location &amp; UX drop-off analytics, or &ldquo;Essential Only&rdquo; to opt out.
+      By using this portal, you agree to basic first-party usage, security, and diagnostic data collection under our Privacy Policy to help us build a better platform. Choose &ldquo;Essential Only&rdquo; to limit optional analytics.
     </p>
     <div class="dpdpa-actions">
       <div class="dpdpa-links">
@@ -10443,10 +10541,13 @@ data = JSON.parse(textResp);
 console.warn('JSON parse fallback:', pErr);
 }
 if (data.status === 'success') {
+window._impersonateSubCurator = null;
+const resolvedRole = data.role === 'main' ? 'main' : inferredRole;
 activeCuratorAuth = {
 email: emailClean,
 phone: phone || '',
-role: data.role === 'main' ? 'main' : inferredRole,
+role: resolvedRole,
+realRole: resolvedRole,
 token: tok
 };
 curatorSubmissions = data.submissions || [];
@@ -10495,16 +10596,105 @@ if (dashboard) dashboard.style.display = 'block';
 const roleBadge = document.getElementById('curatorRoleBadge');
 const accountTag = document.getElementById('curatorAccountTag');
 const adminPanel = document.getElementById('mainCuratorAdminPanel');
-if (roleBadge) roleBadge.textContent = activeCuratorAuth.role === 'main' ? 'MAIN CURATOR (EXECUTIVE)' : 'CURATOR VIEW';
-if (accountTag) accountTag.textContent = activeCuratorAuth.email;
+const isImpersonating = !!(window._impersonateSubCurator && (activeCuratorAuth.realRole === 'main' || activeCuratorAuth.role === 'main'));
+if (roleBadge) roleBadge.textContent = isImpersonating ? ('PREVIEWING SUBADMIN VIEW') : (activeCuratorAuth.role === 'main' ? 'MAIN CURATOR (EXECUTIVE)' : 'CURATOR VIEW');
+if (accountTag) accountTag.textContent = isImpersonating ? (window._impersonateSubCurator + ' (via Main Admin)') : activeCuratorAuth.email;
 if (adminPanel) adminPanel.style.display = activeCuratorAuth.role === 'main' ? 'block' : 'none';
 const telNavBtn = document.getElementById('curatorTelemetryNavBtn');
 if (telNavBtn) telNavBtn.style.display = activeCuratorAuth.role === 'main' ? 'inline-flex' : 'none';
+if (typeof syncCuratorViewAsControls === 'function') syncCuratorViewAsControls();
 if (activeCuratorAuth.role === 'main') renderCuratorTeamList();
 switchCuratorView('submissions');
 
 setupCuratorControls();
 renderCuratorGrid(curatorSubmissions);
+}
+
+function syncCuratorViewAsControls() {
+  const bar = document.getElementById('curatorViewAsBar');
+  const sel = document.getElementById('curatorViewAsSelect');
+  const statusEl = document.getElementById('curatorViewAsStatus');
+  const exitBtn = document.getElementById('curatorExitViewAsBtn');
+  if (!bar) return;
+  const isTrueMain = (activeCuratorAuth.realRole === 'main') || (activeCuratorAuth.role === 'main');
+  if (!isTrueMain) {
+    bar.style.display = 'none';
+    return;
+  }
+  bar.style.display = 'flex';
+  const subs = (curatorTeamList || []).filter(c => c.role !== 'main');
+  const curTarget = (window._impersonateSubCurator || '').toLowerCase();
+  if (sel) {
+    const opts = ['<option value="">Main Admin (Own Platform View)</option>'].concat(
+      subs.map(c => {
+        const em = String(c.email || '').trim();
+        const tag = c.active === false ? ' [Disabled]' : '';
+        return `<option value="${escapeHtml(em)}" ${em.toLowerCase() === curTarget ? 'selected' : ''}>View as ${escapeHtml(em + tag)}</option>`;
+      })
+    );
+    sel.innerHTML = opts.join('');
+    sel.value = curTarget ? (subs.find(c => String(c.email || '').trim().toLowerCase() === curTarget)?.email || '') : '';
+  }
+  if (curTarget) {
+    bar.style.borderColor = '#f59e0b';
+    bar.style.background = 'rgba(245, 158, 11, 0.1)';
+    if (statusEl) {
+      statusEl.textContent = 'Previewing Subordinate Admin Platform (' + window._impersonateSubCurator + ' — Read-Only)';
+      statusEl.style.color = '#d97706';
+    }
+    if (exitBtn) exitBtn.style.display = 'inline-flex';
+  } else {
+    bar.style.borderColor = 'var(--border-subtle)';
+    bar.style.background = 'var(--bg-surface-solid)';
+    if (statusEl) {
+      statusEl.textContent = subs.length ? 'Preview any subordinate admin platform below or from Registered Curators' : 'No subordinate admins registered yet';
+      statusEl.style.color = 'var(--text-secondary)';
+    }
+    if (exitBtn) exitBtn.style.display = 'none';
+  }
+}
+
+function viewAsSubCurator(targetEmail) {
+  const emailClean = String(targetEmail || '').trim();
+  if (!emailClean) {
+    exitViewAsSubCurator();
+    return;
+  }
+  const isTrueMain = (activeCuratorAuth.realRole === 'main') || (activeCuratorAuth.role === 'main');
+  if (!isTrueMain) return;
+  if (!activeCuratorAuth.realRole) activeCuratorAuth.realRole = 'main';
+  window._impersonateSubCurator = emailClean;
+  activeCuratorAuth.role = 'subordinate';
+  const targetLower = emailClean.toLowerCase();
+  (curatorSubmissions || []).forEach(sub => {
+    if (sub._mainMyEvalBackup === undefined) {
+      sub._mainMyEvalBackup = sub.myEvaluation ? Object.assign({}, sub.myEvaluation) : null;
+    }
+    const found = (Array.isArray(sub.allEvaluations) ? sub.allEvaluations : []).find(
+      ev => String(ev.curatorEmail || '').trim().toLowerCase() === targetLower
+    );
+    sub.myEvaluation = found
+      ? Object.assign({}, found)
+      : { curatorEmail: emailClean, rating: 0, destination: 'undecided', notes: '' };
+  });
+  enterCuratorDashboardView();
+  showToast('Viewing platform as subordinate admin: ' + emailClean + ' (Read-Only preview)');
+}
+
+function exitViewAsSubCurator() {
+  if (!window._impersonateSubCurator && activeCuratorAuth.role === 'main') return;
+  window._impersonateSubCurator = null;
+  if (activeCuratorAuth.realRole === 'main') {
+    activeCuratorAuth.role = 'main';
+  }
+  (curatorSubmissions || []).forEach(sub => {
+    if (sub._mainMyEvalBackup !== undefined) {
+      sub.myEvaluation = sub._mainMyEvalBackup ? Object.assign({}, sub._mainMyEvalBackup) : null;
+      delete sub._mainMyEvalBackup;
+    }
+  });
+  enterCuratorDashboardView();
+  showToast('Returned to Main Curator (Executive) view.');
 }
 
 function switchCuratorView(mode) {
@@ -10565,7 +10755,12 @@ container.innerHTML = `
         const safeEmail = escapeHtml(c.email);
         const codeLabel = escapeHtml(c.accessCode || 'Mandatory Email OTP');
         return `<tr style="border-bottom:1px solid var(--border-subtle);">
-          <td style="padding:0.55rem 0.65rem; font-weight:600; color:var(--text-primary);">${safeEmail}</td>
+          <td style="padding:0.55rem 0.65rem; font-weight:600; color:var(--text-primary);">
+            <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+              <span>${safeEmail}</span>
+              <button type="button" onclick="viewAsSubCurator('${safeEmail.replace(/'/g, '')}')" title="Preview platform as ${safeEmail}" style="padding:0.18rem 0.5rem; font-size:0.64rem; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; border-radius:999px; cursor:pointer; border:1px solid rgba(59,130,246,0.45); background:rgba(59,130,246,0.1); color:#3b82f6; white-space:nowrap;">&#128065; View As</button>
+            </div>
+          </td>
           <td style="padding:0.55rem 0.65rem; font-family:monospace; color:var(--text-secondary);">${codeLabel} <span style="opacity:0.65;font-family:inherit;font-size:0.68rem;">(+ OTP)</span></td>
           <td style="padding:0.55rem 0.65rem;">
             <span style="display:inline-block; padding:2px 8px; border-radius:999px; font-size:0.66rem; font-weight:800; letter-spacing:0.05em; background:${isAct ? 'rgba(52,211,153,0.16)' : 'rgba(163,22,33,0.14)'}; color:${isAct ? '#34d399' : 'var(--accent-red)'}; border:1px solid ${isAct ? 'rgba(52,211,153,0.4)' : 'rgba(163,22,33,0.35)'};">
@@ -11257,6 +11452,11 @@ function setCuratorDestination(refId, destVal) {
 }
 
 async function saveMyCuratorEvaluation(refId, ratingOpt, destOpt, notesOpt, reRender) {
+if (window._impersonateSubCurator) {
+  showToast('Preview mode (Viewing as ' + window._impersonateSubCurator + '): click Return to Main Admin to edit.');
+  if (reRender) applyCuratorFilters();
+  return;
+}
 const sub = curatorSubmissions.find(s => s.refId === refId);
 if (!sub) return;
 if (!sub.myEvaluation) sub.myEvaluation = { curatorEmail: activeCuratorAuth.email, rating: 0, destination: 'undecided', notes: '' };
@@ -11619,7 +11819,7 @@ container.textContent = 'Folder is currently empty.';
 return;
 }
 const allReviews = res.artworkReviews || {};
-const myEmail = (activeCuratorAuth.email || '').toLowerCase();
+const myEmail = (window._impersonateSubCurator || activeCuratorAuth.email || '').toLowerCase();
 const audioFiles = res.files.filter(f => f.dataUrl && f.mimeType && f.mimeType.startsWith('audio/'));
 const imageFiles = res.files.filter(f => f.mimeType && f.mimeType.startsWith('image/')).map(f => ({
   ...f,
@@ -11685,6 +11885,10 @@ container.textContent = 'Could not load private Drive files: ' + (err.message ||
 }
 
 async function updateArtworkCurationField(refId, fileId, field, value, targetContainerId = 'curatorDriveFilesContainer') {
+  if (window._impersonateSubCurator) {
+    showToast('Preview mode (Viewing as ' + window._impersonateSubCurator + '): read-only.');
+    return;
+  }
   const key = (refId || '') + '::' + fileId;
   const cur = _artworkCurationCache[key] || { vote: 'none', curated: false, stars: 0, note: '', fileName: '' };
   if (field === 'vote') {
@@ -11872,8 +12076,9 @@ if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http') && activeCuratorAuth.t
   } catch (eLogOut) {}
 }
 curatorSessionMetrics.sessionId = '';
+window._impersonateSubCurator = null;
 curatorSubmissions = [];
-activeCuratorAuth = { email: '', phone: '', role: 'subordinate', token: '' };
+activeCuratorAuth = { email: '', phone: '', role: 'subordinate', realRole: 'subordinate', token: '' };
 isOtpVerified = false;
 verifiedOtpEmail = '';
 assignedCuratorProfile = null;
