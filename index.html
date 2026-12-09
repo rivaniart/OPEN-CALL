@@ -4693,6 +4693,96 @@
       border-bottom: 1px solid var(--border-subtle);
     }
 
+    .cur-hub-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+    }
+
+    .cur-sync-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.32rem 0.65rem;
+      border-radius: 999px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+    }
+
+    .cur-sync-chip:empty {
+      display: none;
+    }
+
+    .cur-hdr-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      height: 38px;
+      padding: 0 1.05rem;
+      border-radius: 10px;
+      font-family: var(--font-heading);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+
+    .cur-hdr-btn:hover:not(:disabled) {
+      transform: translateY(-1px);
+    }
+
+    .cur-hdr-btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .cur-hdr-refresh {
+      background: var(--bg-surface-solid);
+      border: 1.5px solid var(--border-strong);
+      color: var(--text-primary);
+      box-shadow: 0 2px 8px rgba(18, 18, 22, 0.05);
+    }
+
+    .cur-hdr-refresh:hover:not(:disabled) {
+      border-color: var(--text-primary);
+      box-shadow: 0 5px 14px rgba(18, 18, 22, 0.1);
+    }
+
+    .cur-hdr-telemetry {
+      background: var(--text-primary);
+      border: 1.5px solid var(--text-primary);
+      color: var(--bg-main);
+      box-shadow: 0 4px 14px rgba(18, 18, 22, 0.14);
+    }
+
+    .cur-hdr-telemetry:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+      box-shadow: 0 6px 18px rgba(163, 22, 33, 0.24);
+    }
+
+    .cur-hdr-signout {
+      background: rgba(163, 22, 33, 0.055);
+      border: 1.5px solid rgba(163, 22, 33, 0.32);
+      color: var(--accent-red);
+    }
+
+    .cur-hdr-signout:hover {
+      background: var(--accent-red);
+      border-color: var(--accent-red);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(163, 22, 33, 0.2);
+    }
+
     .cur-admin-strip {
       display: flex;
       justify-content: space-between;
@@ -5907,17 +5997,19 @@
               Rivani Curatorial Hub
             </h2>
           </div>
-          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
-            <span id="curatorLastRefreshTag" style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-heading);"></span>
-            <button type="button" id="curatorRefreshBtn" class="btn-secondary" onclick="refreshCuratorApplications()" title="Fetch latest applications without signing out" style="display: inline-flex; align-items: center; gap: 0.38rem; padding: 0.48rem 0.85rem; font-size: 0.72rem; font-family: var(--font-heading); font-weight: 600; border-radius: 9px;">
-              <svg id="curatorRefreshIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+          <div class="cur-hub-actions">
+            <span id="curatorLastRefreshTag" class="cur-sync-chip"></span>
+            <button type="button" id="curatorRefreshBtn" class="cur-hdr-btn cur-hdr-refresh" onclick="refreshCuratorApplications()" title="Fetch latest applications without signing out">
+              <svg id="curatorRefreshIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
               <span id="curatorRefreshText">Refresh</span>
             </button>
-            <button type="button" id="curatorTelemetryNavBtn" class="btn-secondary" onclick="switchCuratorView('telemetry')" style="display: none; padding: 0.48rem 0.85rem; font-size: 0.72rem; font-family: var(--font-heading); font-weight: 600; border-radius: 9px;">
-              Telemetry &amp; Funnel
+            <button type="button" id="curatorTelemetryNavBtn" class="cur-hdr-btn cur-hdr-telemetry" onclick="switchCuratorView('telemetry')" style="display: none;">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"></line><line x1="12" y1="20" x2="12" y2="4"></line><line x1="6" y1="20" x2="6" y2="14"></line></svg>
+              <span id="curatorTelemetryNavLabel">Telemetry &amp; Funnel</span>
             </button>
-            <button type="button" class="btn-secondary" onclick="logoutCurator()" style="padding: 0.48rem 0.85rem; font-size: 0.72rem; font-family: var(--font-heading); font-weight: 600; border-radius: 9px; color: var(--text-muted);">
-              Sign Out
+            <button type="button" class="cur-hdr-btn cur-hdr-signout" onclick="logoutCurator()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+              <span>Sign Out</span>
             </button>
           </div>
         </div>
@@ -11139,7 +11231,7 @@ async function refreshCuratorApplications() {
   const txt = document.getElementById('curatorRefreshText');
   if (btn) btn.disabled = true;
   if (icon) icon.style.animation = 'spin 0.9s linear infinite';
-  if (txt) txt.textContent = 'REFRESHING...';
+  if (txt) txt.textContent = 'Refreshing...';
 
   const prevRefIds = new Set((curatorSubmissions || []).map(s => String(s.refId || '').trim()).filter(Boolean));
   try {
@@ -11200,7 +11292,7 @@ async function refreshCuratorApplications() {
     window._curatorRefreshing = false;
     if (btn) btn.disabled = false;
     if (icon) icon.style.animation = '';
-    if (txt) txt.textContent = 'REFRESH';
+    if (txt) txt.textContent = 'Refresh';
   }
 }
 
@@ -11332,7 +11424,9 @@ function switchCuratorView(mode) {
     setCuratorSubView(curatorSubView || 'cards');
   }
   if (telBtn) {
-    telBtn.textContent = isTel ? '← Back to Submissions' : 'Telemetry & Funnel';
+    const telLbl = document.getElementById('curatorTelemetryNavLabel');
+    if (telLbl) telLbl.textContent = isTel ? '← Back to Submissions' : 'Telemetry & Funnel';
+    else telBtn.textContent = isTel ? '← Back to Submissions' : 'Telemetry & Funnel';
     telBtn.setAttribute('onclick', isTel ? "switchCuratorView('submissions')" : "switchCuratorView('telemetry')");
   }
   if (isTel && typeof loadCuratorAnalyticsReport === 'function') {
