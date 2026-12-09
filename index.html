@@ -4664,11 +4664,271 @@
       color: var(--text-primary);
     }
 
-    .cur-seg-pill.active {
+    .cur-seg-pill.active,
+    .cur-seg-pill.is-active {
       border-color: var(--accent-red);
       background: rgba(163, 22, 33, 0.12);
       color: var(--accent-red);
       font-weight: 700;
+    }
+
+    /* Minimal Curator Hub Redesign & Blind Artworks Gallery */
+    .cur-hub-shell {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 1.45rem 1.6rem;
+      margin-bottom: 1.65rem;
+      box-shadow: 0 10px 30px rgba(18, 18, 22, 0.04);
+    }
+
+    .cur-hub-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      padding-bottom: 1.05rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cur-admin-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.55rem 0.85rem;
+      margin-bottom: 0.95rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-secondary);
+      font-size: 0.76rem;
+    }
+
+    .cur-drawer-panel {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .cur-seg-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 11px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .cur-seg-track button {
+      border: none !important;
+      border-radius: 8px !important;
+      padding: 0.42rem 0.85rem !important;
+      font-size: 0.72rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.02em !important;
+      text-transform: none !important;
+      box-shadow: none !important;
+      transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease !important;
+    }
+
+    .cur-seg-track button.btn-secondary {
+      background: transparent !important;
+      color: var(--text-secondary) !important;
+    }
+
+    .cur-seg-track button.btn-secondary:hover {
+      color: var(--text-primary) !important;
+    }
+
+    .cur-seg-track button.btn-primary {
+      background: var(--bg-surface-solid) !important;
+      color: var(--text-primary) !important;
+      font-weight: 700 !important;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08) !important;
+    }
+
+    html:not(.light-mode) .cur-seg-track button.btn-primary {
+      background: rgba(255, 255, 255, 0.14) !important;
+      color: #ffffff !important;
+    }
+
+    .cur-filter-strip {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+    }
+
+    .cur-filter-strip button {
+      border-radius: 999px !important;
+      padding: 0.36rem 0.78rem !important;
+      font-size: 0.7rem !important;
+      font-weight: 600 !important;
+      letter-spacing: 0.01em !important;
+      text-transform: none !important;
+      border: 1px solid var(--border-subtle) !important;
+      box-shadow: none !important;
+    }
+
+    .cur-filter-strip button.btn-secondary {
+      background: transparent !important;
+      color: var(--text-secondary) !important;
+    }
+
+    .cur-filter-strip button.btn-secondary:hover {
+      border-color: var(--border-strong) !important;
+      color: var(--text-primary) !important;
+    }
+
+    .cur-filter-strip button.btn-primary {
+      background: var(--text-primary) !important;
+      border-color: var(--text-primary) !important;
+      color: var(--bg-main) !important;
+      font-weight: 700 !important;
+    }
+
+    .cur-cohort-strip {
+      display: none;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.35rem;
+      padding: 0.25rem 0 0.65rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .cur-cohort-strip button {
+      border-radius: 999px !important;
+      padding: 0.28rem 0.72rem !important;
+      font-size: 0.69rem !important;
+      font-weight: 600 !important;
+      text-transform: none !important;
+      letter-spacing: 0.01em !important;
+      border: 1px solid transparent !important;
+      box-shadow: none !important;
+    }
+
+    .cur-cohort-strip button.btn-secondary {
+      background: transparent !important;
+      color: var(--text-muted) !important;
+    }
+
+    .cur-cohort-strip button.btn-secondary:hover {
+      color: var(--text-primary) !important;
+      background: var(--bg-secondary) !important;
+    }
+
+    .cur-cohort-strip button.btn-primary {
+      background: rgba(163, 22, 33, 0.1) !important;
+      border-color: rgba(163, 22, 33, 0.28) !important;
+      color: var(--accent-red) !important;
+      font-weight: 700 !important;
+    }
+
+    .cur-search-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .cur-search-row input {
+      flex: 2 1 240px;
+      height: 38px;
+      padding: 0 0.85rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+    }
+
+    .cur-search-row select {
+      flex: 1 1 170px;
+      max-width: 245px;
+      height: 38px;
+      padding: 0 0.75rem;
+      background: var(--bg-input);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      color: var(--text-primary);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .cur-blind-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 0.9rem;
+    }
+
+    .cur-blind-tile {
+      position: relative;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface-solid);
+      aspect-ratio: 4 / 3;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+
+    .cur-blind-tile:hover {
+      transform: translateY(-2px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 26px rgba(18, 18, 22, 0.1);
+    }
+
+    .cur-blind-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .cur-blind-tile-hint {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 0.45rem 0.65rem;
+      background: linear-gradient(to top, rgba(12, 12, 16, 0.72), transparent);
+      color: #ffffff;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      opacity: 0;
+      transition: opacity 0.18s ease;
+    }
+
+    .cur-blind-tile:hover .cur-blind-tile-hint {
+      opacity: 1;
+    }
+
+    .cur-gallery-back-bar {
+      position: sticky;
+      top: 0.75rem;
+      z-index: 40;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+      padding: 0.7rem 1rem;
+      margin-bottom: 1rem;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 10px 26px rgba(18, 18, 22, 0.08);
+    }
+
+    html:not(.light-mode) .cur-gallery-back-bar {
+      background: rgba(24, 24, 28, 0.9);
     }
 
     .cur-notes-input {
@@ -5636,120 +5896,120 @@
 
     <!-- CURATOR'S PORTAL DASHBOARD (PROTECTED VIEW) -->
     <div id="curatorDashboard" style="display: none; padding: 2rem 0;">
-      <div style="background: var(--bg-surface-solid); border: 1px solid var(--border-strong); padding: 1.75rem; margin-bottom: 2rem;">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; border-bottom: 1px solid var(--border-subtle); padding-bottom: 1.25rem; margin-bottom: 1.5rem;">
+      <div class="cur-hub-shell">
+        <div class="cur-hub-header">
           <div>
-            <div style="display: flex; align-items: center; gap: 0.6rem;">
-              <span id="curatorRoleBadge" style="background: var(--accent-red); color: #FFFFFF; font-family: var(--font-heading); font-weight: 700; font-size: 0.65rem; padding: 0.25rem 0.65rem; text-transform: uppercase; letter-spacing: 0.12em;">CURATORIAL EXECUTIVE VIEW</span>
-              <span style="color: var(--text-secondary); font-size: 0.8rem; font-family: var(--font-heading);" id="curatorAccountTag">Curator Portal</span>
+            <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+              <span id="curatorRoleBadge" style="background: var(--text-primary); color: var(--bg-main); font-family: var(--font-heading); font-weight: 700; font-size: 0.62rem; padding: 0.22rem 0.6rem; border-radius: 999px; text-transform: uppercase; letter-spacing: 0.1em;">CURATORIAL EXECUTIVE VIEW</span>
+              <span style="color: var(--text-muted); font-size: 0.78rem; font-family: var(--font-heading);" id="curatorAccountTag">Curator Portal</span>
             </div>
-            <h2 style="font-family: var(--font-heading); font-size: 1.65rem; color: var(--text-primary); margin: 0.5rem 0 0 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em;">
-              RIVANI CURATORIAL EVALUATION HUB
+            <h2 style="font-family: var(--font-heading); font-size: 1.4rem; color: var(--text-primary); margin: 0.4rem 0 0 0; font-weight: 700; letter-spacing: -0.02em;">
+              Rivani Curatorial Hub
             </h2>
           </div>
-          <div style="display: flex; gap: 0.55rem; align-items: center; flex-wrap: wrap;">
-            <button type="button" id="curatorTelemetryNavBtn" class="btn-primary" onclick="switchCuratorView('telemetry')" style="display: none; padding: 0.55rem 1rem; font-size: 0.72rem; font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 8px;">
-              LIVE TELEMETRY &amp; FUNNEL REPORT
+          <div style="display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap;">
+            <span id="curatorLastRefreshTag" style="font-size: 0.7rem; color: var(--text-muted); font-family: var(--font-heading);"></span>
+            <button type="button" id="curatorRefreshBtn" class="btn-secondary" onclick="refreshCuratorApplications()" title="Fetch latest applications without signing out" style="display: inline-flex; align-items: center; gap: 0.38rem; padding: 0.48rem 0.85rem; font-size: 0.72rem; font-family: var(--font-heading); font-weight: 600; border-radius: 9px;">
+              <svg id="curatorRefreshIcon" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 4 23 10 17 10"></polyline><polyline points="1 20 1 14 7 14"></polyline><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path></svg>
+              <span id="curatorRefreshText">Refresh</span>
             </button>
-            <button type="button" class="btn-secondary" onclick="logoutCurator()" style="padding: 0.55rem 1rem; font-size: 0.75rem; font-family: var(--font-heading); font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 8px;">
-              EXIT CURATOR PORTAL
+            <button type="button" id="curatorTelemetryNavBtn" class="btn-secondary" onclick="switchCuratorView('telemetry')" style="display: none; padding: 0.48rem 0.85rem; font-size: 0.72rem; font-family: var(--font-heading); font-weight: 600; border-radius: 9px;">
+              Telemetry &amp; Funnel
+            </button>
+            <button type="button" class="btn-secondary" onclick="logoutCurator()" style="padding: 0.48rem 0.85rem; font-size: 0.72rem; font-family: var(--font-heading); font-weight: 600; border-radius: 9px; color: var(--text-muted);">
+              Sign Out
             </button>
           </div>
         </div>
 
-        <!-- MAIN ADMIN ONLY: Quick Tab / Switcher to View As Subordinate Admin -->
-        <div id="curatorViewAsBar" style="display: none; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem; padding: 0.7rem 1rem; margin-bottom: 1.15rem; border-radius: 10px; border: 1px solid rgba(163, 22, 33, 0.28); background: rgba(163, 22, 33, 0.06); font-size: 0.78rem;">
-          <div id="curatorViewAsStatus" style="font-weight: 700; color: var(--text-primary);">
-            Subordinate View Inspector
+        <!-- MAIN ADMIN ONLY: Unified Preview Strip + Collapsible Team & Endpoints Toggle -->
+        <div id="curatorViewAsBar" class="cur-admin-strip" style="display: none;">
+          <div id="curatorViewAsStatus" style="font-weight: 600; color: var(--text-secondary);">
+            Preview Subordinate View
           </div>
           <div style="display: flex; align-items: center; gap: 0.45rem; flex-wrap: wrap;">
-            <select id="curatorViewAsSelect" onchange="if(this.value) viewAsSubCurator(this.value);" style="padding: 0.35rem 0.65rem; font-size: 0.75rem; border-radius: 8px; border: 1px solid var(--border-strong); background: var(--bg-surface-solid); color: var(--text-primary); font-weight: 600;">
-              <option value="">View As Subordinate Admin...</option>
+            <select id="curatorViewAsSelect" onchange="if(this.value) viewAsSubCurator(this.value);" style="padding: 0.34rem 0.65rem; font-size: 0.74rem; border-radius: 8px; border: 1px solid var(--border-subtle); background: var(--bg-surface-solid); color: var(--text-primary); font-weight: 600;">
+              <option value="">Main Admin (Own View)</option>
             </select>
-            <button type="button" id="curatorExitViewAsBtn" onclick="exitViewAsSubCurator()" class="btn-primary" style="display: none; padding: 0.36rem 0.85rem; font-size: 0.7rem; font-weight: 700; border-radius: 999px;">
+            <button type="button" id="curatorExitViewAsBtn" onclick="exitViewAsSubCurator()" class="btn-primary" style="display: none; padding: 0.35rem 0.8rem; font-size: 0.7rem; font-weight: 700; border-radius: 999px;">
               &larr; Return to Main Admin
+            </button>
+            <button type="button" id="mainAdminTeamToggleBtn" onclick="toggleMainCuratorAdminPanel()" class="btn-secondary" style="display: none; padding: 0.35rem 0.78rem; font-size: 0.71rem; font-weight: 600; border-radius: 8px;">
+              Team &amp; Webhooks &#9662;
             </button>
           </div>
         </div>
 
-        <!-- MAIN CURATOR ONLY: Team Role Assignment & Website Auto-Upload Endpoints -->
-        <div id="mainCuratorAdminPanel" style="display: none; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); padding: 1.15rem; margin-bottom: 1.25rem;">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 1.25rem;">
+        <!-- MAIN CURATOR ONLY (Collapsible): Full-Width Stacked Team Assignment & Endpoints -->
+        <div id="mainCuratorAdminPanel" class="cur-drawer-panel" style="display: none;">
+          <div style="display: flex; flex-direction: column; gap: 1.1rem;">
             <div>
-              <div style="font-family: var(--font-heading); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-red); margin-bottom: 0.5rem;">
-                Master Curator Team Panel (Mandatory Email OTP Access)
+              <div style="font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.55rem;">
+                Curator Team &amp; Access (Mandatory Email OTP)
               </div>
-              <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; margin-bottom: 0.65rem;">
-                <input type="email" id="newCuratorEmailInput" placeholder="curator@domain.com" style="flex: 1.4; min-width: 170px; padding: 0.48rem 0.75rem; font-size: 0.82rem;">
-                <input type="text" id="newCuratorCodeInput" placeholder="Access Note / PIN (Optional)" style="flex: 1; min-width: 140px; padding: 0.48rem 0.75rem; font-size: 0.8rem;">
-                <button type="button" class="btn-primary" onclick="assignSubordinateCurator()" style="padding: 0.48rem 0.9rem; font-size: 0.72rem; white-space: nowrap;">GRANT ACCESS</button>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 0.75rem;">
+                <input type="email" id="newCuratorEmailInput" placeholder="curator@domain.com" style="flex: 1.5; min-width: 200px; height: 36px; padding: 0 0.75rem; font-size: 0.8rem; border-radius: 8px;">
+                <input type="text" id="newCuratorCodeInput" placeholder="Access Note / Label (Optional)" style="flex: 1; min-width: 160px; height: 36px; padding: 0 0.75rem; font-size: 0.8rem; border-radius: 8px;">
+                <button type="button" class="btn-primary" onclick="assignSubordinateCurator()" style="height: 36px; padding: 0 1rem; font-size: 0.72rem; border-radius: 8px; white-space: nowrap;">Grant Access</button>
               </div>
               <div id="curatorTeamList" style="display: flex; flex-direction: column; gap: 0.4rem; font-size: 0.75rem; color: var(--text-secondary);"></div>
             </div>
-            <div>
-              <div style="font-family: var(--font-heading); font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent-red); margin-bottom: 0.5rem;">
-                Website Auto-Publish Endpoints (Main Curator Only)
+            <div style="padding-top: 0.9rem; border-top: 1px solid var(--border-subtle);">
+              <div style="font-family: var(--font-heading); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.5rem;">
+                Auto-Publish Endpoints
               </div>
-              <div style="display: flex; flex-direction: column; gap: 0.45rem;">
-                <input type="url" id="rivaniMainWebhookInput" placeholder="Rivani Main Website API / Webhook URL (https://...)" style="padding: 0.45rem 0.75rem; font-size: 0.8rem;">
-                <div style="display: flex; gap: 0.5rem;">
-                  <input type="url" id="newVoicesWebhookInput" placeholder="NewVoices Website API / Webhook URL (https://...)" style="flex: 1; padding: 0.45rem 0.75rem; font-size: 0.8rem;">
-                  <button type="button" class="btn-secondary" onclick="saveCuratorWebhooks()" style="padding: 0.45rem 0.85rem; font-size: 0.72rem; white-space: nowrap;">SAVE URLS</button>
-                </div>
+              <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+                <input type="url" id="rivaniMainWebhookInput" placeholder="Rivani Main Webhook URL (https://...)" style="flex: 1; min-width: 220px; height: 36px; padding: 0 0.75rem; font-size: 0.78rem; border-radius: 8px;">
+                <input type="url" id="newVoicesWebhookInput" placeholder="NewVoices Webhook URL (https://...)" style="flex: 1; min-width: 220px; height: 36px; padding: 0 0.75rem; font-size: 0.78rem; border-radius: 8px;">
+                <button type="button" class="btn-secondary" onclick="saveCuratorWebhooks()" style="height: 36px; padding: 0 0.95rem; font-size: 0.72rem; border-radius: 8px; white-space: nowrap;">Save URLs</button>
               </div>
             </div>
           </div>
         </div>
 
-        <!-- Controls: View Switcher, Review Queue, Cohort Tabs, Filters, Search & Sort -->
+        <!-- Minimal Controls: Mode Track, Status Filter, Cohort Tabs, Search & Sort -->
         <div id="curatorSubmissionsControls" style="display: flex; flex-direction: column; gap: 0.85rem;">
-          <!-- View Mode & Review Queue Pills -->
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.65rem;">
-            <div style="display: flex; gap: 0.4rem; flex-wrap: wrap;">
-              <button type="button" id="viewBtnCards" onclick="setCuratorSubView('cards')" class="btn-primary" style="padding: 0.42rem 0.85rem; font-size: 0.7rem; font-weight: 700; border-radius: 999px;">CARDS VIEW</button>
-              <button type="button" id="viewBtnGallery" onclick="setCuratorSubView('gallery')" class="btn-secondary" style="padding: 0.42rem 0.85rem; font-size: 0.7rem; font-weight: 700; border-radius: 999px;">ALL ARTWORKS GALLERY</button>
-              <button type="button" id="viewBtnJudge" onclick="setCuratorSubView('judge')" class="btn-secondary" style="padding: 0.42rem 0.85rem; font-size: 0.7rem; font-weight: 700; border-radius: 999px;">JUDGE QUEUE (FOCUS)</button>
+            <div class="cur-seg-track">
+              <button type="button" id="viewBtnCards" onclick="setCuratorSubView('cards')" class="btn-primary">Cards View</button>
+              <button type="button" id="viewBtnGallery" onclick="setCuratorSubView('gallery')" class="btn-secondary">Blind Artworks Gallery</button>
+              <button type="button" id="viewBtnJudge" onclick="setCuratorSubView('judge')" class="btn-secondary">Focus Queue</button>
             </div>
-            <div id="curatorQueuePills" style="display: flex; gap: 0.35rem; flex-wrap: wrap;">
-              <button type="button" data-q="ALL" onclick="setCuratorQueueFilter('ALL')" class="btn-primary" style="padding: 0.36rem 0.75rem; font-size: 0.68rem; font-weight: 700; border-radius: 999px;">All</button>
-              <button type="button" data-q="UNRATED" onclick="setCuratorQueueFilter('UNRATED')" class="btn-secondary" style="padding: 0.36rem 0.75rem; font-size: 0.68rem; font-weight: 700; border-radius: 999px;">Needs My Rating</button>
-              <button type="button" data-q="TBD" onclick="setCuratorQueueFilter('TBD')" class="btn-secondary" style="padding: 0.36rem 0.75rem; font-size: 0.68rem; font-weight: 700; border-radius: 999px; border-color: #f59e0b; color: #b45309;">To Be Decided</button>
-              <button type="button" data-q="GRADED" onclick="setCuratorQueueFilter('GRADED')" class="btn-secondary" style="padding: 0.36rem 0.75rem; font-size: 0.68rem; font-weight: 700; border-radius: 999px; border-color: #10b981; color: #047857;">Already Graded</button>
+            <div id="curatorQueuePills" class="cur-filter-strip">
+              <button type="button" data-q="ALL" onclick="setCuratorQueueFilter('ALL')" class="btn-primary">All</button>
+              <button type="button" data-q="UNRATED" onclick="setCuratorQueueFilter('UNRATED')" class="btn-secondary">Needs My Rating</button>
+              <button type="button" data-q="TBD" onclick="setCuratorQueueFilter('TBD')" class="btn-secondary">To Be Decided</button>
+              <button type="button" data-q="GRADED" onclick="setCuratorQueueFilter('GRADED')" class="btn-secondary">Already Graded</button>
             </div>
           </div>
 
-          <!-- Main Curator Cohort Pipeline Tabs -->
-          <div id="mainCuratorCohortTabs" style="display: none; gap: 0.35rem; flex-wrap: wrap; padding: 0.55rem 0.7rem; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 10px;">
-            <span style="font-size: 0.68rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; align-self: center; margin-right: 0.35rem;">COHORT:</span>
-            <button type="button" data-cohort="ALL" onclick="setMainCohortFilter('ALL')" class="btn-primary" style="padding: 0.3rem 0.7rem; font-size: 0.68rem; font-weight: 700; border-radius: 999px;">All</button>
-            <button type="button" data-cohort="INBOX" onclick="setMainCohortFilter('INBOX')" class="btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.68rem; font-weight: 700; border-radius: 999px;">Inbox</button>
-            <button type="button" data-cohort="RIVANI" onclick="setMainCohortFilter('RIVANI')" class="btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.68rem; font-weight: 700; border-radius: 999px;">Rivani Main</button>
-            <button type="button" data-cohort="NEWVOICES" onclick="setMainCohortFilter('NEWVOICES')" class="btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.68rem; font-weight: 700; border-radius: 999px;">NewVoices</button>
-            <button type="button" data-cohort="SCHOLARSHIP" onclick="setMainCohortFilter('SCHOLARSHIP')" class="btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.68rem; font-weight: 700; border-radius: 999px;">Scholarship</button>
-            <button type="button" data-cohort="HOLD" onclick="setMainCohortFilter('HOLD')" class="btn-secondary" style="padding: 0.3rem 0.7rem; font-size: 0.68rem; font-weight: 700; border-radius: 999px;">On Hold</button>
+          <!-- Main Curator Cohort Tabs -->
+          <div id="mainCuratorCohortTabs" class="cur-cohort-strip">
+            <span style="font-size: 0.66rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-right: 0.25rem;">Cohort</span>
+            <button type="button" data-cohort="ALL" onclick="setMainCohortFilter('ALL')" class="btn-primary">All</button>
+            <button type="button" data-cohort="INBOX" onclick="setMainCohortFilter('INBOX')" class="btn-secondary">Inbox</button>
+            <button type="button" data-cohort="RIVANI" onclick="setMainCohortFilter('RIVANI')" class="btn-secondary">Rivani Main</button>
+            <button type="button" data-cohort="NEWVOICES" onclick="setMainCohortFilter('NEWVOICES')" class="btn-secondary">NewVoices</button>
+            <button type="button" data-cohort="SCHOLARSHIP" onclick="setMainCohortFilter('SCHOLARSHIP')" class="btn-secondary">Scholarship</button>
+            <button type="button" data-cohort="HOLD" onclick="setMainCohortFilter('HOLD')" class="btn-secondary">On Hold</button>
           </div>
 
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
-            <div style="display: flex; gap: 0.75rem; align-items: center; flex-wrap: wrap; flex: 1;">
-              <input type="text" id="curatorSearchInput" placeholder="Search by Artist Name, Ref ID, Genre or Email..." style="flex: 1; min-width: 240px; padding: 0.55rem 0.9rem; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.875rem;">
-              
-              <select id="curatorGradeFilter" style="padding: 0.55rem 0.9rem; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.875rem; cursor: pointer;">
-                <option value="ALL">All Grades</option>
-                <option value="A+">Grade A+ (Inner Circle Qualified)</option>
-                <option value="A">Grade A (High Potential)</option>
-                <option value="B">Grade B (Standard)</option>
-              </select>
-
-              <select id="curatorSortBy" style="padding: 0.55rem 0.9rem; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); color: var(--text-primary); font-size: 0.875rem; cursor: pointer;">
-                <option value="TEAM_AVG_DESC">Sort: Team Avg Rating (Highest)</option>
-                <option value="GRADE_DESC">Sort: Highest Grade (A+ &rarr; B)</option>
-                <option value="DATE_DESC">Sort: Newest Submissions First</option>
-                <option value="NAME_ASC">Sort: Artist Name (A &rarr; Z)</option>
-              </select>
-            </div>
-
-            <div style="color: var(--text-secondary); font-size: 0.875rem; font-weight: 600;" id="curatorTotalCount">
-              Loaded 0 Submissions
+          <div class="cur-search-row">
+            <input type="text" id="curatorSearchInput" placeholder="Search artist, ref ID, genre or email...">
+            <select id="curatorGradeFilter">
+              <option value="ALL">All Grades</option>
+              <option value="A+">Grade A+ (Inner Circle)</option>
+              <option value="A">Grade A (High Potential)</option>
+              <option value="B">Grade B (Standard)</option>
+            </select>
+            <select id="curatorSortBy">
+              <option value="TEAM_AVG_DESC">Sort: Team Avg Rating</option>
+              <option value="GRADE_DESC">Sort: Highest Grade</option>
+              <option value="DATE_DESC">Sort: Newest First</option>
+              <option value="NAME_ASC">Sort: Artist Name (A–Z)</option>
+            </select>
+            <div style="color: var(--text-muted); font-size: 0.76rem; font-weight: 600; margin-left: auto; white-space: nowrap;" id="curatorTotalCount">
+              0 Submissions
             </div>
           </div>
         </div>
@@ -5880,8 +6140,9 @@
         <!-- Dynamic Curator Cards inserted via JS -->
       </div>
 
-      <!-- All Artworks Gallery Wall -->
+      <!-- All Artworks Gallery Wall (Blind Mode) & Focused Application Container -->
       <div id="curatorGalleryWall" style="display: none;"></div>
+      <div id="curatorGalleryFocusApp" style="display: none;"></div>
 
       <!-- Judge Queue Focus Mode -->
       <div id="curatorJudgeQueueView" style="display: none;"></div>
@@ -10611,6 +10872,54 @@ window.addEventListener('beforeunload', () => {
   }
 });
 
+function saveStickyMainCuratorSession(email, phone, token) {
+  try {
+    const emailClean = String(email || '').trim().toLowerCase();
+    if (!emailClean || !token) return;
+    let existing = null;
+    try { existing = JSON.parse(localStorage.getItem('rivani_main_curator_sticky_v1') || 'null'); } catch (e0) {}
+    const now = Date.now();
+    const keepExp = (existing && existing.email === emailClean && existing.token === token && Number(existing.expiresAt || 0) > now)
+      ? Number(existing.expiresAt)
+      : (now + 15 * 60 * 1000);
+    localStorage.setItem('rivani_main_curator_sticky_v1', JSON.stringify({
+      email: emailClean,
+      phone: phone || '',
+      role: 'main',
+      token: token,
+      expiresAt: keepExp
+    }));
+  } catch (e) {}
+}
+
+function clearStickyMainCuratorSession() {
+  try { localStorage.removeItem('rivani_main_curator_sticky_v1'); } catch (e) {}
+  try { localStorage.removeItem('rivani_curator_session'); } catch (e) {}
+}
+
+async function tryRestoreStickyMainCuratorSession() {
+  try {
+    if (landingGate && landingGate.classList.contains('hidden')) return false;
+    const raw = localStorage.getItem('rivani_main_curator_sticky_v1');
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    if (!saved || saved.role !== 'main' || !saved.email || !saved.token || Date.now() >= Number(saved.expiresAt || 0)) {
+      clearStickyMainCuratorSession();
+      return false;
+    }
+    const emailClean = String(saved.email).trim().toLowerCase();
+    isOtpVerified = true;
+    verifiedOtpEmail = emailClean;
+    assignedCuratorProfile = { email: emailClean, role: 'main', token: saved.token };
+    if (typeof gateEmail !== 'undefined' && gateEmail) gateEmail.value = emailClean;
+    if (typeof gatePhone !== 'undefined' && gatePhone && saved.phone) gatePhone.value = saved.phone;
+    await loginCurator(emailClean, saved.phone || '', true);
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
 async function checkAndEnableCuratorRole(verifiedEmail) {
 const btn = document.getElementById('curatorPortalSwitchBtn');
 if (!verifiedEmail) return;
@@ -10691,6 +11000,11 @@ role: resolvedRole,
 realRole: resolvedRole,
 token: tok
 };
+if (resolvedRole === 'main') {
+  saveStickyMainCuratorSession(emailClean, phone || '', tok);
+} else {
+  clearStickyMainCuratorSession();
+}
 curatorSubmissions = data.submissions || [];
 curatorTeamList = data.curatorsList || [];
 curatorRecycleBin = data.recycleBin || [];
@@ -10702,9 +11016,11 @@ if (nvIn && data.webhooksConfigured.newVoices) nvIn.value = data.webhooksConfigu
 }
 enterCuratorDashboardView();
 startCuratorSessionTracking(data.sessionId);
+updateCuratorLastRefreshStamp();
 if (typeof loadCuratorAnalyticsReport === 'function') loadCuratorAnalyticsReport();
 showToast('Welcome, ' + (activeCuratorAuth.role === 'main' ? 'Main Curator' : 'Curator') + '! Loaded ' + curatorSubmissions.length + ' submissions.');
 } else if (data.status === 'auth_failed') {
+clearStickyMainCuratorSession();
 activeCuratorAuth = { email: '', phone: '', role: 'subordinate', token: '' };
 assignedCuratorProfile = null;
 isOtpVerified = false;
@@ -10738,9 +11054,9 @@ const roleBadge = document.getElementById('curatorRoleBadge');
 const accountTag = document.getElementById('curatorAccountTag');
 const adminPanel = document.getElementById('mainCuratorAdminPanel');
 const isImpersonating = !!(window._impersonateSubCurator && (activeCuratorAuth.realRole === 'main' || activeCuratorAuth.role === 'main'));
-if (roleBadge) roleBadge.textContent = isImpersonating ? ('PREVIEWING SUBADMIN VIEW') : (activeCuratorAuth.role === 'main' ? 'MAIN CURATOR (EXECUTIVE)' : 'CURATOR VIEW');
+if (roleBadge) roleBadge.textContent = isImpersonating ? ('PREVIEWING SUBADMIN VIEW') : (activeCuratorAuth.role === 'main' ? 'MAIN CURATOR' : 'CURATOR VIEW');
 if (accountTag) accountTag.textContent = isImpersonating ? (window._impersonateSubCurator + ' (via Main Admin)') : activeCuratorAuth.email;
-if (adminPanel) adminPanel.style.display = activeCuratorAuth.role === 'main' ? 'block' : 'none';
+if (adminPanel) adminPanel.style.display = (activeCuratorAuth.role === 'main' && window._mainAdminDrawerOpen) ? 'block' : 'none';
 const telNavBtn = document.getElementById('curatorTelemetryNavBtn');
 if (telNavBtn) telNavBtn.style.display = activeCuratorAuth.role === 'main' ? 'inline-flex' : 'none';
 if (typeof syncCuratorViewAsControls === 'function') syncCuratorViewAsControls();
@@ -10751,11 +11067,104 @@ setupCuratorControls();
 renderCuratorGrid(curatorSubmissions);
 }
 
+function updateCuratorLastRefreshStamp() {
+  const tag = document.getElementById('curatorLastRefreshTag');
+  if (!tag) return;
+  try {
+    const nowStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    tag.textContent = 'Synced ' + nowStr;
+  } catch (e) {
+    tag.textContent = 'Synced just now';
+  }
+}
+
+async function refreshCuratorApplications() {
+  if (window._curatorRefreshing) return;
+  if (!activeCuratorAuth || !activeCuratorAuth.email || !activeCuratorAuth.token) {
+    showToast('Session missing. Please log in again.');
+    return;
+  }
+  if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) {
+    showToast('Curator backend endpoint is not configured.');
+    return;
+  }
+  window._curatorRefreshing = true;
+  const btn = document.getElementById('curatorRefreshBtn');
+  const icon = document.getElementById('curatorRefreshIcon');
+  const txt = document.getElementById('curatorRefreshText');
+  if (btn) btn.disabled = true;
+  if (icon) icon.style.animation = 'spin 0.9s linear infinite';
+  if (txt) txt.textContent = 'REFRESHING...';
+
+  const prevRefIds = new Set((curatorSubmissions || []).map(s => String(s.refId || '').trim()).filter(Boolean));
+  try {
+    const response = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      redirect: 'follow',
+      body: JSON.stringify(curatorAuthPayload('curatorLogin', { isRefresh: true }))
+    });
+    const textResp = await response.text();
+    let data = {};
+    try { data = JSON.parse(textResp); } catch (eP) {}
+    if (data.status === 'success') {
+      curatorSubmissions = data.submissions || [];
+      curatorTeamList = data.curatorsList || [];
+      curatorRecycleBin = data.recycleBin || [];
+      calculateSubmissionsGrades(curatorSubmissions);
+
+      if (window._impersonateSubCurator && activeCuratorAuth.realRole === 'main') {
+        const targetEmail = window._impersonateSubCurator;
+        const targetLower = targetEmail.toLowerCase();
+        curatorSubmissions.forEach(sub => {
+          sub._mainMyEvalBackup = sub.myEvaluation ? Object.assign({}, sub.myEvaluation) : null;
+          const found = (Array.isArray(sub.allEvaluations) ? sub.allEvaluations : []).find(
+            ev => String(ev.curatorEmail || '').trim().toLowerCase() === targetLower
+          );
+          sub.myEvaluation = found
+            ? Object.assign({}, found)
+            : { curatorEmail: targetEmail, rating: 0, destination: 'undecided', notes: '' };
+        });
+      }
+
+      if (typeof syncCuratorViewAsControls === 'function') syncCuratorViewAsControls();
+      if (activeCuratorAuth.role === 'main') renderCuratorTeamList();
+      if (activeCuratorAuth.role === 'main' && typeof renderCuratorRecycleBin === 'function') renderCuratorRecycleBin();
+      applyCuratorFilters();
+
+      const telSec = document.getElementById('curatorAnalyticsSection');
+      if (activeCuratorAuth.role === 'main' && telSec && telSec.style.display !== 'none' && typeof loadCuratorAnalyticsReport === 'function') {
+        loadCuratorAnalyticsReport();
+      }
+      updateCuratorLastRefreshStamp();
+      const newCount = curatorSubmissions.filter(s => s.refId && !prevRefIds.has(String(s.refId).trim())).length;
+      if (newCount > 0) {
+        showToast('Refreshed! ' + newCount + ' new application' + (newCount === 1 ? '' : 's') + ' received (Total: ' + curatorSubmissions.length + ').');
+      } else {
+        showToast('Up to date — ' + curatorSubmissions.length + ' applications loaded.');
+      }
+    } else if (data.status === 'auth_failed') {
+      showToast('Session expired: please re-verify your Email OTP to continue.');
+    } else {
+      showToast('Could not refresh applications right now.');
+    }
+  } catch (err) {
+    console.error('Curator refresh error:', err);
+    showToast('Connection error while refreshing applications.');
+  } finally {
+    window._curatorRefreshing = false;
+    if (btn) btn.disabled = false;
+    if (icon) icon.style.animation = '';
+    if (txt) txt.textContent = 'REFRESH';
+  }
+}
+
 function syncCuratorViewAsControls() {
   const bar = document.getElementById('curatorViewAsBar');
   const sel = document.getElementById('curatorViewAsSelect');
   const statusEl = document.getElementById('curatorViewAsStatus');
   const exitBtn = document.getElementById('curatorExitViewAsBtn');
+  const toggleBtn = document.getElementById('mainAdminTeamToggleBtn');
   if (!bar) return;
   const isTrueMain = (activeCuratorAuth.realRole === 'main') || (activeCuratorAuth.role === 'main');
   if (!isTrueMain) {
@@ -10766,7 +11175,7 @@ function syncCuratorViewAsControls() {
   const subs = (curatorTeamList || []).filter(c => c.role !== 'main');
   const curTarget = (window._impersonateSubCurator || '').toLowerCase();
   if (sel) {
-    const opts = ['<option value="">Main Admin (Own Platform View)</option>'].concat(
+    const opts = ['<option value="">Main Admin (Own View)</option>'].concat(
       subs.map(c => {
         const em = String(c.email || '').trim();
         const tag = c.active === false ? ' [Disabled]' : '';
@@ -10776,23 +11185,36 @@ function syncCuratorViewAsControls() {
     sel.innerHTML = opts.join('');
     sel.value = curTarget ? (subs.find(c => String(c.email || '').trim().toLowerCase() === curTarget)?.email || '') : '';
   }
+  if (toggleBtn) {
+    toggleBtn.style.display = curTarget ? 'none' : 'inline-flex';
+    const subCnt = subs.length;
+    toggleBtn.innerHTML = `Team (${subCnt}) &amp; Webhooks ${window._mainAdminDrawerOpen ? '&#9652;' : '&#9662;'}`;
+  }
   if (curTarget) {
     bar.style.borderColor = '#f59e0b';
     bar.style.background = 'rgba(245, 158, 11, 0.1)';
     if (statusEl) {
-      statusEl.textContent = 'Previewing Subordinate Admin Platform (' + window._impersonateSubCurator + ' — Read-Only)';
+      statusEl.textContent = 'Previewing Subordinate Admin (' + window._impersonateSubCurator + ' — Read-Only)';
       statusEl.style.color = '#d97706';
     }
     if (exitBtn) exitBtn.style.display = 'inline-flex';
   } else {
     bar.style.borderColor = 'var(--border-subtle)';
-    bar.style.background = 'var(--bg-surface-solid)';
+    bar.style.background = 'var(--bg-secondary)';
     if (statusEl) {
-      statusEl.textContent = subs.length ? 'Preview any subordinate admin platform below or from Registered Curators' : 'No subordinate admins registered yet';
+      statusEl.textContent = subs.length ? 'Subordinate Admin Preview' : 'Executive Controls';
       statusEl.style.color = 'var(--text-secondary)';
     }
     if (exitBtn) exitBtn.style.display = 'none';
   }
+}
+
+function toggleMainCuratorAdminPanel() {
+  if (activeCuratorAuth.role !== 'main') return;
+  window._mainAdminDrawerOpen = !window._mainAdminDrawerOpen;
+  const adminPanel = document.getElementById('mainCuratorAdminPanel');
+  if (adminPanel) adminPanel.style.display = window._mainAdminDrawerOpen ? 'block' : 'none';
+  syncCuratorViewAsControls();
 }
 
 function viewAsSubCurator(targetEmail) {
@@ -10848,9 +11270,10 @@ function switchCuratorView(mode) {
   const adminPanel = document.getElementById('mainCuratorAdminPanel');
   const cohortTabs = document.getElementById('mainCuratorCohortTabs');
   const telBtn = document.getElementById('curatorTelemetryNavBtn');
+  const focusApp = document.getElementById('curatorGalleryFocusApp');
   if (analyticsSection) analyticsSection.style.display = isTel ? 'block' : 'none';
   if (controls) controls.style.display = isTel ? 'none' : 'flex';
-  if (adminPanel) adminPanel.style.display = (!isTel && activeCuratorAuth.role === 'main') ? 'block' : 'none';
+  if (adminPanel) adminPanel.style.display = (!isTel && activeCuratorAuth.role === 'main' && window._mainAdminDrawerOpen) ? 'block' : 'none';
   if (cohortTabs) cohortTabs.style.display = (!isTel && activeCuratorAuth.role === 'main') ? 'flex' : 'none';
   const rbBar = document.getElementById('mainCuratorRecycleBinBar');
   if (rbBar) rbBar.style.display = (!isTel && activeCuratorAuth.role === 'main') ? 'block' : 'none';
@@ -10858,12 +11281,13 @@ function switchCuratorView(mode) {
   if (isTel) {
     if (grid) grid.style.display = 'none';
     if (galleryWall) galleryWall.style.display = 'none';
+    if (focusApp) focusApp.style.display = 'none';
     if (judgeView) judgeView.style.display = 'none';
   } else {
     setCuratorSubView(curatorSubView || 'cards');
   }
   if (telBtn) {
-    telBtn.textContent = isTel ? '← BACK TO SUBMISSIONS' : 'LIVE TELEMETRY & FUNNEL REPORT';
+    telBtn.textContent = isTel ? '← Back to Submissions' : 'Telemetry & Funnel';
     telBtn.setAttribute('onclick', isTel ? "switchCuratorView('submissions')" : "switchCuratorView('telemetry')");
   }
   if (isTel && typeof loadCuratorAnalyticsReport === 'function') {
@@ -11072,11 +11496,19 @@ function getSubmissionCohort(sub) {
 
 function setCuratorSubView(mode) {
   curatorSubView = mode;
+  if (mode !== 'gallery') {
+    window._galleryFocusedRefId = null;
+  }
   const grid = document.getElementById('curatorArtistGrid');
   const wall = document.getElementById('curatorGalleryWall');
+  const focusApp = document.getElementById('curatorGalleryFocusApp');
   const judge = document.getElementById('curatorJudgeQueueView');
-  if (grid) grid.style.display = mode === 'cards' ? 'grid' : 'none';
-  if (wall) wall.style.display = mode === 'gallery' ? 'block' : 'none';
+  if (grid) {
+    grid.style.display = mode === 'cards' ? 'grid' : 'none';
+    if (mode !== 'cards') grid.innerHTML = '';
+  }
+  if (wall) wall.style.display = (mode === 'gallery' && !window._galleryFocusedRefId) ? 'block' : 'none';
+  if (focusApp) focusApp.style.display = (mode === 'gallery' && window._galleryFocusedRefId) ? 'block' : 'none';
   if (judge) judge.style.display = mode === 'judge' ? 'block' : 'none';
   [['viewBtnCards', 'cards'], ['viewBtnGallery', 'gallery'], ['viewBtnJudge', 'judge']].forEach(([id, m]) => {
     const b = document.getElementById(id);
@@ -11155,14 +11587,19 @@ filtered.sort((a, b) => new Date(b.timestamp) - new Date(a.timestamp));
 } else if (sort === 'NAME_ASC') {
 filtered.sort((a, b) => (a.artistName || '').localeCompare(b.artistName || ''));
 }
+window._lastFilteredCuratorList = filtered;
 if (curatorSubView === 'gallery') {
-  renderCuratorGalleryWall(filtered);
+  if (window._galleryFocusedRefId) {
+    openApplicationFromGallery(window._galleryFocusedRefId, true);
+  } else {
+    renderCuratorGalleryWall(filtered);
+  }
 } else if (curatorSubView === 'judge') {
   renderCuratorJudgeQueue(filtered);
 } else {
   renderCuratorGrid(filtered);
 }
-loadCuratorThumbnailsBatch(filtered);
+loadCuratorThumbnailsBatch(filtered, curatorSubView === 'gallery');
 }
 const _selectedAppByEmailGroup = {};
 function selectEmailGroupApp(groupKey, refId) {
@@ -11197,6 +11634,12 @@ if (countTag) {
 groupedList.forEach(([groupKey, apps]) => {
 const selectedRef = _selectedAppByEmailGroup[groupKey];
 const sub = apps.find(a => a.refId === selectedRef) || apps[0];
+const card = buildCuratorCardNode(groupKey, apps, sub);
+grid.appendChild(card);
+});
+}
+
+function buildCuratorCardNode(groupKey, apps, sub) {
 const card = document.createElement('div');
 card.id = 'curatorCard_' + (sub.refId || '');
 card.className = 'form-card curator-artist-card';
@@ -11204,20 +11647,20 @@ card.style.position = 'relative';
 card.style.padding = '0';
 card.style.borderRadius = '16px';
 card.style.overflow = 'hidden';
-const gradeBg = sub.grade === 'A+' ? '#d4af37' : (sub.grade === 'A' ? '#34d399' : '#60a5fa');
-const statusColor = sub.status === 'APPROVED' ? '#34d399' : (sub.status === 'SHORTLISTED' ? '#d4af37' : 'var(--text-secondary)');
+const gradeBg = sub.grade === 'A+' ? '#d4af37' : (sub.grade === 'A' ? '#78716c' : '#60a5fa');
+const statusColor = sub.status === 'APPROVED' ? '#78716c' : (sub.status === 'SHORTLISTED' ? '#b45309' : 'var(--text-secondary)');
 const isMain = activeCuratorAuth.role === 'main';
 const myEval = sub.myEvaluation || { rating: 0, destination: 'undecided', notes: '' };
 const qState = getSubmissionQueueState(sub);
 
-// Per-Curator Card Colors: Amber = To Be Decided, Emerald = Already Graded, Default = Unrated
-const topAccentColor = qState === 'TBD' ? '#f59e0b' : (qState === 'GRADED' ? '#10b981' : (sub.grade === 'A+' ? '#d4af37' : 'var(--accent-red)'));
+// Per-Curator Card Colors: Amber = To Be Decided, Grayish Stone = Already Graded, Default = Unrated
+const topAccentColor = qState === 'TBD' ? '#d97706' : (qState === 'GRADED' ? '#78716c' : (sub.grade === 'A+' ? '#d4af37' : 'var(--accent-red)'));
 if (qState === 'TBD') {
   card.style.background = 'linear-gradient(155deg, rgba(245, 158, 11, 0.08), rgba(254, 243, 199, 0.14))';
   card.style.border = '1.5px solid #f59e0b';
 } else if (qState === 'GRADED') {
-  card.style.background = 'linear-gradient(155deg, rgba(16, 185, 129, 0.07), rgba(209, 250, 229, 0.14))';
-  card.style.border = '1.5px solid #10b981';
+  card.style.background = 'linear-gradient(155deg, rgba(120, 113, 108, 0.08), rgba(214, 211, 209, 0.14))';
+  card.style.border = '1.5px solid #8c857d';
 } else {
   card.style.border = sub.grade === 'A+' ? '1.5px solid #d4af37' : '1px solid rgba(26, 25, 23, 0.14)';
 }
@@ -11226,7 +11669,7 @@ card.style.boxShadow = '0 10px 28px rgba(18, 18, 22, 0.07)';
 const queueBadgeHtml = qState === 'TBD'
   ? `<span style="display:inline-flex;align-items:center;gap:4px;background:#fef3c7;color:#b45309;border:1px solid rgba(245,158,11,0.45);font-weight:800;font-size:0.65rem;padding:2px 8px;border-radius:999px;">&#9203; TBD</span>`
   : (qState === 'GRADED'
-    ? `<span style="display:inline-flex;align-items:center;gap:4px;background:#ecfdf5;color:#047857;border:1px solid rgba(16,185,129,0.45);font-weight:800;font-size:0.65rem;padding:2px 8px;border-radius:999px;">&#10003; ${myEval.rating}/5</span>`
+    ? `<span style="display:inline-flex;align-items:center;gap:4px;background:rgba(120,113,108,0.14);color:var(--text-primary);border:1px solid rgba(120,113,108,0.42);font-weight:700;font-size:0.65rem;padding:2px 8px;border-radius:999px;">&#10003; ${myEval.rating}/5</span>`
     : '');
 
 const allEvals = isMain ? (sub.allEvaluations || []) : [];
@@ -11278,7 +11721,7 @@ ${ev.notes ? `<div style="margin-top:0.15rem; opacity:0.85;">${escapeHtml(ev.not
 ` : `
 <div style="border-top: 1px solid var(--border-subtle); padding-top: 0.65rem; display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
 <span style="font-size:0.72rem; color:var(--text-muted);">Submitted privately to Lead Curator</span>
-<span style="font-size:0.68rem; font-weight:700; color:${qState === 'GRADED' ? '#047857' : (qState === 'TBD' ? '#b45309' : 'var(--text-muted)')};">${qState === 'GRADED' ? '&#10003; Saved' : (qState === 'TBD' ? 'Queued TBD' : 'Auto-saves')}</span>
+<span style="font-size:0.68rem; font-weight:700; color:${qState === 'GRADED' ? '#78716c' : (qState === 'TBD' ? '#b45309' : 'var(--text-muted)')};">${qState === 'GRADED' ? '&#10003; Saved' : (qState === 'TBD' ? 'Queued TBD' : 'Auto-saves')}</span>
 </div>
 `;
 
@@ -11355,7 +11798,7 @@ card.innerHTML = `
     </div>
 
     <div style="margin-top:auto; padding-top:0.65rem; border-top:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
-      ${safeHttpUrl(sub.driveFolderLink) ? `<a href="${escapeHtml(safeHttpUrl(sub.driveFolderLink))}" target="_blank" rel="noopener noreferrer" style="font-size:0.76rem; color:#047857; font-weight:700; text-decoration:none;">&#128193; Drive Folder &rarr;</a>` : '<span style="font-size:0.75rem;color:var(--text-muted);">No Drive Folder</span>'}
+      ${safeHttpUrl(sub.driveFolderLink) ? `<a href="${escapeHtml(safeHttpUrl(sub.driveFolderLink))}" target="_blank" rel="noopener noreferrer" style="font-size:0.76rem; color:var(--text-primary); font-weight:700; text-decoration:none;">&#128193; Drive Folder &rarr;</a>` : '<span style="font-size:0.75rem;color:var(--text-muted);">No Drive Folder</span>'}
       <button type="button" id="expandBtn_${escapeHtml(sub.refId)}" class="cur-util-btn" onclick="toggleExpandCuratorCard('${escapeHtml(sub.refId)}')" title="Open Full Dossier, Gallery & Voice Notes" style="border-radius:999px; font-weight:700;">View Full Dossier &rarr;</button>
     </div>
   </div>
@@ -11400,8 +11843,7 @@ card.innerHTML = `
   </div>
 </div>
 `;
-grid.appendChild(card);
-});
+return card;
 }
 
 function toggleExpandCuratorCard(refId) {
@@ -11452,18 +11894,25 @@ function renderThumbStripHtml(refId, folderUrl) {
 }
 
 let _thumbBatchRunning = false;
-async function loadCuratorThumbnailsBatch(list) {
+async function loadCuratorThumbnailsBatch(list, fullGalleryMode) {
   if (_thumbBatchRunning || !APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) return;
-  const pending = (list || []).filter(s => s.driveFolderLink && s.driveFolderLink !== '#' && !_submissionThumbsCache[s.refId]);
+  const pending = (list || []).filter(s => {
+    if (!s.driveFolderLink || s.driveFolderLink === '#') return false;
+    const cached = _submissionThumbsCache[s.refId];
+    if (!cached) return true;
+    if (fullGalleryMode && !cached.fullGallery && (cached.totalImages || 0) > (cached.images || []).length) return true;
+    return false;
+  });
   if (pending.length === 0) return;
   _thumbBatchRunning = true;
+  const chunkSize = fullGalleryMode ? 3 : 6;
   try {
-    for (let i = 0; i < pending.length; i += 6) {
-      const chunk = pending.slice(i, i + 6).map(s => ({ refId: s.refId, folderUrl: s.driveFolderLink }));
+    for (let i = 0; i < pending.length; i += chunkSize) {
+      const chunk = pending.slice(i, i + chunkSize).map(s => ({ refId: s.refId, folderUrl: s.driveFolderLink }));
       const resp = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify(curatorAuthPayload('getSubmissionThumbnails', { items: chunk }))
+        body: JSON.stringify(curatorAuthPayload('getSubmissionThumbnails', { items: chunk, fullGallery: !!fullGalleryMode }))
       });
       const res = await resp.json();
       if (res && res.status === 'success' && res.thumbnails) {
@@ -11473,9 +11922,11 @@ async function loadCuratorThumbnailsBatch(list) {
           const sub = curatorSubmissions.find(x => x.refId === rId);
           if (strip && sub) strip.innerHTML = renderThumbStripHtml(rId, sub.driveFolderLink);
         });
-        if (curatorSubView === 'gallery') renderCuratorGalleryWall(pending);
+        if (curatorSubView === 'gallery' && !window._galleryFocusedRefId) {
+          renderCuratorGalleryWall(window._lastFilteredCuratorList || list);
+        }
       }
-      chunk.forEach(c => { if (!_submissionThumbsCache[c.refId]) _submissionThumbsCache[c.refId] = { images: [], totalImages: 0, audioCount: 0 }; });
+      chunk.forEach(c => { if (!_submissionThumbsCache[c.refId]) _submissionThumbsCache[c.refId] = { images: [], totalImages: 0, audioCount: 0, fullGallery: !!fullGalleryMode }; });
     }
   } catch (e) {
     console.warn('Thumbnail batch warning:', e);
@@ -11486,35 +11937,112 @@ async function loadCuratorThumbnailsBatch(list) {
 
 function renderCuratorGalleryWall(list) {
   const wall = document.getElementById('curatorGalleryWall');
+  const focusApp = document.getElementById('curatorGalleryFocusApp');
+  const countTag = document.getElementById('curatorTotalCount');
   if (!wall) return;
+  if (focusApp && !window._galleryFocusedRefId) focusApp.style.display = 'none';
+  if (!window._galleryFocusedRefId) wall.style.display = 'block';
   const cards = [];
   (list || []).forEach(sub => {
     const c = _submissionThumbsCache[sub.refId];
     if (c && Array.isArray(c.images)) {
-      c.images.forEach(im => {
-        cards.push({ sub, im });
+      c.images.forEach((im, imIdx) => {
+        cards.push({ sub, im, imIdx });
       });
     }
   });
+  if (countTag) {
+    countTag.textContent = `${cards.length} Artwork(s) · Blind Gallery`;
+  }
   if (cards.length === 0) {
-    wall.innerHTML = '<div class="form-card" style="text-align:center;padding:3rem;border-radius:16px;">Loading all artist artworks into Gallery Wall (or no Drive images attached yet)...</div>';
+    wall.innerHTML = '<div class="form-card" style="text-align:center;padding:3rem;border-radius:16px;">Loading artworks into Blind Gallery (or no Drive images attached yet)...</div>';
     return;
   }
-  wall.innerHTML = `<div style="display:grid;grid-template-columns:repeat(auto-fill, minmax(230px, 1fr));gap:1rem;">` +
-    cards.map(({ sub, im }) => {
-      const qSt = getSubmissionQueueState(sub);
-      const borderCol = qSt === 'TBD' ? '#f59e0b' : (qSt === 'GRADED' ? '#10b981' : 'var(--border-subtle)');
-      return `<div style="background:var(--bg-surface-solid);border:2px solid ${borderCol};border-radius:14px;overflow:hidden;display:flex;flex-direction:column;">` +
-        `<img src="${im.dataUrl}" alt="${escapeHtml(im.name)}" onclick="openCuratorLightbox('${escapeHtml(sub.refId)}', 0, '${escapeHtml(im.id || '')}')" style="width:100%;height:190px;object-fit:cover;cursor:zoom-in;display:block;">` +
-        `<div style="padding:0.75rem;display:flex;flex-direction:column;gap:0.35rem;">` +
-          `<div style="font-weight:700;font-size:0.85rem;color:var(--text-primary);">${escapeHtml(sub.artistName || 'Artist')}</div>` +
-          `<div style="font-size:0.72rem;color:var(--text-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escapeHtml(im.name)}</div>` +
-          `<div style="display:flex;gap:0.3rem;margin-top:0.25rem;">` +
-            `<button type="button" onclick="setCuratorSubView('cards'); setTimeout(() => toggleExpandCuratorCard('${escapeHtml(sub.refId)}'), 80);" class="btn-secondary" style="flex:1;padding:0.32rem;font-size:0.68rem;font-weight:700;border-radius:6px;">OPEN &amp; GRADE &rarr;</button>` +
-          `</div>` +
-        `</div>` +
-      `</div>`;
-    }).join('') + `</div>`;
+  wall.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;margin-bottom:0.85rem;padding:0.2rem 0.1rem;font-size:0.75rem;color:var(--text-muted);">
+      <span><strong>Blind Curation Mode</strong> &mdash; Applicant identities hidden. Click any artwork to inspect and evaluate the applicant&rsquo;s full dossier.</span>
+      <span>${cards.length} artworks displayed</span>
+    </div>
+    <div class="cur-blind-gallery-grid">` +
+    cards.map(({ sub, im }) =>
+      `<div class="cur-blind-tile" onclick="openApplicationFromGallery('${escapeHtml(sub.refId)}')" title="Open applicant dossier">` +
+        `<img src="${im.dataUrl}" alt="Submitted artwork">` +
+        `<div class="cur-blind-tile-hint">Open Application &rarr;</div>` +
+      `</div>`
+    ).join('') + `</div>`;
+}
+
+function openApplicationFromGallery(refId, keepScroll) {
+  const sub = (curatorSubmissions || []).find(s => s.refId === refId);
+  if (!sub) return;
+  const wall = document.getElementById('curatorGalleryWall');
+  const focusApp = document.getElementById('curatorGalleryFocusApp');
+  if (!wall || !focusApp) return;
+
+  if (!keepScroll && !window._galleryFocusedRefId) {
+    window._gallerySavedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+  }
+  window._galleryFocusedRefId = refId;
+  wall.style.display = 'none';
+  focusApp.style.display = 'block';
+  focusApp.innerHTML = '';
+
+  const bar = document.createElement('div');
+  bar.className = 'cur-gallery-back-bar';
+  bar.innerHTML = `
+    <button type="button" onclick="backToCuratorGallery()" class="btn-secondary" style="display:inline-flex;align-items:center;gap:0.45rem;padding:0.45rem 0.9rem;border-radius:9px;font-size:0.74rem;font-weight:700;">
+      &larr; Back to Blind Gallery
+    </button>
+    <span style="font-size:0.74rem;color:var(--text-muted);">Viewing application opened from Blind Gallery</span>
+  `;
+  focusApp.appendChild(bar);
+
+  const emailKey = (sub.email || '').trim().toLowerCase();
+  const groupKey = (emailKey && emailKey.includes('@')) ? emailKey : ('ref:' + sub.refId);
+  const apps = (curatorSubmissions || []).filter(s => {
+    const k = (s.email || '').trim().toLowerCase();
+    return ((k && k.includes('@')) ? k : ('ref:' + s.refId)) === groupKey;
+  });
+  const card = buildCuratorCardNode(groupKey, apps.length ? apps : [sub], sub);
+  focusApp.appendChild(card);
+
+  const panel = card.querySelector('#expandedPanel_' + CSS.escape(refId));
+  const expandBtn = card.querySelector('#expandBtn_' + CSS.escape(refId));
+  if (panel) {
+    panel.style.display = 'block';
+    if (expandBtn) expandBtn.innerHTML = 'Collapse Dossier &uarr;';
+    const targetId = 'inlineFiles_' + refId;
+    const targetEl = card.querySelector('#' + CSS.escape(targetId));
+    if (targetEl && !targetEl.dataset.loaded) {
+      targetEl.textContent = 'Loading uploaded artworks, voice notes & files...';
+      targetEl.dataset.loaded = 'true';
+      loadCuratorDriveFiles(sub.driveFolderLink, refId, targetId);
+    }
+  }
+  if (!keepScroll) {
+    window.scrollTo({ top: Math.max(0, focusApp.offsetTop - 24), behavior: 'smooth' });
+  }
+}
+
+function backToCuratorGallery() {
+  const savedY = Number(window._gallerySavedScrollY || 0);
+  window._galleryFocusedRefId = null;
+  const wall = document.getElementById('curatorGalleryWall');
+  const focusApp = document.getElementById('curatorGalleryFocusApp');
+  if (focusApp) {
+    focusApp.style.display = 'none';
+    focusApp.innerHTML = '';
+  }
+  if (wall) {
+    wall.style.display = 'block';
+    const list = window._lastFilteredCuratorList || curatorSubmissions;
+    if (!wall.querySelector('.cur-blind-tile')) {
+      renderCuratorGalleryWall(list);
+    }
+  }
+  requestAnimationFrame(() => {
+    window.scrollTo({ top: savedY, behavior: 'auto' });
+  });
 }
 
 function renderCuratorJudgeQueue(list) {
@@ -11531,7 +12059,7 @@ function renderCuratorJudgeQueue(list) {
   const qSt = getSubmissionQueueState(sub);
 
   box.innerHTML = `
-    <div class="form-card" style="border-radius:18px;padding:1.6rem;border:2px solid ${qSt === 'TBD' ? '#f59e0b' : (qSt === 'GRADED' ? '#10b981' : 'var(--border-strong)')};">
+    <div class="form-card" style="border-radius:18px;padding:1.6rem;border:2px solid ${qSt === 'TBD' ? '#f59e0b' : (qSt === 'GRADED' ? '#8c857d' : 'var(--border-strong)')};">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;border-bottom:1px solid var(--border-subtle);padding-bottom:1rem;margin-bottom:1.1rem;">
         <div>
           <span style="font-size:0.7rem;font-weight:700;letter-spacing:0.1em;color:var(--accent-red);text-transform:uppercase;">JUDGE QUEUE &bull; ARTIST ${judgeQueueIndex + 1} OF ${list.length}</span>
@@ -12223,7 +12751,7 @@ activeCuratorAuth = { email: '', phone: '', role: 'subordinate', realRole: 'subo
 isOtpVerified = false;
 verifiedOtpEmail = '';
 assignedCuratorProfile = null;
-try { localStorage.removeItem('rivani_curator_session'); } catch (e) {}
+clearStickyMainCuratorSession();
 const switchBtn = document.getElementById('curatorPortalSwitchBtn');
 if (switchBtn) switchBtn.style.display = 'none';
 if (supabaseClient) {
@@ -13347,6 +13875,11 @@ function renderCuratorHeatmap() {
     }
   }
 }
+window.addEventListener('DOMContentLoaded', () => {
+  setTimeout(() => {
+    tryRestoreStickyMainCuratorSession();
+  }, 150);
+});
 </script>
 <div id="google_translate_element" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;"></div>
 <script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
