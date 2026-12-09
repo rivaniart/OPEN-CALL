@@ -5543,7 +5543,7 @@
 
           <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 1.25rem;">
             <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem;">
-              <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.75rem;">Funnel &amp; Exit Drop-Offs</div>
+              <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.75rem;">Drop-Off Funnel (Where Artists Left)</div>
               <div id="analyticsFunnelBox" style="font-size: 0.8rem; color: var(--text-secondary);">Click REFRESH REPORT to load funnel metrics.</div>
             </div>
             <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem;">
@@ -5558,34 +5558,75 @@
               <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.75rem;">Most Refused / Skipped Fields</div>
               <div id="analyticsRefusedBox" style="font-size: 0.8rem; color: var(--text-secondary);">No refused-field data loaded yet.</div>
             </div>
-            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem;">
-              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem;">
-                <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary);">Click Heatmap</span>
-                <select id="heatmapStepFilter" onchange="renderCuratorHeatmap()" style="padding: 0.2rem 0.45rem; font-size: 0.72rem; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface-solid); color: var(--text-primary);">
-                  <option value="ALL">All Views</option>
-                  <option value="gate">Landing Gate</option>
-                  <option value="step0">Step 0</option>
-                  <option value="step1">Step 1</option>
-                  <option value="step2">Step 2</option>
-                  <option value="step3">Step 3</option>
-                </select>
+            <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem; grid-column: 1 / -1;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.65rem;">
+                <span style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary);">Click Heatmap by Entered Email &amp; Stage</span>
+                <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+                  <select id="heatmapEmailFilter" onchange="renderCuratorHeatmap()" style="padding: 0.28rem 0.55rem; font-size: 0.74rem; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface-solid); color: var(--text-primary); max-width: 280px;">
+                    <option value="ALL">All Visitors Combined</option>
+                  </select>
+                  <select id="heatmapStepFilter" onchange="renderCuratorHeatmap()" style="padding: 0.28rem 0.55rem; font-size: 0.74rem; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface-solid); color: var(--text-primary);">
+                    <option value="ALL">All Views</option>
+                    <option value="gate_view">Landing Gate</option>
+                    <option value="gate_entered">Email Entered</option>
+                    <option value="otp_sent">OTP Pop-Up Sent</option>
+                    <option value="otp_verified">After OTP Verified</option>
+                    <option value="step0">Step 0 Overview</option>
+                    <option value="step1">Step 1 Profile</option>
+                    <option value="step2">Step 2 Portfolio</option>
+                    <option value="step3">Step 3 Review</option>
+                  </select>
+                </div>
               </div>
-              <canvas id="curatorHeatmapCanvas" width="320" height="190" style="width: 100%; height: 170px; border-radius: 8px; background: #141418; border: 1px solid var(--border-subtle); display: block;"></canvas>
-              <div id="heatmapMetaNote" style="font-size: 0.7rem; color: var(--text-muted); margin-top: 0.4rem;">Normalized viewport click density</div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0.9rem; align-items: start;">
+                <div>
+                  <canvas id="curatorHeatmapCanvas" width="480" height="260" style="width: 100%; height: 220px; border-radius: 10px; background: #141418; border: 1px solid var(--border-subtle); display: block;"></canvas>
+                  <div id="heatmapMetaNote" style="font-size: 0.72rem; color: var(--text-muted); margin-top: 0.4rem;">Normalized viewport click density &amp; sequence trail</div>
+                </div>
+                <div id="heatmapEmailDetails" style="background: var(--bg-surface-solid); border: 1px solid var(--border-subtle); border-radius: 10px; padding: 0.75rem; font-size: 0.76rem; color: var(--text-secondary); max-height: 245px; overflow-y: auto;">
+                  Select any entered Email ID above (or click &ldquo;View Heatmap&rdquo; on a visitor row below) to inspect their exact clicks and where they left.
+                </div>
+              </div>
             </div>
           </div>
 
           <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1rem; overflow-x: auto;">
-            <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary); margin-bottom: 0.65rem;">Recent Visitors &amp; Logins (IP, City/Region/ISP, Language, Step Timings &amp; Exit Point)</div>
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.55rem; margin-bottom: 0.75rem;">
+              <div style="font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-primary);">Visitors, Drop-Off Stages &amp; Individual Heatmaps</div>
+              <div style="display: flex; gap: 0.45rem; flex-wrap: wrap; align-items: center;">
+                <input type="text" id="analyticsSearchInput" oninput="renderCuratorAnalyticsVisitorsTable()" placeholder="Search email, IP or city..." style="padding: 0.3rem 0.55rem; font-size: 0.74rem; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface-solid); color: var(--text-primary); width: 175px;">
+                <select id="analyticsStageFilter" onchange="renderCuratorAnalyticsVisitorsTable()" style="padding: 0.3rem 0.5rem; font-size: 0.74rem; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface-solid); color: var(--text-primary);">
+                  <option value="ALL">All Drop-Off Stages</option>
+                  <option value="left_landing_gate">Left at Landing Gate</option>
+                  <option value="left_gate_email_entered">Left after Email Input</option>
+                  <option value="left_before_otp_verify">Left at OTP (Unverified)</option>
+                  <option value="left_after_otp_verified">Left Right After OTP</option>
+                  <option value="left_step0">Left at Step 0</option>
+                  <option value="left_step1">Left at Step 1 (Profile)</option>
+                  <option value="left_step2">Left at Step 2 (Uploads)</option>
+                  <option value="left_step3">Left at Step 3 (Review)</option>
+                  <option value="submitted">Submitted</option>
+                </select>
+                <select id="analyticsSortSelect" onchange="renderCuratorAnalyticsVisitorsTable(); renderCuratorHeatmap();" style="padding: 0.3rem 0.5rem; font-size: 0.74rem; border-radius: 6px; border: 1px solid var(--border-subtle); background: var(--bg-surface-solid); color: var(--text-primary);">
+                  <option value="newest">Sort: Newest Activity</option>
+                  <option value="email_asc">Sort: Email ID (A &rarr; Z)</option>
+                  <option value="email_desc">Sort: Email ID (Z &rarr; A)</option>
+                  <option value="stage_desc">Sort: Furthest Stage</option>
+                  <option value="stage_asc">Sort: Earliest Drop-Off</option>
+                  <option value="clicks_desc">Sort: Most Heatmap Clicks</option>
+                  <option value="duration_desc">Sort: Longest Time</option>
+                </select>
+              </div>
+            </div>
             <table style="width: 100%; border-collapse: collapse; font-size: 0.76rem; text-align: left;">
               <thead>
                 <tr style="border-bottom: 1px solid var(--border-subtle); color: var(--text-muted); text-transform: uppercase; font-size: 0.68rem;">
-                  <th style="padding: 0.45rem;">Last Seen</th>
-                  <th style="padding: 0.45rem;">Artist / Login</th>
-                  <th style="padding: 0.45rem;">IP &amp; Full Location / ISP</th>
+                  <th style="padding: 0.45rem; cursor: pointer;" onclick="setAnalyticsSort('newest')">Last Seen &#8597;</th>
+                  <th style="padding: 0.45rem; cursor: pointer;" onclick="setAnalyticsSort('email_asc')">Entered Email / Phone &#8597;</th>
+                  <th style="padding: 0.45rem;">IP &amp; Location / ISP</th>
                   <th style="padding: 0.45rem;">Device / Lang / UTM</th>
-                  <th style="padding: 0.45rem;">Max Step, OTP &amp; Blockers</th>
-                  <th style="padding: 0.45rem;">Time / Scroll</th>
+                  <th style="padding: 0.45rem; cursor: pointer;" onclick="setAnalyticsSort('stage_desc')">Where They Left &amp; Blockers &#8597;</th>
+                  <th style="padding: 0.45rem; cursor: pointer;" onclick="setAnalyticsSort('clicks_desc')">Time &amp; Heatmap &#8597;</th>
                 </tr>
               </thead>
               <tbody id="analyticsVisitorsTbody">
@@ -6231,7 +6272,7 @@
         <p style="margin-bottom: 1rem;">23. Under India's Digital Personal Data Protection Act, 2023 (DPDPA 2023) and applicable international privacy principles, we distinguish between strictly necessary processing and optional analytics:</p>
         <ul style="padding-left: 1.25rem; margin-bottom: 1rem; display: flex; flex-direction: column; gap: 0.4rem; list-style-type: lower-alpha;">
           <li><strong>Essential storage &amp; submission security:</strong> we use <code>localStorage</code>/<code>sessionStorage</code> strictly to retain your draft progress, shortlist, OTP session state, and display language, and we record your IP address on OTP/application submission to prevent automated abuse and duplicate submissions.</li>
-          <li><strong>Optional visitor analytics (opt-in):</strong> only if you click &ldquo;Accept All&rdquo; on our consent banner do we enable approximate IP geolocation (via third-party IP lookup providers), step-drop-off funnel metrics, skipped-field telemetry, language/device metrics, UTM attribution, and viewport click heatmaps (plus Google Analytics / Meta Pixel where enabled). Clicking &ldquo;Essential Only&rdquo; disables optional analytics and heatmaps.</li>
+          <li><strong>Optional third-party / UX analytics (opt-out available):</strong> we use first-party portal diagnostics (step-drop-off funnel metrics, OTP verification drop-offs, skipped-field IDs, language/device metrics, UTM attribution, approximate city/region/country &amp; ISP, and viewport click heatmaps) to troubleshoot submission blockers, alongside Google Analytics / Meta Pixel where accepted. Clicking &ldquo;Essential Only&rdquo; disables UX diagnostics, heatmaps, and optional analytics.</li>
           <li><strong>Managing choices:</strong> you can control or clear browser storage and cookies anytime through your browser settings; clearing essential storage may reset saved drafts or language preferences.</li>
         </ul>
 
@@ -8198,6 +8239,7 @@ if (targetStepEl) {
 targetStepEl.classList.add('active');
 targetStepEl.style.display = 'block';
 }
+if (typeof window._flushVisitorAnalytics === 'function') setTimeout(() => window._flushVisitorAnalytics(), 120);
 document.querySelectorAll('.step-item').forEach(item => {
 const itemStep = parseInt(item.getAttribute('data-step'));
 item.classList.remove('active', 'completed');
@@ -12054,11 +12096,11 @@ updateLangSwitcherUI(initialLangCode);
   window._hasAnalyticsConsent = () => {
     try {
       const raw = localStorage.getItem('rivani_dpdpa_consent');
-      if (!raw) return false;
+      if (!raw) return true; // First-party portal drop-off diagnostics active until visitor opts out via "Essential Only"
       const parsed = JSON.parse(raw);
-      return !!(parsed && parsed.analytics === true);
+      return !(parsed && parsed.analytics === false);
     } catch (e) {
-      return false;
+      return true;
     }
   };
   acceptBtn.addEventListener('click', () => saveConsent('all'));
@@ -12118,8 +12160,8 @@ updateLangSwitcherUI(initialLangCode);
     utmTerm: urlParams.get('utm_term') || '',
     clickSource: urlParams.get('fbclid') ? 'fbclid' : (urlParams.get('gclid') ? 'gclid' : ''),
     visitCount: visitCount,
-    currentStep: 'gate',
-    maxStepReached: 'gate',
+    currentStep: 'gate_view',
+    maxStepReached: 'gate_view',
     furthestField: '',
     refusedFields: new Set(),
     heatmapPoints: [],
@@ -12127,7 +12169,7 @@ updateLangSwitcherUI(initialLangCode);
     exitStatus: 'active',
     otpState: 'none',
     uploadMode: 'none',
-    stepDurations: { gate: 0, step0: 0, step1: 0, step2: 0, step3: 0 },
+    stepDurations: { gate: 0, otp: 0, step0: 0, step1: 0, step2: 0, step3: 0 },
     lastErrors: []
   };
 
@@ -12139,8 +12181,21 @@ updateLangSwitcherUI(initialLangCode);
   });
 
   window._trackAnalyticsOtp = (evState) => {
-    if (evState === 'verified') state.otpState = 'verified';
-    else if (evState === 'requested' && state.otpState !== 'verified') state.otpState = 'requested';
+    if (evState === 'verified') {
+      state.otpState = 'verified';
+      state.currentStep = 'otp_verified';
+      if ((stepRank['otp_verified'] || 0) > (stepRank[state.maxStepReached] || 0)) {
+        state.maxStepReached = 'otp_verified';
+      }
+      flushAnalytics(false);
+    } else if (evState === 'requested' && state.otpState !== 'verified') {
+      state.otpState = 'requested';
+      state.currentStep = 'otp_sent';
+      if ((stepRank['otp_sent'] || 0) > (stepRank[state.maxStepReached] || 0)) {
+        state.maxStepReached = 'otp_sent';
+      }
+      flushAnalytics(false);
+    }
   };
 
   window._trackAnalyticsToast = (msg) => {
@@ -12153,12 +12208,30 @@ updateLangSwitcherUI(initialLangCode);
     }
   };
 
-  const stepRank = { gate: 0, step0: 1, step1: 2, step2: 3, step3: 4, submitted: 5 };
+  const stepRank = {
+    gate: 0, gate_view: 0,
+    gate_entered: 1,
+    otp_sent: 2,
+    otp_verified: 3,
+    step0: 4,
+    step1: 5, step1_profile: 5,
+    step2: 6, step2_portfolio: 6,
+    step3: 7, step3_review: 7,
+    submitted: 8
+  };
   function detectCurrentStep() {
     const ss = document.getElementById('successScreen');
     if (ss && ss.style.display && ss.style.display !== 'none') return 'submitted';
     const lg = document.getElementById('landingGate');
-    if (lg && !lg.classList.contains('hidden')) return 'gate';
+    if (lg && !lg.classList.contains('hidden')) {
+      const otpOv = document.getElementById('landingOtpOverlay');
+      if (otpOv && otpOv.classList.contains('visible')) return 'otp_sent';
+      if (state.otpState === 'verified') return 'otp_verified';
+      if (state.otpState === 'requested') return 'otp_sent';
+      const ge = (document.getElementById('gateEmail')?.value || '').trim();
+      const gp = (document.getElementById('gatePhone')?.value || '').trim();
+      return (ge || gp) ? 'gate_entered' : 'gate_view';
+    }
     const active = document.querySelector('.form-step.active');
     return active ? active.id : 'step0';
   }
@@ -12249,8 +12322,9 @@ updateLangSwitcherUI(initialLangCode);
     const dt = Math.max(0, Math.round((now - _lastTickMs) / 1000));
     _lastTickMs = now;
     const s = detectCurrentStep();
-    if (dt > 0 && state.stepDurations[s] !== undefined) {
-      state.stepDurations[s] += Math.min(dt, 60);
+    const bucket = (s === 'gate_view' || s === 'gate_entered') ? 'gate' : ((s === 'otp_sent' || s === 'otp_verified') ? 'otp' : s);
+    if (dt > 0 && state.stepDurations[bucket] !== undefined) {
+      state.stepDurations[bucket] += Math.min(dt, 60);
     }
   }
 
@@ -12273,6 +12347,20 @@ updateLangSwitcherUI(initialLangCode);
     }
   });
 
+  function describeClickTarget(el) {
+    if (!el || !el.tagName) return '';
+    const act = el.closest ? (el.closest('button, a, input, textarea, select, label') || el) : el;
+    const tag = (act.tagName || '').toLowerCase();
+    const idPart = act.id ? ('#' + act.id) : '';
+    let lbl = '';
+    if (tag === 'button' || tag === 'a' || tag === 'label') {
+      lbl = (act.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 28);
+    } else if (tag === 'input' || tag === 'textarea' || tag === 'select') {
+      lbl = (act.placeholder || act.name || act.type || '').slice(0, 28);
+    }
+    return (tag + idPart + (lbl ? (' "' + lbl + '"') : '')).slice(0, 54);
+  }
+
   let _clickFlushTimer = null;
   document.addEventListener('click', (e) => {
     if (!_analyticsStarted && !(typeof window._hasAnalyticsConsent === 'function' && window._hasAnalyticsConsent())) return;
@@ -12281,11 +12369,13 @@ updateLangSwitcherUI(initialLangCode);
     if (state.heatmapPoints.length < 80) {
       const xPct = Math.round((e.clientX / Math.max(window.innerWidth, 1)) * 100);
       const yPct = Math.round((e.clientY / Math.max(window.innerHeight, 1)) * 100);
-      state.heatmapPoints.push({ x: xPct, y: yPct, step: state.currentStep });
+      state.heatmapPoints.push({ x: xPct, y: yPct, step: state.currentStep, target: describeClickTarget(e.target) });
       clearTimeout(_clickFlushTimer);
-      _clickFlushTimer = setTimeout(() => flushAnalytics(false), 3000);
+      _clickFlushTimer = setTimeout(() => flushAnalytics(false), 2500);
     }
   });
+  const _geEl = document.getElementById('gateEmail');
+  if (_geEl) _geEl.addEventListener('blur', () => { if (_geEl.value.trim()) flushAnalytics(false); });
 
   window.addEventListener('scroll', () => {
     if (!_analyticsStarted) return;
@@ -12425,14 +12515,18 @@ updateLangSwitcherUI(initialLangCode);
 })();
 
 function buildSummaryFromSupabaseRows(rows) {
-  const stepOrder = { gate: 0, step0: 1, step1: 2, step2: 3, step3: 4, submitted: 5 };
+  const stepOrder = {
+    gate: 0, gate_view: 0, gate_entered: 1, otp_sent: 2, otp_verified: 3,
+    step0: 4, step1: 5, step1_profile: 5, step2: 6, step2_portfolio: 6, step3: 7, step3_review: 7, submitted: 8
+  };
   const total = rows.length;
   let gatePassed = 0, submitted = 0, sumDur = 0, sumScroll = 0;
-  const funnel = { gate: 0, step0: 0, step1: 0, step2: 0, step3: 0, submitted: 0 };
-  const exits = {}, refusedFields = {}, countries = {}, cities = {}, devices = {}, allHeatmap = [], recentSessions = [];
+  const funnel = { gate: 0, email_entered: 0, otp_sent: 0, otp_verified: 0, step0: 0, step1: 0, step2: 0, step3: 0, submitted: 0 };
+  const exits = {}, dropOffStages = {}, refusedFields = {}, countries = {}, cities = {}, devices = {}, allHeatmap = [], recentSessions = [];
 
-  rows.forEach(r => {
-    const email = (r.email || '').trim();
+  rows.forEach((r, idx) => {
+    const sidVal = r.session_id || ('SB-' + idx);
+    const email = (r.email || '').trim().toLowerCase();
     const maxStep = r.max_step_reached || 'gate';
     const curStep = r.current_step || 'gate';
     const exitStat = r.exit_status || 'active';
@@ -12446,16 +12540,23 @@ function buildSummaryFromSupabaseRows(rows) {
     if (maxStep === 'submitted' || exitStat === 'submitted') submitted++;
     sumDur += dur;
     sumScroll += scr;
-    const rank = stepOrder[maxStep] !== undefined ? stepOrder[maxStep] : 0;
+    let rank = stepOrder[maxStep] !== undefined ? stepOrder[maxStep] : 0;
+    if (email && rank < 1) rank = 1;
     funnel.gate++;
-    if (rank >= 1) funnel.step0++;
-    if (rank >= 2) funnel.step1++;
-    if (rank >= 3) funnel.step2++;
-    if (rank >= 4) funnel.step3++;
-    if (rank >= 5) funnel.submitted++;
+    if (rank >= 1) funnel.email_entered++;
+    if (rank >= 2) funnel.otp_sent++;
+    if (rank >= 3) funnel.otp_verified++;
+    if (rank >= 4) funnel.step0++;
+    if (rank >= 5) funnel.step1++;
+    if (rank >= 6) funnel.step2++;
+    if (rank >= 7) funnel.step3++;
+    if (rank >= 8) funnel.submitted++;
     if (maxStep !== 'submitted' && exitStat !== 'submitted') {
       exits[curStep] = (exits[curStep] || 0) + 1;
     }
+    const dropStage = (maxStep === 'submitted' || exitStat === 'submitted') ? 'submitted'
+      : (rank >= 7 ? 'left_step3' : (rank >= 6 ? 'left_step2' : (rank >= 5 ? 'left_step1' : (rank >= 4 ? 'left_step0' : (rank === 3 ? 'left_after_otp_verified' : (rank === 2 ? 'left_before_otp_verify' : (rank === 1 ? 'left_gate_email_entered' : 'left_landing_gate')))))));
+    dropOffStages[dropStage] = (dropOffStages[dropStage] || 0) + 1;
     countries[country] = (countries[country] || 0) + 1;
     if (city) {
       const cityKey = city + (country && country !== 'Unknown' ? ', ' + country : '');
@@ -12465,10 +12566,10 @@ function buildSummaryFromSupabaseRows(rows) {
     if (Array.isArray(r.refused_fields)) {
       r.refused_fields.forEach(f => { if (f) refusedFields[f] = (refusedFields[f] || 0) + 1; });
     }
-    if (Array.isArray(r.click_heatmap) && allHeatmap.length < 400) {
-      r.click_heatmap.forEach(pt => { if (allHeatmap.length < 400) allHeatmap.push(pt); });
-    }
+    const rowPts = Array.isArray(r.click_heatmap) ? r.click_heatmap.map(pt => ({ ...pt, email: email || '', sessionId: sidVal })) : [];
+    rowPts.forEach(pt => { if (allHeatmap.length < 1000) allHeatmap.push(pt); });
     recentSessions.push({
+      sessionId: sidVal,
       lastSeen: r.updated_at ? new Date(r.updated_at).toLocaleString() : '',
       email: email,
       phone: r.phone || '',
@@ -12481,10 +12582,15 @@ function buildSummaryFromSupabaseRows(rows) {
       device: dev + (r.browser ? ' (' + r.browser + ')' : ''),
       referrer: r.referrer || 'Direct',
       utm: r.utm_source || '',
+      currentStep: curStep,
       maxStep: maxStep,
+      maxRank: rank,
+      dropOffStage: dropStage,
       furthestField: r.furthest_field || '',
       scrollDepth: scr,
-      durationSeconds: dur
+      durationSeconds: dur,
+      clickCount: rowPts.length,
+      heatmapPoints: rowPts
     });
   });
 
@@ -12494,9 +12600,9 @@ function buildSummaryFromSupabaseRows(rows) {
     submittedCount: submitted,
     avgDuration: total ? Math.round(sumDur / total) : 0,
     avgScroll: total ? Math.round(sumScroll / total) : 0,
-    funnel, exits, refusedFields, countries, cities, devices,
+    funnel, exits, dropOffStages, refusedFields, countries, cities, devices,
     heatmapPoints: allHeatmap,
-    recentSessions: recentSessions.slice(0, 80)
+    recentSessions: recentSessions.slice(0, 150)
   };
 }
 
@@ -12543,6 +12649,107 @@ async function loadCuratorAnalyticsReport() {
   }
 }
 
+const ANALYTICS_DROP_LABELS = {
+  left_landing_gate: { label: 'Left at Landing Gate', color: '#6b7280', bg: 'rgba(107,114,128,0.14)' },
+  left_gate_email_entered: { label: 'Left After Email Input', color: '#b45309', bg: 'rgba(245,158,11,0.16)' },
+  left_before_otp_verify: { label: 'Left at OTP (Unverified)', color: '#b91c1c', bg: 'rgba(220,38,38,0.14)' },
+  left_after_otp_verified: { label: 'Left Right After OTP', color: '#d97706', bg: 'rgba(245,158,11,0.18)' },
+  left_step0: { label: 'Left at Step 0 Overview', color: '#7c3aed', bg: 'rgba(124,58,237,0.14)' },
+  left_step1: { label: 'Left at Step 1 (Profile)', color: '#be123c', bg: 'rgba(190,18,60,0.14)' },
+  left_step2: { label: 'Left at Step 2 (Uploads)', color: '#9f1239', bg: 'rgba(163,22,33,0.15)' },
+  left_step3: { label: 'Left at Step 3 (Review)', color: '#1d4ed8', bg: 'rgba(37,99,235,0.14)' },
+  submitted: { label: 'Submitted Application', color: '#047857', bg: 'rgba(16,185,129,0.16)' }
+};
+
+function getDropStageMeta(stageKey) {
+  return ANALYTICS_DROP_LABELS[stageKey] || { label: String(stageKey || 'Unknown'), color: '#6b7280', bg: 'rgba(107,114,128,0.12)' };
+}
+
+function getSortedAnalyticsSessions() {
+  const raw = (_cachedAnalyticsSummary && Array.isArray(_cachedAnalyticsSummary.recentSessions)) ? [..._cachedAnalyticsSummary.recentSessions] : [];
+  const sortMode = document.getElementById('analyticsSortSelect')?.value || 'newest';
+  raw.sort((a, b) => {
+    if (sortMode === 'email_asc') return (a.email || 'zzz').localeCompare(b.email || 'zzz');
+    if (sortMode === 'email_desc') return (b.email || '').localeCompare(a.email || '');
+    if (sortMode === 'stage_desc') return (Number(b.maxRank || 0) - Number(a.maxRank || 0)) || (Number(b.durationSeconds || 0) - Number(a.durationSeconds || 0));
+    if (sortMode === 'stage_asc') return (Number(a.maxRank || 0) - Number(b.maxRank || 0));
+    if (sortMode === 'clicks_desc') return (Number(b.clickCount || 0) - Number(a.clickCount || 0));
+    if (sortMode === 'duration_desc') return (Number(b.durationSeconds || 0) - Number(a.durationSeconds || 0));
+    return String(b.lastSeen || '').localeCompare(String(a.lastSeen || ''));
+  });
+  return raw;
+}
+
+function setAnalyticsSort(sortKey) {
+  const sel = document.getElementById('analyticsSortSelect');
+  if (!sel) return;
+  if (sortKey === 'email_asc' && sel.value === 'email_asc') sel.value = 'email_desc';
+  else if (sortKey === 'stage_desc' && sel.value === 'stage_desc') sel.value = 'stage_asc';
+  else sel.value = sortKey;
+  renderCuratorAnalyticsVisitorsTable();
+  renderCuratorHeatmap();
+}
+
+function selectVisitorHeatmap(sessionId) {
+  const sel = document.getElementById('heatmapEmailFilter');
+  const stepSel = document.getElementById('heatmapStepFilter');
+  if (stepSel) stepSel.value = 'ALL';
+  if (sel) {
+    sel.value = sessionId;
+    renderCuratorHeatmap();
+    sel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+}
+
+function renderCuratorAnalyticsVisitorsTable() {
+  const tbody = document.getElementById('analyticsVisitorsTbody');
+  if (!tbody || !_cachedAnalyticsSummary) return;
+  const q = (document.getElementById('analyticsSearchInput')?.value || '').trim().toLowerCase();
+  const stageFilter = document.getElementById('analyticsStageFilter')?.value || 'ALL';
+  let rows = getSortedAnalyticsSessions().filter(r => {
+    if (stageFilter !== 'ALL' && (r.dropOffStage || '') !== stageFilter) return false;
+    if (q) {
+      const hay = [r.email, r.phone, r.ip, r.city, r.region, r.country, r.isp, r.furthestField].join(' ').toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  tbody.innerHTML = rows.length ? rows.map(r => {
+    const locParts = [r.city, r.region, r.country].filter(Boolean).join(', ') || 'Unknown';
+    const stepTimeTxt = r.stepDurations
+      ? ['gate', 'otp', 'step0', 'step1', 'step2', 'step3'].filter(k => (r.stepDurations[k] || 0) > 0).map(k => `${k}:${r.stepDurations[k]}s`).join(' ')
+      : '';
+    const errTxt = (r.lastErrors && r.lastErrors.length) ? r.lastErrors[r.lastErrors.length - 1] : '';
+    const stMeta = getDropStageMeta(r.dropOffStage);
+    const clkCnt = Number(r.clickCount || (r.heatmapPoints ? r.heatmapPoints.length : 0));
+    return `
+    <tr style="border-bottom:1px solid var(--border-subtle);">
+      <td style="padding:0.45rem;white-space:nowrap;">${escapeHtml(r.lastSeen)}${r.visitCount > 1 ? `<div style="color:var(--text-muted);font-size:0.68rem;">Visit #${r.visitCount}</div>` : ''}</td>
+      <td style="padding:0.45rem;"><strong>${escapeHtml(r.email || 'Anonymous (No Email Entered)')}</strong><div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(r.phone || '')}</div></td>
+      <td style="padding:0.45rem;">
+        <div>${escapeHtml(r.ip || '—')}${r.timezoneMismatch ? ` <span title="Browser TZ differs from IP TZ" style="color:#b45309;font-weight:700;font-size:0.66rem;">(TZ/VPN)</span>` : ''}</div>
+        <div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(locParts)}</div>
+        ${r.isp ? `<div style="color:var(--text-muted);font-size:0.66rem;">${escapeHtml(r.isp)}</div>` : ''}
+      </td>
+      <td style="padding:0.45rem;">
+        <div>${escapeHtml(r.device || '')}${r.language ? ` &middot; ${escapeHtml(r.language)}` : ''}${r.connectionType ? ` (${escapeHtml(r.connectionType)})` : ''}</div>
+        <div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(r.utm || r.referrer || 'Direct')}</div>
+      </td>
+      <td style="padding:0.45rem;">
+        <div><span style="display:inline-block;padding:2px 8px;border-radius:999px;font-size:0.68rem;font-weight:700;background:${stMeta.bg};color:${stMeta.color};">${escapeHtml(stMeta.label)}</span></div>
+        <div style="color:var(--text-muted);font-size:0.69rem;margin-top:2px;">Field: ${escapeHtml(r.furthestField || '—')}${r.otpState && r.otpState !== 'none' ? ` &middot; OTP:${escapeHtml(r.otpState)}` : ''}${r.uploadMode && r.uploadMode !== 'none' ? ` &middot; ${escapeHtml(r.uploadMode)}` : ''}</div>
+        ${errTxt ? `<div style="color:var(--accent-red);font-size:0.67rem;margin-top:2px;">&#9888; ${escapeHtml(errTxt)}</div>` : ''}
+      </td>
+      <td style="padding:0.45rem;white-space:nowrap;">
+        <div>${r.durationSeconds}s / ${r.scrollDepth}%</div>
+        ${stepTimeTxt ? `<div style="color:var(--text-muted);font-size:0.65rem;margin-bottom:3px;">${escapeHtml(stepTimeTxt)}</div>` : ''}
+        <button type="button" onclick="selectVisitorHeatmap('${escapeHtml(r.sessionId || '')}')" style="margin-top:3px;padding:2px 8px;font-size:0.66rem;font-weight:700;border-radius:999px;border:1px solid var(--border-strong);background:var(--bg-surface-solid);color:var(--text-primary);cursor:pointer;">View Heatmap (${clkCnt})</button>
+      </td>
+    </tr>`;
+  }).join('') : '<tr><td colspan="6" style="padding:0.75rem;color:var(--text-muted);">No matching visitor sessions found.</td></tr>';
+}
+
 function renderCuratorAnalyticsReport(s) {
   const setTxt = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   setTxt('kpiVisitors', s.totalVisitors || 0);
@@ -12559,21 +12766,25 @@ function renderCuratorAnalyticsReport(s) {
   const funnelEl = document.getElementById('analyticsFunnelBox');
   if (funnelEl) {
     const f = s.funnel || {};
+    const d = s.dropOffStages || {};
     const total = Math.max(s.totalVisitors || 1, 1);
     const steps = [
-      ['Landing Gate', f.gate || 0, s.exits?.gate || 0],
-      ['Step 0 (Overview)', f.step0 || 0, s.exits?.step0 || 0],
-      ['Step 1 (Profile)', f.step1 || 0, s.exits?.step1 || 0],
-      ['Step 2 (Portfolio)', f.step2 || 0, s.exits?.step2 || 0],
-      ['Step 3 (Review)', f.step3 || 0, s.exits?.step3 || 0],
+      ['Landing Gate', f.gate || 0, d.left_landing_gate || 0],
+      ['Email Entered at Gate', f.email_entered || 0, d.left_gate_email_entered || 0],
+      ['OTP Sent (Popup Open)', f.otp_sent || 0, d.left_before_otp_verify || 0],
+      ['OTP Verified', f.otp_verified || 0, d.left_after_otp_verified || 0],
+      ['Step 0 (Overview)', f.step0 || 0, d.left_step0 || 0],
+      ['Step 1 (Profile)', f.step1 || 0, d.left_step1 || 0],
+      ['Step 2 (Portfolio)', f.step2 || 0, d.left_step2 || 0],
+      ['Step 3 (Review)', f.step3 || 0, d.left_step3 || 0],
       ['Submitted', f.submitted || 0, 0]
     ];
-    funnelEl.innerHTML = steps.map(([label, cnt, ex]) => {
+    funnelEl.innerHTML = steps.map(([label, cnt, droppedHere]) => {
       const pct = Math.round((cnt / total) * 100);
-      return `<div style="margin-bottom:0.5rem;">
-        <div style="display:flex;justify-content:space-between;margin-bottom:0.15rem;">
+      return `<div style="margin-bottom:0.48rem;">
+        <div style="display:flex;justify-content:space-between;gap:0.4rem;margin-bottom:0.15rem;font-size:0.76rem;">
           <span><strong>${label}</strong></span>
-          <span>${cnt} (${pct}%)${ex ? ` · <span style="color:var(--accent-red);">${ex} exited</span>` : ''}</span>
+          <span>${cnt} (${pct}%)${droppedHere ? ` &middot; <span style="color:var(--accent-red);font-weight:700;">${droppedHere} left here</span>` : ''}</span>
         </div>
         <div style="height:6px;background:rgba(128,128,128,0.18);border-radius:999px;overflow:hidden;">
           <div style="height:100%;width:${pct}%;background:var(--accent-red);border-radius:999px;"></div>
@@ -12601,13 +12812,13 @@ function renderCuratorAnalyticsReport(s) {
   const insEl = document.getElementById('analyticsInsightsBox');
   if (insEl) {
     const sd = s.avgStepDurations || {};
-    const stepLabels = [['gate', 'Gate'], ['step0', 'Step 0'], ['step1', 'Step 1'], ['step2', 'Step 2'], ['step3', 'Step 3']];
+    const stepLabels = [['gate', 'Gate'], ['otp', 'OTP'], ['step0', 'Step 0'], ['step1', 'Step 1'], ['step2', 'Step 2'], ['step3', 'Step 3']];
     const hasStepTimes = stepLabels.some(([k]) => (sd[k] || 0) > 0);
     const langs = Object.entries(s.languages || {}).sort((a, b) => b[1] - a[1]).slice(0, 4);
     const errs = Object.entries(s.errorCounts || {}).sort((a, b) => b[1] - a[1]).slice(0, 4);
     let insHtml = '';
     if (hasStepTimes) {
-      insHtml += `<div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.3rem;">Avg Time / Step</div>`;
+      insHtml += `<div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.3rem;">Avg Time / Stage</div>`;
       insHtml += `<div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.55rem;">` +
         stepLabels.map(([k, lbl]) => `<span style="padding:2px 7px;border-radius:6px;background:var(--bg-surface-solid);border:1px solid var(--border-subtle);font-size:0.7rem;"><strong>${lbl}:</strong> ${sd[k] || 0}s</span>`).join('') +
         `</div>`;
@@ -12620,7 +12831,7 @@ function renderCuratorAnalyticsReport(s) {
       insHtml += `<div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--accent-red);margin-bottom:0.25rem;">Frequent User Errors</div>`;
       insHtml += errs.map(([em, c]) => `<div style="font-size:0.72rem;padding:0.2rem 0;border-bottom:1px dashed var(--border-subtle);color:var(--text-secondary);">${escapeHtml(em)} <strong>(&times;${c})</strong></div>`).join('');
     }
-    insEl.innerHTML = insHtml || 'Collects per-step time, languages, and form errors automatically.';
+    insEl.innerHTML = insHtml || 'Collects per-step time, OTP duration, languages, and errors.';
   }
 
   const refEl = document.getElementById('analyticsRefusedBox');
@@ -12631,41 +12842,7 @@ function renderCuratorAnalyticsReport(s) {
       : 'No skipped/refused fields recorded yet.';
   }
 
-  const tbody = document.getElementById('analyticsVisitorsTbody');
-  if (tbody) {
-    const rows = s.recentSessions || [];
-    tbody.innerHTML = rows.length ? rows.map(r => {
-      const locParts = [r.city, r.region, r.country].filter(Boolean).join(', ') || 'Unknown';
-      const stepTimeTxt = r.stepDurations
-        ? ['gate', 'step0', 'step1', 'step2', 'step3'].filter(k => (r.stepDurations[k] || 0) > 0).map(k => `${k}:${r.stepDurations[k]}s`).join(' ')
-        : '';
-      const errTxt = (r.lastErrors && r.lastErrors.length) ? r.lastErrors[r.lastErrors.length - 1] : '';
-      return `
-      <tr style="border-bottom:1px solid var(--border-subtle);">
-        <td style="padding:0.45rem;white-space:nowrap;">${escapeHtml(r.lastSeen)}${r.visitCount > 1 ? `<div style="color:var(--text-muted);font-size:0.68rem;">Visit #${r.visitCount}</div>` : ''}</td>
-        <td style="padding:0.45rem;"><strong>${escapeHtml(r.email || 'Anonymous')}</strong><div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(r.phone || '')}</div></td>
-        <td style="padding:0.45rem;">
-          <div>${escapeHtml(r.ip || '—')}${r.timezoneMismatch ? ` <span title="Browser TZ differs from IP TZ" style="color:#b45309;font-weight:700;font-size:0.66rem;">(TZ/VPN)</span>` : ''}</div>
-          <div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(locParts)}</div>
-          ${r.isp ? `<div style="color:var(--text-muted);font-size:0.66rem;">${escapeHtml(r.isp)}</div>` : ''}
-        </td>
-        <td style="padding:0.45rem;">
-          <div>${escapeHtml(r.device || '')}${r.language ? ` &middot; ${escapeHtml(r.language)}` : ''}${r.connectionType ? ` (${escapeHtml(r.connectionType)})` : ''}</div>
-          <div style="color:var(--text-muted);font-size:0.7rem;">${escapeHtml(r.utm || r.referrer || 'Direct')}</div>
-        </td>
-        <td style="padding:0.45rem;">
-          <div><strong>${escapeHtml(r.maxStep)}</strong>${r.otpState && r.otpState !== 'none' ? ` &middot; <span style="font-size:0.68rem;color:${r.otpState === 'verified' ? '#047857' : '#b45309'};">OTP:${escapeHtml(r.otpState)}</span>` : ''}${r.uploadMode && r.uploadMode !== 'none' ? ` &middot; <span style="font-size:0.68rem;">${escapeHtml(r.uploadMode)}</span>` : ''}</div>
-          <div style="color:var(--text-muted);font-size:0.7rem;">Field: ${escapeHtml(r.furthestField || '—')}</div>
-          ${errTxt ? `<div style="color:var(--accent-red);font-size:0.67rem;margin-top:2px;">&#9888; ${escapeHtml(errTxt)}</div>` : ''}
-        </td>
-        <td style="padding:0.45rem;white-space:nowrap;">
-          <div>${r.durationSeconds}s / ${r.scrollDepth}%</div>
-          ${stepTimeTxt ? `<div style="color:var(--text-muted);font-size:0.66rem;">${escapeHtml(stepTimeTxt)}</div>` : ''}
-        </td>
-      </tr>`;
-    }).join('') : '<tr><td colspan="6" style="padding:0.75rem;color:var(--text-muted);">No visitor sessions recorded yet.</td></tr>';
-  }
-
+  renderCuratorAnalyticsVisitorsTable();
   renderCuratorHeatmap();
 }
 
@@ -12705,31 +12882,121 @@ function exportCuratorAnalyticsCsv() {
 function renderCuratorHeatmap() {
   const canvas = document.getElementById('curatorHeatmapCanvas');
   if (!canvas || !_cachedAnalyticsSummary) return;
+
+  const emailSel = document.getElementById('heatmapEmailFilter');
+  const prevEmailChoice = emailSel ? emailSel.value : 'ALL';
+  const sortedSessions = getSortedAnalyticsSessions();
+  if (emailSel) {
+    const optsHtml = ['<option value="ALL">All Visitors Combined (' + (_cachedAnalyticsSummary.heatmapPoints || []).length + ' clicks)</option>']
+      .concat(sortedSessions.map(s => {
+        const stMeta = getDropStageMeta(s.dropOffStage);
+        const clk = (s.heatmapPoints || []).length;
+        const label = (s.email || ('Anon (' + (s.city || s.ip || s.sessionId) + ')')) + ' — ' + stMeta.label + ' (' + clk + ' clicks)';
+        return `<option value="${escapeHtml(s.sessionId)}">${escapeHtml(label)}</option>`;
+      }));
+    emailSel.innerHTML = optsHtml.join('');
+    if ([...emailSel.options].some(o => o.value === prevEmailChoice)) emailSel.value = prevEmailChoice;
+    else emailSel.value = 'ALL';
+  }
+
+  const chosenSessionId = emailSel ? emailSel.value : 'ALL';
+  const chosenSession = chosenSessionId !== 'ALL' ? sortedSessions.find(s => s.sessionId === chosenSessionId) : null;
+  const stepFilter = document.getElementById('heatmapStepFilter')?.value || 'ALL';
+  const rawPts = chosenSession ? (chosenSession.heatmapPoints || []) : (_cachedAnalyticsSummary.heatmapPoints || []);
+  const pts = rawPts.filter(p => stepFilter === 'ALL' || p.step === stepFilter || (stepFilter === 'gate_view' && p.step === 'gate'));
+
   const ctx = canvas.getContext('2d');
-  const filter = document.getElementById('heatmapStepFilter')?.value || 'ALL';
-  const pts = (_cachedAnalyticsSummary.heatmapPoints || []).filter(p => filter === 'ALL' || p.step === filter);
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Subtle viewport grid & header zone guide
+  ctx.strokeStyle = 'rgba(255,255,255,0.06)';
+  ctx.lineWidth = 1;
+  for (let gx = 1; gx < 4; gx++) {
+    ctx.beginPath(); ctx.moveTo((gx / 4) * canvas.width, 0); ctx.lineTo((gx / 4) * canvas.width, canvas.height); ctx.stroke();
+  }
+  for (let gy = 1; gy < 4; gy++) {
+    ctx.beginPath(); ctx.moveTo(0, (gy / 4) * canvas.height); ctx.lineTo(canvas.width, (gy / 4) * canvas.height); ctx.stroke();
+  }
+
   if (pts.length === 0) {
-    ctx.fillStyle = 'rgba(255, 255, 255, 0.42)';
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.48)';
     ctx.font = '12px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('No clicks recorded for this view yet', canvas.width / 2, canvas.height / 2);
+    ctx.fillText(chosenSession ? 'No click points recorded for this visitor yet' : 'No clicks recorded for this filter yet', canvas.width / 2, canvas.height / 2);
   } else {
-    pts.forEach(pt => {
+    pts.forEach((pt, idx) => {
       const cx = (pt.x / 100) * canvas.width;
       const cy = (pt.y / 100) * canvas.height;
-      const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, 18);
-      g.addColorStop(0, 'rgba(255, 64, 85, 0.55)');
-      g.addColorStop(0.5, 'rgba(255, 179, 71, 0.25)');
+      const g = ctx.createRadialGradient(cx, cy, 1, cx, cy, chosenSession ? 22 : 18);
+      g.addColorStop(0, 'rgba(255, 64, 85, 0.65)');
+      g.addColorStop(0.5, 'rgba(255, 179, 71, 0.28)');
       g.addColorStop(1, 'rgba(255, 64, 85, 0)');
       ctx.fillStyle = g;
       ctx.beginPath();
-      ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+      ctx.arc(cx, cy, chosenSession ? 22 : 18, 0, Math.PI * 2);
       ctx.fill();
+      if (chosenSession) {
+        if (idx > 0) {
+          const prev = pts[idx - 1];
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)';
+          ctx.beginPath();
+          ctx.moveTo((prev.x / 100) * canvas.width, (prev.y / 100) * canvas.height);
+          ctx.lineTo(cx, cy);
+          ctx.stroke();
+        }
+        ctx.fillStyle = '#fff';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(String(idx + 1), cx, cy + 3);
+      }
     });
   }
+
   const note = document.getElementById('heatmapMetaNote');
-  if (note) note.textContent = `${pts.length} recorded click(s) shown (${filter === 'ALL' ? 'all views' : filter})`;
+  if (note) {
+    note.textContent = chosenSession
+      ? `${pts.length} numbered click(s) for ${chosenSession.email || chosenSession.ip || 'Visitor'} (${stepFilter === 'ALL' ? 'all views' : stepFilter})`
+      : `${pts.length} combined click(s) across ${sortedSessions.length} session(s)`;
+  }
+
+  const detailBox = document.getElementById('heatmapEmailDetails');
+  if (detailBox) {
+    if (chosenSession) {
+      const stMeta = getDropStageMeta(chosenSession.dropOffStage);
+      detailBox.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:0.4rem;flex-wrap:wrap;margin-bottom:0.45rem;">
+          <strong style="color:var(--text-primary);font-size:0.84rem;">${escapeHtml(chosenSession.email || 'Anonymous Visitor')}</strong>
+          <span style="padding:2px 8px;border-radius:999px;font-size:0.66rem;font-weight:700;background:${stMeta.bg};color:${stMeta.color};">${escapeHtml(stMeta.label)}</span>
+        </div>
+        <div style="font-size:0.72rem;color:var(--text-muted);margin-bottom:0.55rem;">
+          ${escapeHtml([chosenSession.city, chosenSession.region, chosenSession.country].filter(Boolean).join(', ') || 'Unknown location')} &bull; ${escapeHtml(chosenSession.ip || '—')} &bull; Last field: <strong>${escapeHtml(chosenSession.furthestField || '—')}</strong>
+        </div>
+        <div style="font-size:0.68rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.35rem;">Click Trail &amp; Targets (${pts.length})</div>
+        ${pts.length ? pts.map((pt, i) => `
+          <div style="display:flex;justify-content:space-between;gap:0.4rem;padding:0.22rem 0;border-top:1px dashed var(--border-subtle);font-size:0.72rem;">
+            <span><strong>#${i + 1}</strong> [${escapeHtml(pt.step || 'gate')}] ${escapeHtml(pt.target || 'page click')}</span>
+            <span style="color:var(--text-muted);font-family:monospace;white-space:nowrap;">${pt.x}%, ${pt.y}%</span>
+          </div>
+        `).join('') : '<div style="opacity:0.75;">No click coordinates captured in this filter.</div>'}
+      `;
+    } else {
+      const withEmail = sortedSessions.filter(s => s.email || (s.heatmapPoints && s.heatmapPoints.length > 0)).slice(0, 12);
+      detailBox.innerHTML = `
+        <div style="font-size:0.7rem;font-weight:700;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.45rem;">Heatmaps by Entered Email ID (Click to Inspect Trail)</div>
+        ${withEmail.length ? withEmail.map(s => {
+          const stMeta = getDropStageMeta(s.dropOffStage);
+          const clk = (s.heatmapPoints || []).length;
+          return `<div onclick="selectVisitorHeatmap('${escapeHtml(s.sessionId)}')" style="cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;padding:0.35rem 0.45rem;border-radius:6px;border-bottom:1px dashed var(--border-subtle);">
+            <div style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">
+              <strong style="color:var(--text-primary);">${escapeHtml(s.email || ('Anon · ' + (s.city || s.ip || 'Visitor')))}</strong>
+              <span style="margin-left:0.35rem;font-size:0.66rem;padding:1px 6px;border-radius:999px;background:${stMeta.bg};color:${stMeta.color};">${escapeHtml(stMeta.label)}</span>
+            </div>
+            <span style="font-size:0.7rem;font-weight:700;white-space:nowrap;color:var(--accent-red);">${clk} clicks &rarr;</span>
+          </div>`;
+        }).join('') : 'No visitor click trails recorded yet.'}
+      `;
+    }
+  }
 }
 </script>
 <div id="google_translate_element" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;"></div>
