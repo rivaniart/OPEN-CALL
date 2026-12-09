@@ -5199,7 +5199,7 @@
         <span>OPEN CALL <span class="dynamic-year">2026</span> &middot; ARTIST ENROLMENT PORTAL</span>
       </span>
       <div class="portal-topbar-nav">
-        <button type="button" id="curatorPortalSwitchBtn" style="display: none; background: rgba(163, 22, 33, 0.08); border-color: rgba(163, 22, 33, 0.24); color: var(--accent-red); font-weight: 700;" onclick="openAssignedCuratorPortal()">CURATOR PORTAL &rarr;</button>
+        <button type="button" id="curatorPortalSwitchBtn" style="display: none; background: rgba(163, 22, 33, 0.1); border: 1px solid rgba(163, 22, 33, 0.32); border-radius: 999px; color: var(--accent-red); font-weight: 700; padding: 0.36rem 0.85rem;" onclick="openAssignedCuratorPortal()">&larr; Back to Curator View</button>
         <button type="button" onclick="goToStep(0)">HOME</button>
         <button type="button" onclick="openModal('aboutModal')">ABOUT</button>
         <button type="button" onclick="openModal('faqModal')">USER GUIDE</button>
@@ -8739,6 +8739,9 @@ if (step < 0 || step > 3) return;
 if (!isPopState && history.pushState) {
 history.pushState({ step: step }, '', `#step${step}`);
 }
+const dash = document.getElementById('curatorDashboard');
+if (dash) dash.style.display = 'none';
+if (typeof syncCuratorReturnButton === 'function') syncCuratorReturnButton();
 if (typeof logArtistActivityToSupabase === 'function' && (!landingGate || landingGate.classList.contains('hidden'))) {
 logArtistActivityToSupabase('page_visit', 'Navigated to step ' + step);
 }
@@ -10970,10 +10973,30 @@ assignedCuratorProfile = null;
 if (btn) btn.style.display = 'none';
 }
 
+function syncCuratorReturnButton() {
+  const btn = document.getElementById('curatorPortalSwitchBtn');
+  if (!btn) return;
+  const isActiveCuratorSession = !!(activeCuratorAuth && activeCuratorAuth.email && activeCuratorAuth.token);
+  const hasCuratorProfile = !!(assignedCuratorProfile && assignedCuratorProfile.email && assignedCuratorProfile.token);
+  const dash = document.getElementById('curatorDashboard');
+  const onDashboard = !!(dash && dash.style.display === 'block');
+  if ((isActiveCuratorSession || hasCuratorProfile) && !onDashboard) {
+    btn.innerHTML = isActiveCuratorSession ? '&larr; BACK TO CURATOR VIEW' : 'CURATOR PORTAL &rarr;';
+    btn.style.display = 'inline-flex';
+  } else {
+    btn.style.display = 'none';
+  }
+}
+
 function openAssignedCuratorPortal() {
-if (!assignedCuratorProfile) return;
-const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
-loginCurator(assignedCuratorProfile.email, phoneVal, true);
+  if (activeCuratorAuth && activeCuratorAuth.email && activeCuratorAuth.token) {
+    enterCuratorDashboardView();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  if (!assignedCuratorProfile) return;
+  const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
+  loginCurator(assignedCuratorProfile.email, phoneVal, true);
 }
 
 async function loginCurator(email, phone, isOtpVerifiedCurator) {
@@ -11081,6 +11104,7 @@ if (adminPanel) adminPanel.style.display = (activeCuratorAuth.role === 'main' &&
 const telNavBtn = document.getElementById('curatorTelemetryNavBtn');
 if (telNavBtn) telNavBtn.style.display = activeCuratorAuth.role === 'main' ? 'inline-flex' : 'none';
 if (typeof syncCuratorViewAsControls === 'function') syncCuratorViewAsControls();
+if (typeof syncCuratorReturnButton === 'function') syncCuratorReturnButton();
 if (activeCuratorAuth.role === 'main') renderCuratorTeamList();
 switchCuratorView('submissions');
 
@@ -12773,8 +12797,7 @@ isOtpVerified = false;
 verifiedOtpEmail = '';
 assignedCuratorProfile = null;
 clearStickyMainCuratorSession();
-const switchBtn = document.getElementById('curatorPortalSwitchBtn');
-if (switchBtn) switchBtn.style.display = 'none';
+syncCuratorReturnButton();
 if (supabaseClient) {
 try { supabaseClient.auth.signOut(); } catch (e) {}
 }
