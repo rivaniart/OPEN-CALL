@@ -5418,7 +5418,7 @@
           <div>
             <div style="display: flex; align-items: center; gap: 0.6rem;">
               <span id="curatorRoleBadge" style="background: var(--accent-red); color: #FFFFFF; font-family: var(--font-heading); font-weight: 700; font-size: 0.65rem; padding: 0.25rem 0.65rem; text-transform: uppercase; letter-spacing: 0.12em;">CURATORIAL EXECUTIVE VIEW</span>
-              <span style="color: var(--text-secondary); font-size: 0.8rem; font-family: var(--font-heading);" id="curatorAccountTag">curator@rivaniart.com</span>
+              <span style="color: var(--text-secondary); font-size: 0.8rem; font-family: var(--font-heading);" id="curatorAccountTag">Curator Portal</span>
             </div>
             <h2 style="font-family: var(--font-heading); font-size: 1.65rem; color: var(--text-primary); margin: 0.5rem 0 0 0; font-weight: 800; text-transform: uppercase; letter-spacing: -0.02em;">
               RIVANI CURATORIAL EVALUATION HUB
@@ -6929,8 +6929,8 @@ function renderLightboxCurrentView() {
           <div class="lightbox-spec-label" style="margin-bottom:0.25rem;">Artist Statement</div>
           ${escapeHtml(sub.artistStatement)}
         </div>` : ''}
-      ${sub.driveFolderLink && sub.driveFolderLink !== '#' ? `
-        <a href="${escapeHtml(sub.driveFolderLink)}" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;justify-content:center;padding:0.55rem 0.9rem;border-radius:999px;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.45);color:#34d399;font-size:0.72rem;font-weight:700;text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;">Open Full Drive Folder &rarr;</a>` : ''}
+      ${safeHttpUrl(sub.driveFolderLink) ? `
+        <a href="${escapeHtml(safeHttpUrl(sub.driveFolderLink))}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;justify-content:center;padding:0.55rem 0.9rem;border-radius:999px;background:rgba(52,211,153,0.16);border:1px solid rgba(52,211,153,0.45);color:#34d399;font-size:0.72rem;font-weight:700;text-decoration:none;letter-spacing:0.06em;text-transform:uppercase;">Open Full Drive Folder &rarr;</a>` : ''}
       <div style="font-size:0.68rem;color:rgba(255,255,255,0.45);text-align:center;">Use &larr; / &rarr; arrow keys or Esc to close</div>
     `;
   }
@@ -6941,6 +6941,11 @@ function navigateLightbox(delta) {
   if (len <= 1) return;
   _lightboxState.index = (_lightboxState.index + delta + len) % len;
   renderLightboxCurrentView();
+}
+
+function safeHttpUrl(url) {
+  const s = String(url || '').trim();
+  return /^https?:\/\//i.test(s) ? s : '';
 }
 
 function jumpLightboxTo(idx) {
@@ -6989,14 +6994,10 @@ async function openCuratorLightbox(refId, startIndex, preferredId) {
       const resp = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'getCuratorFolderFiles',
-          email: activeCuratorAuth.email,
-          phone: activeCuratorAuth.phone,
-          isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
+        body: JSON.stringify(curatorAuthPayload('getCuratorFolderFiles', {
           refId: refId,
           folderUrl: sub.driveFolderLink
-        })
+        }))
       });
       const res = await resp.json();
       if (res && res.status === 'success' && Array.isArray(res.files)) {
@@ -7587,13 +7588,19 @@ if (supabaseClient) {
     }
   } catch (e) {}
 }
-await checkAndEnableCuratorRole(emailVal);
+if (verifyRes && verifyRes.isCurator && verifyRes.curatorToken) {
+  assignedCuratorProfile = { email: emailVal, role: verifyRes.role === 'main' ? 'main' : 'subordinate', token: verifyRes.curatorToken };
+  const cBtn = document.getElementById('curatorPortalSwitchBtn');
+  if (cBtn) cBtn.style.display = 'inline-flex';
+} else {
+  await checkAndEnableCuratorRole(emailVal);
+}
 const otpOvNow = document.getElementById('landingOtpOverlay');
 if (otpOvNow) {
   otpOvNow.classList.remove('visible');
   otpOvNow.setAttribute('aria-hidden', 'true');
 }
-if (verifyRes?.isCurator || emailVal === 'curator@rivaniart.com' || (assignedCuratorProfile && assignedCuratorProfile.email === emailVal)) {
+if (assignedCuratorProfile && assignedCuratorProfile.email === emailVal && assignedCuratorProfile.token) {
   await loginCurator(emailVal, phoneVal, true);
 } else {
   enterPortalBtn.click();
@@ -10217,9 +10224,17 @@ setTimeout(launchConfetti, 100);
 }
 let curatorSubmissions = [];
 let curatorRecycleBin = [];
-let activeCuratorAuth = { email: '', phone: '', role: 'subordinate', isOtpVerifiedCurator: false };
+let activeCuratorAuth = { email: '', phone: '', role: 'subordinate', token: '' };
 let assignedCuratorProfile = null;
 let curatorTeamList = [];
+function curatorAuthPayload(action, extra) {
+  return Object.assign({
+    action: action,
+    email: activeCuratorAuth.email,
+    phone: activeCuratorAuth.phone,
+    curatorToken: activeCuratorAuth.token || ''
+  }, extra || {});
+}
 let curatorSessionMetrics = {
   sessionId: '',
   loginAtMs: 0,
@@ -10286,18 +10301,14 @@ async function syncCuratorSessionLog(useKeepalive) {
   }
 
   if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
-    const bodyStr = JSON.stringify({
-      action: 'logCuratorSession',
-      email: activeCuratorAuth.email,
-      phone: activeCuratorAuth.phone,
-      isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
+    const bodyStr = JSON.stringify(curatorAuthPayload('logCuratorSession', {
       sessionId: curatorSessionMetrics.sessionId,
       durationSeconds: durSec,
       ratingsCount: curatorSessionMetrics.ratingsCount,
       notesCount: curatorSessionMetrics.notesCount,
       statusUpdatesCount: curatorSessionMetrics.statusUpdatesCount,
       workSummary: summaryText
-    });
+    }));
     try {
       fetch(APPS_SCRIPT_URL, {
         method: 'POST',
@@ -10320,64 +10331,29 @@ async function checkAndEnableCuratorRole(verifiedEmail) {
 const btn = document.getElementById('curatorPortalSwitchBtn');
 if (!verifiedEmail) return;
 const emailClean = verifiedEmail.trim().toLowerCase();
-if (emailClean === 'curator@rivaniart.com') {
-assignedCuratorProfile = { email: emailClean, role: 'main' };
-if (btn) btn.style.display = 'inline-flex';
-return;
+const existingTok = (assignedCuratorProfile && assignedCuratorProfile.email === emailClean ? assignedCuratorProfile.token : '') ||
+  (activeCuratorAuth && activeCuratorAuth.email === emailClean ? activeCuratorAuth.token : '');
+if (existingTok && APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
+  try {
+    const resp = await fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'checkCuratorRole', email: emailClean, curatorToken: existingTok })
+    });
+    const res = await resp.json();
+    if (res && res.status === 'success' && res.isCurator) {
+      assignedCuratorProfile = { email: emailClean, role: res.role === 'main' ? 'main' : 'subordinate', token: existingTok };
+      if (btn) btn.style.display = 'inline-flex';
+      return;
+    }
+  } catch (e2) {}
 }
-let foundRole = null;
-if (supabaseClient) {
-try {
-const { data: roleRow } = await supabaseClient
-.from('curator_roles')
-.select('*')
-.eq('email', emailClean)
-.eq('active', true)
-.maybeSingle();
-if (roleRow) {
-foundRole = roleRow.role === 'main' ? 'main' : 'subordinate';
+if (assignedCuratorProfile && assignedCuratorProfile.email === emailClean && assignedCuratorProfile.token) {
+  if (btn) btn.style.display = 'inline-flex';
+  return;
 }
-} catch (e) {
-console.warn('Curator role lookup warning:', e);
-}
-}
-if (!foundRole && APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
-try {
-const resp = await fetch(APPS_SCRIPT_URL, {
-method: 'POST',
-headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({ action: 'checkCuratorRole', email: emailClean })
-});
-const res = await resp.json();
-if (res && res.status === 'success' && res.isCurator) {
-foundRole = res.role === 'main' ? 'main' : 'subordinate';
-} else if (!res || res.status !== 'success') {
-const resp2 = await fetch(APPS_SCRIPT_URL, {
-method: 'POST',
-headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({ action: 'curatorLogin', email: emailClean, isOtpVerifiedCurator: true })
-});
-const res2 = await resp2.json();
-if (res2 && res2.status === 'success') {
-foundRole = res2.role === 'main' ? 'main' : 'subordinate';
-}
-}
-} catch (e2) {}
-}
-if (!foundRole) {
-try {
-const localMap = JSON.parse(localStorage.getItem('rivani_local_curator_roles') || '{}');
-if (localMap[emailClean]) foundRole = localMap[emailClean];
-} catch (e3) {}
-}
-if (foundRole) {
-assignedCuratorProfile = { email: emailClean, role: foundRole };
-if (btn) btn.style.display = 'inline-flex';
-showToast('Curator access enabled for your account.');
-} else {
 assignedCuratorProfile = null;
 if (btn) btn.style.display = 'none';
-}
 }
 
 function openAssignedCuratorPortal() {
@@ -10388,19 +10364,20 @@ loginCurator(assignedCuratorProfile.email, phoneVal, true);
 
 async function loginCurator(email, phone, isOtpVerifiedCurator) {
 const emailClean = (email || '').trim().toLowerCase();
-if (!isOtpVerified || verifiedOtpEmail !== emailClean) {
+const tok = (assignedCuratorProfile && assignedCuratorProfile.email === emailClean ? assignedCuratorProfile.token : '') ||
+  (activeCuratorAuth && activeCuratorAuth.email === emailClean ? activeCuratorAuth.token : '');
+if (!isOtpVerified || verifiedOtpEmail !== emailClean || !tok) {
 showToast('Curator access requires Email OTP verification first.');
 return;
 }
-const inferredRole = (emailClean === 'curator@rivaniart.com') ? 'main' : (assignedCuratorProfile?.role || 'subordinate');
+const inferredRole = (assignedCuratorProfile && assignedCuratorProfile.email === emailClean && assignedCuratorProfile.role) ? assignedCuratorProfile.role : 'subordinate';
 
 if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) {
-activeCuratorAuth = { email: emailClean, phone: phone || '', role: inferredRole, isOtpVerifiedCurator: !!isOtpVerifiedCurator };
-await loadCuratorDataFromSupabaseFallback();
+showToast('Curator backend endpoint is not configured.');
 return;
 }
 
-showToast('Verifying Curator Credentials with Server...');
+showToast('Verifying Curator Session with Server...');
 try {
 const response = await fetch(APPS_SCRIPT_URL, {
 method: 'POST',
@@ -10410,7 +10387,7 @@ body: JSON.stringify({
 action: 'curatorLogin',
 email: emailClean,
 phone: phone || '',
-isOtpVerifiedCurator: !!isOtpVerifiedCurator
+curatorToken: tok
 })
 });
 const textResp = await response.text();
@@ -10425,20 +10402,11 @@ activeCuratorAuth = {
 email: emailClean,
 phone: phone || '',
 role: data.role === 'main' ? 'main' : inferredRole,
-isOtpVerifiedCurator: !!isOtpVerifiedCurator
+token: tok
 };
-try {
-localStorage.setItem('rivani_curator_session', JSON.stringify({
-email: emailClean,
-phone: phone || '',
-role: activeCuratorAuth.role,
-ts: Date.now()
-}));
-} catch (e) {}
 curatorSubmissions = data.submissions || [];
 curatorTeamList = data.curatorsList || [];
 curatorRecycleBin = data.recycleBin || [];
-await mergeSupabaseEvaluationsAndRoles();
 if (data.webhooksConfigured) {
 const rmIn = document.getElementById('rivaniMainWebhookInput');
 const nvIn = document.getElementById('newVoicesWebhookInput');
@@ -10450,115 +10418,17 @@ startCuratorSessionTracking(data.sessionId);
 if (typeof loadCuratorAnalyticsReport === 'function') loadCuratorAnalyticsReport();
 showToast('Welcome, ' + (activeCuratorAuth.role === 'main' ? 'Main Curator' : 'Curator') + '! Loaded ' + curatorSubmissions.length + ' submissions.');
 } else if (data.status === 'auth_failed') {
-showToast('Authentication Failed: Invalid curator credentials.');
+activeCuratorAuth = { email: '', phone: '', role: 'subordinate', token: '' };
+assignedCuratorProfile = null;
+isOtpVerified = false;
+verifiedOtpEmail = '';
+showToast('Authentication Failed: Please re-verify your Email OTP.');
 } else {
 showToast('Google Script Pending Authorization: Please check script.google.com.');
 }
 } catch (err) {
 console.error('Curator auth error:', err);
 showToast('Connection Error: Ensure script deployment has permissions allowed.');
-}
-}
-
-async function loadCuratorDataFromSupabaseFallback() {
-curatorSubmissions = [];
-if (supabaseClient) {
-try {
-const { data: apps } = await supabaseClient.from('artist_applications').select('*').order('updated_at', { ascending: false });
-if (Array.isArray(apps) && apps.length > 0) {
-curatorSubmissions = apps.map((a, idx) => {
-const snap = a.form_snapshot || {};
-return {
-rowIndex: idx + 2,
-timestamp: a.updated_at,
-refId: a.ref_id || ('SB-' + idx + '-' + (a.email || '').slice(0, 6).toUpperCase()),
-artistName: a.artist_name || snap.fullName || a.email,
-email: a.email,
-phone: a.phone || snap.phone || 'N/A',
-artGenre: snap.artGenre || 'N/A',
-practiceYears: snap.practiceYears || 'N/A',
-exhibitions: snap.exhibitions || 'N/A',
-socialLinks: snap.socialLinks || 'N/A',
-website: snap.cloudLink || 'N/A',
-salesPreference: snap.salesRepresentation ? 'YES' : 'NO',
-artistStatement: snap.artistStatement || 'N/A',
-driveFolderLink: '#',
-artworksSummary: (snap.artworksCount || 0) + ' artwork(s) logged',
-status: a.ref_id ? 'ENROLLED' : 'DRAFT',
-curatorNotes: '',
-myEvaluation: null,
-allEvaluations: []
-};
-});
-}
-} catch (e) {}
-}
-if (curatorSubmissions.length === 0) {
-curatorSubmissions = [{
-rowIndex: 2,
-refId: "RIV-849201-260818",
-artistName: "Aarav Mehta",
-email: "aarav.m@artgallery.in",
-phone: "+91 98200 11223",
-artGenre: "Contemporary Oil & Mixed Media",
-practiceYears: "8 Years Professional",
-exhibitions: "Jehangir Art Gallery (2024)",
-socialLinks: "instagram.com/aaravmehta_art",
-website: "https://aaravmehta.art",
-salesPreference: "YES",
-artistStatement: "Exploring urban architecture and identity in modern South Asia.",
-driveFolderLink: "#",
-artworksSummary: "1. 'Cityscape 1' (2025) - Oil on Canvas",
-status: "ENROLLED",
-curatorNotes: "",
-myEvaluation: null,
-allEvaluations: []
-}];
-}
-await mergeSupabaseEvaluationsAndRoles();
-enterCuratorDashboardView();
-startCuratorSessionTracking('');
-showToast('Loaded Curator Portal (' + (activeCuratorAuth.role === 'main' ? 'Main Curator' : 'Curator') + ').');
-}
-
-async function mergeSupabaseEvaluationsAndRoles() {
-if (!supabaseClient) return;
-try {
-let query = supabaseClient.from('curator_evaluations').select('*');
-if (activeCuratorAuth.role !== 'main') {
-query = query.eq('curator_email', activeCuratorAuth.email);
-}
-const { data: evals } = await query;
-if (Array.isArray(evals)) {
-curatorSubmissions.forEach(sub => {
-const matching = evals.filter(ev => ev.ref_id === sub.refId).map(ev => ({
-curatorEmail: ev.curator_email,
-rating: ev.rating || 0,
-destination: ev.destination || 'undecided',
-notes: ev.notes || '',
-updatedAt: ev.updated_at || ''
-}));
-if (activeCuratorAuth.role === 'main') {
-const mergedMap = {};
-(sub.allEvaluations || []).forEach(e => { mergedMap[e.curatorEmail] = e; });
-matching.forEach(e => { mergedMap[e.curatorEmail] = e; });
-sub.allEvaluations = Object.values(mergedMap);
-sub.myEvaluation = mergedMap[activeCuratorAuth.email] || sub.myEvaluation || null;
-} else {
-const mine = matching.find(e => e.curatorEmail === activeCuratorAuth.email);
-if (mine) sub.myEvaluation = mine;
-sub.allEvaluations = [];
-}
-});
-}
-if (activeCuratorAuth.role === 'main') {
-const { data: roles } = await supabaseClient.from('curator_roles').select('*').order('created_at', { ascending: true });
-if (Array.isArray(roles)) {
-curatorTeamList = roles.map(r => ({ email: r.email, role: r.role, active: !!r.active }));
-}
-}
-} catch (e) {
-console.warn('Supabase eval merge warning:', e);
 }
 }
 
@@ -10682,28 +10552,15 @@ if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
 showToast('Please enter a valid email address.');
 return;
 }
-if (supabaseClient) {
-try {
-await supabaseClient.from('curator_roles').upsert({
-email: targetEmail,
-role: 'subordinate',
-assigned_by: activeCuratorAuth.email,
-active: true
-}, { onConflict: 'email' });
-} catch (e) {}
-}
 if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
 fetch(APPS_SCRIPT_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-action: 'manageCuratorRole',
-email: activeCuratorAuth.email,
-phone: activeCuratorAuth.phone,
+body: JSON.stringify(curatorAuthPayload('manageCuratorRole', {
 targetEmail: targetEmail,
 accessCode: targetCode,
 active: true
-})
+}))
 }).catch(() => {});
 }
 curatorTeamList = curatorTeamList.filter(c => c.email !== targetEmail);
@@ -10713,11 +10570,6 @@ role: 'subordinate',
 active: true,
 accessCode: targetCode || 'Mandatory Email OTP'
 });
-try {
-const localMap = JSON.parse(localStorage.getItem('rivani_local_curator_roles') || '{}');
-localMap[targetEmail] = 'subordinate';
-localStorage.setItem('rivani_local_curator_roles', JSON.stringify(localMap));
-} catch (e4) {}
 renderCuratorTeamList();
 if (input) input.value = '';
 if (codeInput) codeInput.value = '';
@@ -10726,22 +10578,14 @@ showToast('Granted Curator Portal access to ' + targetEmail);
 
 async function toggleCuratorStatus(targetEmail, nextActive) {
 if (activeCuratorAuth.role !== 'main') return;
-if (supabaseClient) {
-try {
-await supabaseClient.from('curator_roles').update({ active: !!nextActive }).eq('email', targetEmail);
-} catch (e) {}
-}
 if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
 fetch(APPS_SCRIPT_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-action: 'manageCuratorRole',
-email: activeCuratorAuth.email,
-phone: activeCuratorAuth.phone,
+body: JSON.stringify(curatorAuthPayload('manageCuratorRole', {
 targetEmail: targetEmail,
 active: !!nextActive
-})
+}))
 }).catch(() => {});
 }
 const item = (curatorTeamList || []).find(c => c.email === targetEmail);
@@ -10750,15 +10594,6 @@ item.active = !!nextActive;
 } else {
 curatorTeamList.push({ email: targetEmail, role: 'subordinate', active: !!nextActive, accessCode: 'Mandatory Email OTP' });
 }
-try {
-const localMap = JSON.parse(localStorage.getItem('rivani_local_curator_roles') || '{}');
-if (nextActive) {
-localMap[targetEmail] = 'subordinate';
-} else {
-delete localMap[targetEmail];
-}
-localStorage.setItem('rivani_local_curator_roles', JSON.stringify(localMap));
-} catch (e4) {}
 renderCuratorTeamList();
 showToast((nextActive ? 'Enabled' : 'Disabled') + ' curator access for ' + targetEmail);
 }
@@ -10766,31 +10601,18 @@ showToast((nextActive ? 'Enabled' : 'Disabled') + ' curator access for ' + targe
 async function revokeSubordinateCurator(targetEmail) {
 if (activeCuratorAuth.role !== 'main') return;
 if (!confirm('Permanently remove ' + targetEmail + ' from the Curator team? (Use Disable if you want to keep them on the list.)')) return;
-if (supabaseClient) {
-try {
-await supabaseClient.from('curator_roles').update({ active: false }).eq('email', targetEmail);
-} catch (e) {}
-}
 if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
 fetch(APPS_SCRIPT_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-action: 'manageCuratorRole',
-email: activeCuratorAuth.email,
-phone: activeCuratorAuth.phone,
+body: JSON.stringify(curatorAuthPayload('manageCuratorRole', {
 targetEmail: targetEmail,
 active: false,
 remove: true
-})
+}))
 }).catch(() => {});
 }
 curatorTeamList = curatorTeamList.filter(c => c.email !== targetEmail);
-try {
-const localMap = JSON.parse(localStorage.getItem('rivani_local_curator_roles') || '{}');
-delete localMap[targetEmail];
-localStorage.setItem('rivani_local_curator_roles', JSON.stringify(localMap));
-} catch (e4) {}
 renderCuratorTeamList();
 showToast('Removed curator access for ' + targetEmail);
 }
@@ -10804,20 +10626,17 @@ try {
 await fetch(APPS_SCRIPT_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-action: 'saveWebhookConfig',
-email: activeCuratorAuth.email,
-phone: activeCuratorAuth.phone,
+body: JSON.stringify(curatorAuthPayload('saveWebhookConfig', {
 rivaniMainUrl: rmUrl,
 newVoicesUrl: nvUrl
-})
+}))
 });
 showToast('Saved Rivani Main & NewVoices webhook endpoints.');
 } catch (e) {
 showToast('Could not save endpoints to Google Script.');
 }
 } else {
-showToast('Endpoints saved locally. Connect APPS_SCRIPT_URL for server-side dispatch.');
+showToast('Connect APPS_SCRIPT_URL for server-side dispatch.');
 }
 }
 function calculateSubmissionsGrades(list) {
@@ -11155,7 +10974,7 @@ card.innerHTML = `
     </div>
 
     <div style="margin-top:auto; padding-top:0.65rem; border-top:1px solid var(--border-subtle); display:flex; align-items:center; justify-content:space-between; gap:0.5rem;">
-      ${sub.driveFolderLink && sub.driveFolderLink !== '#' ? `<a href="${escapeHtml(sub.driveFolderLink)}" target="_blank" style="font-size:0.76rem; color:#047857; font-weight:700; text-decoration:none;">&#128193; Drive Folder &rarr;</a>` : '<span style="font-size:0.75rem;color:var(--text-muted);">No Drive Folder</span>'}
+      ${safeHttpUrl(sub.driveFolderLink) ? `<a href="${escapeHtml(safeHttpUrl(sub.driveFolderLink))}" target="_blank" rel="noopener noreferrer" style="font-size:0.76rem; color:#047857; font-weight:700; text-decoration:none;">&#128193; Drive Folder &rarr;</a>` : '<span style="font-size:0.75rem;color:var(--text-muted);">No Drive Folder</span>'}
       <button type="button" id="expandBtn_${escapeHtml(sub.refId)}" class="cur-util-btn" onclick="toggleExpandCuratorCard('${escapeHtml(sub.refId)}')" title="Open Full Dossier, Gallery & Voice Notes" style="border-radius:999px; font-weight:700;">View Full Dossier &rarr;</button>
     </div>
   </div>
@@ -11263,13 +11082,7 @@ async function loadCuratorThumbnailsBatch(list) {
       const resp = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'getSubmissionThumbnails',
-          email: activeCuratorAuth.email,
-          phone: activeCuratorAuth.phone,
-          isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
-          items: chunk
-        })
+        body: JSON.stringify(curatorAuthPayload('getSubmissionThumbnails', { items: chunk }))
       });
       const res = await resp.json();
       if (res && res.status === 'success' && res.thumbnails) {
@@ -11447,16 +11260,12 @@ try {
 await fetch(APPS_SCRIPT_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-action: 'saveCuratorEvaluation',
-email: activeCuratorAuth.email,
-phone: activeCuratorAuth.phone,
-isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
+body: JSON.stringify(curatorAuthPayload('saveCuratorEvaluation', {
 refId: refId,
 rating: sub.myEvaluation.rating,
 destination: sub.myEvaluation.destination,
 notes: sub.myEvaluation.notes
-})
+}))
 });
 } catch (e) {}
 }
@@ -11545,15 +11354,12 @@ if (sendCuratorEmailBtn) {
         const resp = await fetch(APPS_SCRIPT_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'sendCuratorCustomEmail',
-            email: activeCuratorAuth.email,
-            phone: activeCuratorAuth.phone,
+          body: JSON.stringify(curatorAuthPayload('sendCuratorCustomEmail', {
             toEmail: toEmail,
             artistName: _activeEmailSub.artistName || 'Artist',
             subject: subject,
             messageBody: messageBody
-          })
+          }))
         });
         const data = await resp.json();
         if (data && data.status === 'success') {
@@ -11593,14 +11399,11 @@ try {
 const resp = await fetch(APPS_SCRIPT_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-action: 'publishArtistToSite',
-email: activeCuratorAuth.email,
-phone: activeCuratorAuth.phone,
+body: JSON.stringify(curatorAuthPayload('publishArtistToSite', {
 refId: refId,
 targetSite: targetSite,
 submission: sub
-})
+}))
 });
 const data = await resp.json();
 if (data && data.publishStatus) pubStatus = data.publishStatus;
@@ -11638,13 +11441,10 @@ if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
 await fetch(APPS_SCRIPT_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-action: 'updateCuratorReview',
-email: activeCuratorAuth.email,
-phone: activeCuratorAuth.phone,
+body: JSON.stringify(curatorAuthPayload('updateCuratorReview', {
 refId: refId,
 newStatus: newStatus
-})
+}))
 });
 }
 showToast('Curator Status Saved.');
@@ -11662,13 +11462,10 @@ if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
 await fetch(APPS_SCRIPT_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-action: 'updateCuratorReview',
-email: activeCuratorAuth.email,
-phone: activeCuratorAuth.phone,
+body: JSON.stringify(curatorAuthPayload('updateCuratorReview', {
 refId: refId,
 newNotes: newNotes
-})
+}))
 });
 }
 showToast('Curator Notes Saved.');
@@ -11730,7 +11527,7 @@ Loading private files from Google Drive...
 </div>
 </div>
 <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
-${sub.driveFolderLink && sub.driveFolderLink !== '#' ? `<a href="${escapeHtml(sub.driveFolderLink)}" target="_blank" class="btn-primary" style="padding: 0.55rem 1.25rem; text-decoration: none;">OPEN GOOGLE DRIVE FOLDER &rarr;</a>` : '<div></div>'}
+${safeHttpUrl(sub.driveFolderLink) ? `<a href="${escapeHtml(safeHttpUrl(sub.driveFolderLink))}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.55rem 1.25rem; text-decoration: none;">OPEN GOOGLE DRIVE FOLDER &rarr;</a>` : '<div></div>'}
 <button type="button" class="btn-secondary" onclick="closeModal('curatorDetailModal')">Close Window</button>
 </div>
 `;
@@ -11762,13 +11559,10 @@ try {
 const resp = await fetch(APPS_SCRIPT_URL, {
 method: 'POST',
 headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-body: JSON.stringify({
-action: 'getCuratorFolderFiles',
-email: activeCuratorAuth.email,
-phone: activeCuratorAuth.phone,
+body: JSON.stringify(curatorAuthPayload('getCuratorFolderFiles', {
 refId: refId || '',
 folderUrl: folderUrl
-})
+}))
 });
 const res = await resp.json();
 if (!res || res.status !== 'success' || !Array.isArray(res.files)) {
@@ -11889,11 +11683,7 @@ async function updateArtworkCurationField(refId, fileId, field, value, targetCon
     await fetch(APPS_SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({
-        action: 'saveArtworkCuration',
-        email: activeCuratorAuth.email,
-        phone: activeCuratorAuth.phone,
-        isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
+      body: JSON.stringify(curatorAuthPayload('saveArtworkCuration', {
         refId: refId,
         fileId: fileId,
         fileName: cur.fileName || '',
@@ -11901,7 +11691,7 @@ async function updateArtworkCurationField(refId, fileId, field, value, targetCon
         curated: !!cur.curated,
         stars: Number(cur.stars || 0),
         note: cur.note || ''
-      })
+      }))
     });
     showToast('Artwork curation saved.');
   } catch (e) {
@@ -11928,16 +11718,12 @@ async function openEditSubmissionModal(refId) {
       await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'editCuratorSubmission',
-          email: activeCuratorAuth.email,
-          phone: activeCuratorAuth.phone,
-          isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
+        body: JSON.stringify(curatorAuthPayload('editCuratorSubmission', {
           refId: refId,
           artistName: sub.artistName,
           artGenre: sub.artGenre,
           practiceYears: sub.practiceYears
-        })
+        }))
       });
       showToast('Applicant entry updated.');
     } catch (e) {
@@ -11961,13 +11747,7 @@ async function deleteCuratorSubmission(refId) {
       await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'deleteCuratorSubmission',
-          email: activeCuratorAuth.email,
-          phone: activeCuratorAuth.phone,
-          isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
-          refId: refId
-        })
+        body: JSON.stringify(curatorAuthPayload('deleteCuratorSubmission', { refId: refId }))
       });
       showToast('Moved to Recycle Bin (Undo available at bottom).');
     } catch (e) {
@@ -12021,13 +11801,7 @@ async function restoreCuratorSubmission(refId) {
       await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-          action: 'restoreCuratorSubmission',
-          email: activeCuratorAuth.email,
-          phone: activeCuratorAuth.phone,
-          isOtpVerifiedCurator: !!activeCuratorAuth.isOtpVerifiedCurator,
-          refId: refId
-        })
+        body: JSON.stringify(curatorAuthPayload('restoreCuratorSubmission', { refId: refId }))
       });
       showToast('Restored "' + (restored.artistName || refId) + '" back to active submissions.');
     } catch (e) {
@@ -12042,8 +11816,19 @@ curatorSessionMetrics.heartbeatTimer = null;
 }
 recordCuratorWorkItem('', 'Logged out');
 syncCuratorSessionLog(true);
+if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http') && activeCuratorAuth.token) {
+  try {
+    fetch(APPS_SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(curatorAuthPayload('curatorLogout')),
+      keepalive: true
+    }).catch(() => {});
+  } catch (eLogOut) {}
+}
 curatorSessionMetrics.sessionId = '';
 curatorSubmissions = [];
+activeCuratorAuth = { email: '', phone: '', role: 'subordinate', token: '' };
 isOtpVerified = false;
 verifiedOtpEmail = '';
 assignedCuratorProfile = null;
@@ -12724,12 +12509,9 @@ async function loadCuratorAnalyticsReport() {
       const resp = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({
-        action: 'getVisitorAnalytics',
-        email: activeCuratorAuth.email,
-        phone: activeCuratorAuth.phone,
-        curatorEmail: activeCuratorAuth.email
-      })
+        body: JSON.stringify(curatorAuthPayload('getVisitorAnalytics', {
+          curatorEmail: activeCuratorAuth.email
+        }))
       });
       const data = await resp.json();
       if (data && data.status === 'success' && data.summary) {
@@ -12893,7 +12675,11 @@ function exportCuratorAnalyticsCsv() {
     return;
   }
   const cols = ['Last Seen', 'Email', 'Phone', 'IP', 'City', 'Region', 'Country', 'ISP', 'Timezone', 'Timezone Mismatch', 'Device', 'Language', 'Connection', 'Source/UTM', 'Visit #', 'Max Step', 'OTP State', 'Upload Mode', 'Last Field', 'Duration (s)', 'Scroll %', 'Exit Status', 'Last Error'];
-  const csvEsc = (v) => '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"';
+  const csvEsc = (v) => {
+    let s = String(v === undefined || v === null ? '' : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    return '"' + s.replace(/"/g, '""') + '"';
+  };
   const lines = [cols.map(csvEsc).join(',')];
   _cachedAnalyticsSummary.recentSessions.forEach(r => {
     lines.push([
