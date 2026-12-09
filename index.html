@@ -6030,6 +6030,27 @@
         </div>
 
         <div id="curatorAnalyticsBody">
+          <!-- Date & Time Window Filter Bar -->
+          <div id="analyticsDateRangeBar" style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.65rem;padding:0.75rem 0.9rem;margin-bottom:1.15rem;border-radius:12px;border:1px solid var(--border-subtle);background:var(--bg-secondary);">
+            <div id="analyticsPresetPills" class="cur-filter-strip">
+              <button type="button" data-range="all" onclick="setAnalyticsDatePreset('all')" class="btn-primary">All Time</button>
+              <button type="button" data-range="today" onclick="setAnalyticsDatePreset('today')" class="btn-secondary">Today</button>
+              <button type="button" data-range="24h" onclick="setAnalyticsDatePreset('24h')" class="btn-secondary">Last 24 Hours</button>
+              <button type="button" data-range="7d" onclick="setAnalyticsDatePreset('7d')" class="btn-secondary">Last 7 Days</button>
+            </div>
+            <div style="display:flex;align-items:center;flex-wrap:wrap;gap:0.45rem;font-size:0.74rem;">
+              <label for="analyticsFromInput" style="color:var(--text-muted);font-weight:600;">From</label>
+              <input type="datetime-local" id="analyticsFromInput" style="height:32px;padding:0 0.5rem;font-size:0.74rem;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-surface-solid);color:var(--text-primary);">
+              <label for="analyticsToInput" style="color:var(--text-muted);font-weight:600;">To</label>
+              <input type="datetime-local" id="analyticsToInput" style="height:32px;padding:0 0.5rem;font-size:0.74rem;border-radius:8px;border:1px solid var(--border-subtle);background:var(--bg-surface-solid);color:var(--text-primary);">
+              <button type="button" class="btn-primary" onclick="applyAnalyticsCustomDateRange()" style="height:32px;padding:0 0.85rem;font-size:0.7rem;font-weight:700;border-radius:8px;">Apply</button>
+              <button type="button" class="btn-secondary" onclick="setAnalyticsDatePreset('all')" style="height:32px;padding:0 0.7rem;font-size:0.7rem;font-weight:600;border-radius:8px;">Reset</button>
+            </div>
+            <div id="analyticsRangeStatus" style="width:100%;font-size:0.72rem;color:var(--text-muted);font-weight:600;">
+              Showing all recorded visitor activity
+            </div>
+          </div>
+
           <div id="analyticsKpiRow" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; margin-bottom: 1.25rem;">
             <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Total Visitors</div><div id="kpiVisitors" style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">—</div></div>
             <div style="background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 0.85rem;"><div style="font-size: 0.7rem; color: var(--text-muted); text-transform: uppercase;">Logged In / Gate</div><div id="kpiGatePassed" style="font-size: 1.4rem; font-weight: 800; color: var(--text-primary);">—</div></div>
@@ -13448,6 +13469,8 @@ function buildSummaryFromSupabaseRows(rows) {
     recentSessions.push({
       sessionId: sidVal,
       lastSeen: r.updated_at ? new Date(r.updated_at).toLocaleString() : '',
+      lastSeenIso: r.updated_at || '',
+      lastSeenMs: r.updated_at ? (Date.parse(r.updated_at) || 0) : 0,
       email: email,
       phone: r.phone || '',
       ip: r.ip_address || '',
@@ -13464,8 +13487,11 @@ function buildSummaryFromSupabaseRows(rows) {
       maxRank: rank,
       dropOffStage: dropStage,
       furthestField: r.furthest_field || '',
+      refusedFields: Array.isArray(r.refused_fields) ? r.refused_fields : [],
+      otpState: r.otp_verified ? 'verified' : (rank >= 2 ? 'requested' : 'none'),
       scrollDepth: scr,
       durationSeconds: dur,
+      exitStatus: exitStat,
       clickCount: rowPts.length,
       heatmapPoints: rowPts
     });
@@ -13484,8 +13510,219 @@ function buildSummaryFromSupabaseRows(rows) {
 }
 
 let _cachedAnalyticsSummary = null;
-async function loadCuratorAnalyticsReport() {
+let _rawAnalyticsSummary = null;
+let _analyticsDateFilter = { preset: 'all', startMs: 0, endMs: 0 };
+
+function parseAnalyticsSessionMs(r) {
+  if (!r) return 0;
+  if (r.lastSeenMs && Number(r.lastSeenMs) > 0) return Number(r.lastSeenMs);
+  if (r.lastSeenIso) {
+    const tIso = Date.parse(r.lastSeenIso);
+    if (!isNaN(tIso)) return tIso;
+  }
+  const s = String(r.lastSeen || r.firstSeen || '').trim();
+  if (!s) return 0;
+  const isoLike = s.match(/^(\d{4})-(\d{2})-(\d{2})[T\s](\d{2}):(\d{2})(?::(\d{2}))?/);
+  if (isoLike) {
+    return new Date(Number(isoLike[1]), Number(isoLike[2]) - 1, Number(isoLike[3]), Number(isoLike[4]), Number(isoLike[5]), Number(isoLike[6] || 0)).getTime();
+  }
+  const parsed = Date.parse(s);
+  return isNaN(parsed) ? 0 : parsed;
+}
+
+function toDatetimeLocalValue(ms) {
+  if (!ms) return '';
+  const d = new Date(ms);
+  const pad = n => String(n).padStart(2, '0');
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function updateAnalyticsDateRangeUi() {
+  const pills = document.querySelectorAll('#analyticsPresetPills button');
+  pills.forEach(b => {
+    b.className = b.dataset.range === _analyticsDateFilter.preset ? 'btn-primary' : 'btn-secondary';
+  });
+  const fromEl = document.getElementById('analyticsFromInput');
+  const toEl = document.getElementById('analyticsToInput');
+  if (fromEl && _analyticsDateFilter.preset !== 'custom') {
+    fromEl.value = _analyticsDateFilter.startMs ? toDatetimeLocalValue(_analyticsDateFilter.startMs) : '';
+  }
+  if (toEl && _analyticsDateFilter.preset !== 'custom') {
+    toEl.value = _analyticsDateFilter.endMs ? toDatetimeLocalValue(_analyticsDateFilter.endMs) : '';
+  }
+  const stEl = document.getElementById('analyticsRangeStatus');
+  if (stEl) {
+    if (!_analyticsDateFilter.startMs && !_analyticsDateFilter.endMs) {
+      stEl.textContent = 'Showing all recorded visitor activity';
+    } else {
+      const fmt = ms => ms ? new Date(ms).toLocaleString([], { month: 'short', day: '2-digit', hour: '2-digit', minute: '2-digit' }) : '...';
+      const labelMap = { today: 'Today', '24h': 'Last 24 Hours', '7d': 'Last 7 Days', custom: 'Custom Window' };
+      stEl.textContent = `${labelMap[_analyticsDateFilter.preset] || 'Filtered'}: ${fmt(_analyticsDateFilter.startMs)} → ${fmt(_analyticsDateFilter.endMs)}`;
+    }
+  }
+}
+
+function recomputeAnalyticsSummaryFromSessions(sessions) {
+  const list = Array.isArray(sessions) ? sessions : [];
+  const total = list.length;
+  let gatePassed = 0, submitted = 0, sumDur = 0, sumScroll = 0;
+  const funnel = { gate: 0, email_entered: 0, otp_sent: 0, otp_verified: 0, step0: 0, step1: 0, step2: 0, step3: 0, submitted: 0 };
+  const exits = {}, dropOffStages = {}, refusedFields = {}, countries = {}, cities = {}, devices = {}, languages = {}, errorCounts = {};
+  const otpStats = { requested: 0, verified: 0 };
+  const stepDurationSums = { gate: 0, otp: 0, step0: 0, step1: 0, step2: 0, step3: 0 };
+  let stepDurationCounts = 0;
+  const heatmapPoints = [];
+
+  list.forEach(r => {
+    const email = (r.email || '').trim().toLowerCase();
+    const maxStep = r.maxStep || 'gate';
+    const curStep = r.currentStep || 'gate';
+    const exitStat = r.exitStatus || 'active';
+    const otpState = r.otpState || 'none';
+    const rank = Number(r.maxRank || 0);
+
+    if (email) gatePassed++;
+    if (maxStep === 'submitted' || exitStat === 'submitted' || rank >= 8) submitted++;
+    sumDur += Number(r.durationSeconds || 0);
+    sumScroll += Number(r.scrollDepth || 0);
+
+    funnel.gate++;
+    if (rank >= 1) funnel.email_entered++;
+    if (rank >= 2) funnel.otp_sent++;
+    if (rank >= 3) funnel.otp_verified++;
+    if (rank >= 4) funnel.step0++;
+    if (rank >= 5) funnel.step1++;
+    if (rank >= 6) funnel.step2++;
+    if (rank >= 7) funnel.step3++;
+    if (rank >= 8) funnel.submitted++;
+
+    const dropStage = r.dropOffStage || 'left_landing_gate';
+    dropOffStages[dropStage] = (dropOffStages[dropStage] || 0) + 1;
+    if (maxStep !== 'submitted' && exitStat !== 'submitted') {
+      exits[curStep] = (exits[curStep] || 0) + 1;
+    }
+
+    (Array.isArray(r.refusedFields) ? r.refusedFields : []).forEach(rf => {
+      if (rf) refusedFields[rf] = (refusedFields[rf] || 0) + 1;
+    });
+    const country = (r.country || 'Unknown').trim() || 'Unknown';
+    countries[country] = (countries[country] || 0) + 1;
+    if (r.city) {
+      const cityKey = r.city + (country && country !== 'Unknown' ? ', ' + country : '');
+      cities[cityKey] = (cities[cityKey] || 0) + 1;
+    }
+    const dev = r.device || 'Desktop';
+    devices[dev] = (devices[dev] || 0) + 1;
+    if (r.language) languages[r.language] = (languages[r.language] || 0) + 1;
+    if (otpState === 'requested') otpStats.requested++;
+    if (otpState === 'verified') { otpStats.requested++; otpStats.verified++; }
+    if (r.stepDurations) {
+      stepDurationCounts++;
+      ['gate', 'otp', 'step0', 'step1', 'step2', 'step3'].forEach(sk => {
+        stepDurationSums[sk] += Number(r.stepDurations[sk] || 0);
+      });
+    }
+    (Array.isArray(r.lastErrors) ? r.lastErrors : []).forEach(erMsg => {
+      if (erMsg) errorCounts[erMsg] = (errorCounts[erMsg] || 0) + 1;
+    });
+    (Array.isArray(r.heatmapPoints) ? r.heatmapPoints : []).forEach(pt => {
+      if (heatmapPoints.length < 1000) heatmapPoints.push(pt);
+    });
+  });
+
+  const avgStepDurations = {};
+  if (stepDurationCounts > 0) {
+    ['gate', 'otp', 'step0', 'step1', 'step2', 'step3'].forEach(sk => {
+      avgStepDurations[sk] = Math.round(stepDurationSums[sk] / stepDurationCounts);
+    });
+  }
+
+  return {
+    totalVisitors: total,
+    gateVerifiedOrEntered: gatePassed,
+    submittedCount: submitted,
+    avgDuration: total ? Math.round(sumDur / total) : 0,
+    avgScroll: total ? Math.round(sumScroll / total) : 0,
+    funnel, exits, dropOffStages, refusedFields, countries, cities, devices, languages,
+    otpStats, avgStepDurations, errorCounts, heatmapPoints,
+    recentSessions: list
+  };
+}
+
+function applyActiveAnalyticsDateFilterToRaw(rawSummary) {
+  if (!rawSummary) return null;
+  const sMs = Number(_analyticsDateFilter.startMs || 0);
+  const eMs = Number(_analyticsDateFilter.endMs || 0);
+  if (!sMs && !eMs) return rawSummary;
+  const filteredSessions = (rawSummary.recentSessions || []).filter(r => {
+    const ms = parseAnalyticsSessionMs(r);
+    if (!ms) return false;
+    if (sMs && ms < sMs) return false;
+    if (eMs && ms > eMs) return false;
+    return true;
+  });
+  return recomputeAnalyticsSummaryFromSessions(filteredSessions);
+}
+
+function setAnalyticsDatePreset(preset) {
+  const now = Date.now();
+  let startMs = 0;
+  let endMs = 0;
+  if (preset === 'today') {
+    const d0 = new Date();
+    d0.setHours(0, 0, 0, 0);
+    startMs = d0.getTime();
+    const d1 = new Date();
+    d1.setHours(23, 59, 59, 999);
+    endMs = d1.getTime();
+  } else if (preset === '24h') {
+    startMs = now - 24 * 60 * 60 * 1000;
+    endMs = now;
+  } else if (preset === '7d') {
+    startMs = now - 7 * 24 * 60 * 60 * 1000;
+    endMs = now;
+  }
+  _analyticsDateFilter = { preset: preset || 'all', startMs, endMs };
+  updateAnalyticsDateRangeUi();
+  if (_rawAnalyticsSummary && preset === 'all') {
+    _cachedAnalyticsSummary = _rawAnalyticsSummary;
+    renderCuratorAnalyticsReport(_cachedAnalyticsSummary);
+  } else if (_rawAnalyticsSummary) {
+    _cachedAnalyticsSummary = applyActiveAnalyticsDateFilterToRaw(_rawAnalyticsSummary);
+    renderCuratorAnalyticsReport(_cachedAnalyticsSummary);
+  }
+  loadCuratorAnalyticsReport(true);
+}
+
+function applyAnalyticsCustomDateRange() {
+  const fromVal = document.getElementById('analyticsFromInput')?.value || '';
+  const toVal = document.getElementById('analyticsToInput')?.value || '';
+  if (!fromVal && !toVal) {
+    setAnalyticsDatePreset('all');
+    return;
+  }
+  const startMs = fromVal ? new Date(fromVal).getTime() : 0;
+  const endMs = toVal ? (new Date(toVal).getTime() + 59999) : 0;
+  if (fromVal && isNaN(startMs)) { showToast('Invalid From date/time.'); return; }
+  if (toVal && isNaN(endMs)) { showToast('Invalid To date/time.'); return; }
+  if (startMs && endMs && startMs > endMs) {
+    showToast('"From" date/time must be earlier than "To" date/time.');
+    return;
+  }
+  _analyticsDateFilter = { preset: 'custom', startMs: startMs || 0, endMs: endMs || 0 };
+  updateAnalyticsDateRangeUi();
+  if (_rawAnalyticsSummary) {
+    _cachedAnalyticsSummary = applyActiveAnalyticsDateFilterToRaw(_rawAnalyticsSummary);
+    renderCuratorAnalyticsReport(_cachedAnalyticsSummary);
+  }
+  loadCuratorAnalyticsReport(true);
+}
+
+async function loadCuratorAnalyticsReport(silentMissing) {
   if (!activeCuratorAuth || activeCuratorAuth.role !== 'main') return;
+  updateAnalyticsDateRangeUi();
+  const sMs = Number(_analyticsDateFilter.startMs || 0);
+  const eMs = Number(_analyticsDateFilter.endMs || 0);
   let summary = null;
   if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
     try {
@@ -13493,7 +13730,9 @@ async function loadCuratorAnalyticsReport() {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(curatorAuthPayload('getVisitorAnalytics', {
-          curatorEmail: activeCuratorAuth.email
+          curatorEmail: activeCuratorAuth.email,
+          startMs: sMs || 0,
+          endMs: eMs || 0
         }))
       });
       const data = await resp.json();
@@ -13504,14 +13743,15 @@ async function loadCuratorAnalyticsReport() {
       console.warn('Apps Script analytics fetch warning:', e);
     }
   }
-  if ((!summary || !summary.totalVisitors) && supabaseClient) {
+  if ((!summary || (!summary.totalVisitors && !sMs && !eMs)) && supabaseClient) {
     try {
-      const { data: rows, error } = await supabaseClient
-        .from('visitor_analytics')
-        .select('*')
+      let sbQuery = supabaseClient.from('visitor_analytics').select('*');
+      if (sMs) sbQuery = sbQuery.gte('updated_at', new Date(sMs).toISOString());
+      if (eMs) sbQuery = sbQuery.lte('updated_at', new Date(eMs).toISOString());
+      const { data: rows, error } = await sbQuery
         .order('updated_at', { ascending: false })
-        .limit(200);
-      if (!error && Array.isArray(rows) && rows.length > 0) {
+        .limit(500);
+      if (!error && Array.isArray(rows) && (rows.length > 0 || sMs || eMs)) {
         summary = buildSummaryFromSupabaseRows(rows);
       }
     } catch (sbErr) {
@@ -13519,9 +13759,15 @@ async function loadCuratorAnalyticsReport() {
     }
   }
   if (summary) {
-    _cachedAnalyticsSummary = summary;
-    renderCuratorAnalyticsReport(summary);
-  } else {
+    if (!sMs && !eMs) {
+      _rawAnalyticsSummary = summary;
+      _cachedAnalyticsSummary = summary;
+    } else {
+      // If backend doesn't yet return filteredByRange, filter sessions client-side too
+      _cachedAnalyticsSummary = summary.filteredByRange ? summary : applyActiveAnalyticsDateFilterToRaw(summary);
+    }
+    renderCuratorAnalyticsReport(_cachedAnalyticsSummary);
+  } else if (!silentMissing) {
     showToast('No analytics records yet, or deploy updated Code.gs / Supabase table.');
   }
 }
@@ -13749,7 +13995,8 @@ function exportCuratorAnalyticsCsv() {
   const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = 'rivani_visitor_analytics_' + new Date().toISOString().slice(0, 10) + '.csv';
+  const rangeTag = _analyticsDateFilter.preset === 'all' ? new Date().toISOString().slice(0, 10) : (_analyticsDateFilter.preset + '_' + new Date().toISOString().slice(0, 10));
+  a.download = 'rivani_visitor_analytics_' + rangeTag + '.csv';
   document.body.appendChild(a);
   a.click();
   document.body.removeChild(a);
