@@ -784,6 +784,9 @@
     }
 
     .landing-enter-btn {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
       width: 100%;
       margin-top: 0.75rem;
       padding: 0.95rem 1.5rem;
@@ -791,25 +794,187 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      background: var(--accent-red) !important;
-      color: #FFFFFF !important;
-      border: 1px solid var(--accent-red) !important;
+      background-color: #A31621;
+      color: #FFFFFF;
+      border: 1.5px solid #A31621;
       border-radius: 0 !important;
       box-shadow: none !important;
+      transition: background-color 0.65s ease, color 0.45s ease, border-color 0.45s ease, transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .landing-enter-btn:hover:not(:disabled) {
-      background: var(--text-primary) !important;
-      border-color: var(--text-primary) !important;
-      color: var(--bg-main) !important;
-      transform: none;
+    .landing-enter-btn::before,
+    .landing-enter-btn::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      transition: opacity 0.65s ease;
     }
 
-    .landing-enter-btn:disabled {
+    .landing-enter-btn::before {
+      z-index: -2;
+      opacity: 1;
+    }
+
+    /* Tactile archival paper & ink grain overlay across all 9 poster motifs */
+    .landing-enter-btn::after {
+      z-index: -1;
+      opacity: 0.28;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.22) 0.75px, transparent 0.75px),
+        radial-gradient(rgba(0, 0, 0, 0.22) 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+      background-position: 0 0, 7px 7px;
+      mix-blend-mode: overlay;
+    }
+
+    #enterPortalBtn.landing-enter-btn:hover:not(:disabled),
+    #enterPortalBtn.landing-enter-btn[data-poster-theme]:hover:not(:disabled) {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14) !important;
+      filter: brightness(1.06) contrast(1.04);
+    }
+
+    #enterPortalBtn.landing-enter-btn:disabled {
       background: var(--border-subtle) !important;
       border-color: var(--border-subtle) !important;
       color: var(--text-muted) !important;
       opacity: 1 !important;
+    }
+
+    /* 0: Urdu — Wine-Crimson Feather Ink Wash on Cream Parchment w/ Cobalt Hairline */
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="0"],
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="0"]:hover:not(:disabled) {
+      background-color: #6E102B;
+      color: #FFFFFF;
+      border-color: #1D4ED8;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="0"]::before {
+      background:
+        radial-gradient(ellipse 68% 150% at 22% 35%, rgba(166, 26, 67, 0.92) 0%, rgba(110, 16, 43, 0.85) 54%, transparent 82%),
+        radial-gradient(circle at 92% 85%, rgba(244, 234, 210, 0.34) 0%, transparent 45%),
+        linear-gradient(125deg, #5A0B22 0%, #891A3C 62%, #C9A989 100%);
+    }
+
+    /* 1: Telugu — Vermilion Red + Ultramarine Cobalt Intersecting Diagonal Brushstrokes */
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="1"],
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="1"]:hover:not(:disabled) {
+      background-color: #1932A6;
+      color: #FFFFFF;
+      border-color: #111111;
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
+    }
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="1"]::before {
+      background:
+        linear-gradient(128deg, rgba(228, 51, 28, 0.96) 0%, rgba(228, 51, 28, 0.92) 44%, transparent 48%),
+        linear-gradient(240deg, rgba(25, 50, 166, 0.96) 0%, rgba(25, 50, 166, 0.9) 52%, transparent 56%),
+        repeating-linear-gradient(115deg, rgba(243, 239, 230, 0.14) 0 4px, transparent 4px 11px),
+        linear-gradient(90deg, #E4331C 0%, #7C2E6B 50%, #1932A6 100%);
+    }
+
+    /* 2: Tamil — Forest Botanical Green Brush Band on Warm Sand Cream */
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="2"],
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="2"]:hover:not(:disabled) {
+      background-color: #185C33;
+      color: #FFFFFF;
+      border-color: #124426;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="2"]::before {
+      background:
+        linear-gradient(164deg, rgba(235, 230, 217, 0.24) 0%, transparent 32%),
+        repeating-linear-gradient(-12deg, rgba(38, 115, 68, 0.55) 0 3px, rgba(20, 74, 42, 0.55) 3px 8px),
+        linear-gradient(155deg, #15522D 0%, #246E42 74%, #D9D3C3 100%);
+    }
+
+    /* 3: Odia — Sky-Blue & Cobalt Halftone Dot-Matrix Gradient Sweep */
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="3"],
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="3"]:hover:not(:disabled) {
+      background-color: #1F4BB8;
+      color: #FFFFFF;
+      border-color: #163791;
+      text-shadow: 0 1px 2px rgba(10, 25, 70, 0.45);
+    }
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="3"]::before {
+      background-image:
+        radial-gradient(circle, rgba(255, 255, 255, 0.34) 1.55px, transparent 1.65px),
+        radial-gradient(circle, rgba(16, 40, 120, 0.35) 1.35px, transparent 1.45px),
+        linear-gradient(95deg, #5696E0 0%, #2758CB 44%, #16389A 100%);
+      background-size: 7px 7px, 7px 7px, 100% 100%;
+      background-position: 0 0, 3.5px 3.5px, 0 0;
+    }
+
+    /* 4: Marathi — Charcoal Ink Oval Brushstroke + Grainy Kraft Ochre */
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="4"],
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="4"]:hover:not(:disabled) {
+      background-color: #23221F;
+      color: #F6EFE2;
+      border-color: #23221F;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+    }
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="4"]::before {
+      background:
+        radial-gradient(ellipse 66% 120% at 50% 50%, rgba(20, 19, 17, 0.94) 0%, rgba(38, 36, 32, 0.88) 62%, rgba(214, 197, 169, 0.48) 100%),
+        repeating-radial-gradient(circle at 20% 50%, rgba(216, 200, 174, 0.12) 0 1px, transparent 1px 4px),
+        linear-gradient(105deg, #B5A184 0%, #2B2A26 32%, #1D1C1A 68%, #C4B093 100%);
+    }
+
+    /* 5: Kannada — Raw Vertical Ultramarine Brush Wash on Cotton Paper */
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="5"],
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="5"]:hover:not(:disabled) {
+      background-color: #132E96;
+      color: #FFFFFF;
+      border-color: #132E96;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="5"]::before {
+      background:
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 9px),
+        linear-gradient(90deg, #0E2375 0%, #1534A8 76%, rgba(21, 52, 168, 0.86) 89%, #DFDDD3 100%);
+    }
+
+    /* 6: Hindi — Full-Bleed Mottled Ultramarine / Indigo Ink Canvas */
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="6"],
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="6"]:hover:not(:disabled) {
+      background-color: #092096;
+      color: #FFFFFF;
+      border-color: #071975;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    }
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="6"]::before {
+      background:
+        radial-gradient(circle at 18% 28%, rgba(44, 82, 232, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 82% 72%, rgba(5, 18, 92, 0.72) 0%, transparent 52%),
+        linear-gradient(132deg, #081C85 0%, #1436C4 54%, #0A2299 100%);
+    }
+
+    /* 7: Gujarati — Golden Mustard Ochre Arc on Warm Kraft Paper */
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="7"],
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="7"]:hover:not(:disabled) {
+      background-color: #DF9120;
+      color: #111111;
+      border-color: #111111;
+      text-shadow: none;
+    }
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="7"]::before {
+      background:
+        radial-gradient(ellipse 75% 155% at 38% 55%, rgba(214, 132, 20, 0.96) 0%, rgba(227, 156, 46, 0.88) 58%, rgba(235, 221, 198, 0.94) 100%),
+        repeating-linear-gradient(45deg, rgba(166, 94, 8, 0.1) 0 2px, transparent 2px 7px);
+    }
+
+    /* 8: Bengali — Vibrant Vermilion Circle w/ Warm Paper Corner & Crisp Ink */
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="8"],
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="8"]:hover:not(:disabled) {
+      background-color: #EC3518;
+      color: #111111;
+      border-color: #111111;
+      text-shadow: none;
+    }
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="8"]::before {
+      background:
+        radial-gradient(circle at 52% 52%, rgba(242, 56, 26, 0.96) 0%, rgba(217, 38, 14, 0.92) 74%, rgba(239, 232, 218, 0.92) 100%),
+        linear-gradient(135deg, rgba(17, 17, 17, 0.08) 0%, transparent 40%);
     }
 
     /* Bottom Left Meta + Rotating Stamp */
@@ -1002,8 +1167,8 @@
     }
 
     .landing-enter-btn.is-disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
+      opacity: 0.92;
+      cursor: pointer;
     }
 
     .landing-otp-close-btn {
@@ -5347,7 +5512,7 @@
                 </div>
               </div>
 
-              <button type="button" id="enterPortalBtn" class="btn-primary landing-enter-btn is-disabled" aria-disabled="true">
+              <button type="button" id="enterPortalBtn" class="btn-primary landing-enter-btn is-disabled" data-poster-theme="0" aria-disabled="true">
                 ACCESS PORTAL &rarr;
               </button>
 
@@ -5687,7 +5852,7 @@
               </div>
 
               <div class="field-group">
-                <label for="email">Email Address <span class="required-symbol">*</span> <span style="color: var(--text-muted); font-size: 0.72rem;">(Editable anytime)</span></label>
+                <label for="email">Email Address <span class="required-symbol">*</span></label>
                 <input type="email" id="email" name="email" placeholder="aarav@example.in" required>
               </div>
             </div>
@@ -7317,7 +7482,7 @@
                     <button type="button" class="art-price-readmore-btn" aria-expanded="false" style="background: none; border: none; padding: 0; margin-left: 0.2rem; color: var(--accent-red); font-size: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;">(Read more)</button>
                   </div>
                   <div class="art-price-guidance-more" style="display: none; margin-top: 0.45rem; padding-top: 0.45rem; border-top: 1px dashed var(--border-subtle); color: var(--text-secondary);">
-                    Imagine showing a series of similar works in a gallery &mdash; at what price would most buyers feel confident purchasing right away? Please enter that realistic, sellable gallery price rather than a speculative valuation so we can actively represent and sell your work.
+                    Imagine showing a series of similar works in a gallery &mdash; at what price would most buyers feel confident purchasing right away? Please enter that realistic, sellable gallery price so we can actively represent and sell your work.
                   </div>
                 </div>
               </div>
@@ -15178,9 +15343,24 @@ function renderCuratorHeatmap() {
     }
   }
 }
+let _landingPosterCycleTimer = null;
+function startLandingPosterButtonCycle() {
+  if (!enterPortalBtn) return;
+  if (_landingPosterCycleTimer) clearInterval(_landingPosterCycleTimer);
+  let idx = parseInt(enterPortalBtn.getAttribute('data-poster-theme') || '0', 10) || 0;
+  enterPortalBtn.setAttribute('data-poster-theme', String(idx));
+  _landingPosterCycleTimer = setInterval(() => {
+    if (!enterPortalBtn) return;
+    if (landingGate && landingGate.classList.contains('hidden')) return;
+    idx = (idx + 1) % 9;
+    enterPortalBtn.setAttribute('data-poster-theme', String(idx));
+  }, 3000);
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   applyCuratorRouteMode();
   validateGateInputs();
+  startLandingPosterButtonCycle();
   if (IS_CURATOR_ROUTE) {
     setTimeout(() => {
       tryRestoreStickyMainCuratorSession();
