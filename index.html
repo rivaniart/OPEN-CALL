@@ -48,6 +48,7 @@
       --font-heading: 'Helvetica Neue', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-display: 'Helvetica Neue', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-body: 'Helvetica Neue', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
       --radius-sm: 0px;
       --radius-md: 0px;
@@ -658,11 +659,54 @@
 
     /* Asymmetric Split Layout */
     .brutalist-split-grid {
-      flex: 1;
+      flex: 0 0 auto;
       display: grid;
       grid-template-columns: 1.05fr 0.95fr;
-      min-height: 0;
+      min-height: calc(100vh - 135px);
       background: var(--bg-main);
+    }
+
+    .landing-benefits-section {
+      flex-shrink: 0;
+      border-top: 1px solid var(--text-primary);
+      background: var(--bg-main);
+      padding: 3rem 2rem 3.5rem;
+    }
+
+    .landing-benefits-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .landing-benefits-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .landing-benefits-kicker {
+      font-family: var(--font-heading);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+      margin-bottom: 0.35rem;
+    }
+
+    .landing-benefits-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin: 0;
     }
 
     .brutalist-left-pane {
@@ -3601,6 +3645,10 @@
     @media (max-width: 960px) {
       .brutalist-split-grid {
         grid-template-columns: 1fr;
+        min-height: auto;
+      }
+      .landing-benefits-section {
+        padding: 2.25rem 1.25rem 2.75rem;
       }
       .brutalist-left-pane {
         border-right: none;
@@ -5258,12 +5306,9 @@
           </div>
 
           <div class="landing-card">
-            <p class="landing-card-hint">01 / ENTER DETAILS TO LOGIN</p>
+            <p class="landing-card-hint">01 / ENTER YOUR EMAIL TO BEGIN</p>
             <form id="landingGateForm" onsubmit="return false;">
-              <div class="landing-field-group">
-                <label for="gatePhone">PHONE NUMBER</label>
-                <input type="tel" id="gatePhone" placeholder="+91 98200 00000" required>
-              </div>
+              <input type="hidden" id="gatePhone" value="">
 
               <div class="landing-field-group">
                 <label for="gateEmail">EMAIL ADDRESS</label>
@@ -5273,7 +5318,17 @@
               <button type="button" id="enterPortalBtn" class="btn-primary landing-enter-btn is-disabled" aria-disabled="true">
                 ACCESS PORTAL &rarr;
               </button>
-              <p style="margin: 0.7rem 0 0 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.45;">
+
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem;">
+                <button type="button" onclick="document.getElementById('landingBenefitsSection')?.scrollIntoView({ behavior: 'smooth' })" style="background: none; border: none; padding: 0; color: var(--accent-red); font-family: var(--font-heading); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;">
+                  What you could get &darr;
+                </button>
+                <button type="button" id="landingCuratorOtpBtn" onclick="triggerLandingCuratorOtpLogin()" style="background: none; border: none; padding: 0; color: var(--text-muted); font-family: var(--font-heading); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;">
+                  Curator Login (OTP) &rarr;
+                </button>
+              </div>
+
+              <p style="margin: 0.65rem 0 0 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.45;">
                 By continuing to use this website, you agree to our
                 <button type="button" onclick="openModal('privacyModal')" style="background:none;border:none;padding:0;color:var(--text-primary);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit;">Privacy Policy</button>
                 &amp;
@@ -5285,7 +5340,7 @@
         </div>
 
         <div class="brutalist-left-bottom">
-          <div class="brutalist-stamp-badge" onclick="document.getElementById('gatePhone').focus()" title="Begin Enrollment">
+          <div class="brutalist-stamp-badge" onclick="document.getElementById('gateEmail').focus()" title="Begin Enrollment">
             <svg class="brutalist-stamp-ring" viewBox="0 0 100 100">
               <defs>
                 <path id="stampCirclePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
@@ -5314,6 +5369,7 @@
         <!-- Mandatory Email OTP Card (Revealed Over Moving Artworks After Email + Phone Entry) -->
         <div id="landingOtpOverlay" class="landing-otp-overlay" aria-hidden="true">
           <div class="landing-otp-card" style="position: relative;">
+            <button type="button" id="closeOtpOverlayBtn" aria-label="Close OTP dialog" title="Close" style="position:absolute;top:0.8rem;right:0.85rem;background:transparent;border:1px solid var(--border-subtle);border-radius:999px;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;line-height:1;color:var(--text-muted);cursor:pointer;">&times;</button>
             <div class="landing-otp-kicker">QUICK EMAIL VERIFICATION</div>
             <h3 class="landing-otp-title">Enter the 6-digit OTP sent to your <span class="landing-otp-email-highlight">email</span></h3>
             <div class="landing-otp-row">
@@ -5325,7 +5381,7 @@
               <button type="button" id="resendOtpLink" class="landing-otp-resend-link">Resend OTP</button>
             </div>
             <p class="landing-otp-note">
-              Required for all artists &amp; curators. Sent via Gmail from Rivani Artist Connect &mdash; check Spam or Promotions if you don&rsquo;t see it right away. Need help? Contact us via email at <a href="mailto:artistconnect@rivaniart.com" style="color: var(--accent-red); font-weight: 700; text-decoration: underline;">artistconnect@rivaniart.com</a>.
+              Required for curators &amp; team portal access. Sent via Gmail from Rivani Artist Connect &mdash; check Spam or Promotions if you don&rsquo;t see it right away. Need help? Contact us via email at <a href="mailto:artistconnect@rivaniart.com" style="color: var(--accent-red); font-weight: 700; text-decoration: underline;">artistconnect@rivaniart.com</a>.
             </p>
           </div>
         </div>
@@ -5333,6 +5389,62 @@
         <div class="brutalist-art-caption">ARCHIVE SELECTION // MONOCHROME</div>
       </div>
     </div>
+
+    <!-- FRONT PAGE: WHAT YOU COULD GET — FOR SELECTED ARTISTS -->
+    <section id="landingBenefitsSection" class="landing-benefits-section" aria-labelledby="landingBenefitsHeading">
+      <div class="landing-benefits-inner">
+        <div class="landing-benefits-head">
+          <div>
+            <div class="landing-benefits-kicker">What You Could Get</div>
+            <h2 id="landingBenefitsHeading" class="landing-benefits-title">Rivani Artist&rsquo;s Inner Circle</h2>
+            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0.5rem 0 0 0; max-width: 680px; line-height: 1.6;">
+              While <strong>all artists</strong> are welcome to enroll for gallery representation and sales, selected artists receive direct access to Rivani&rsquo;s flagship exhibition network and Inner Circle support:
+            </p>
+          </div>
+          <span class="inner-circle-badge">FOR SELECTED ARTISTS</span>
+        </div>
+
+        <ul class="inner-circle-grid">
+          <li class="inner-circle-item">
+            <span class="inner-circle-num">01</span> <span><strong>Pan-India Gallery Shows &amp; Representation:</strong> Opportunities for solo and group shows in the best galleries all over India, including Rivani&rsquo;s own upcoming galleries.</span>
+          </li>
+          <li class="inner-circle-item">
+            <span class="inner-circle-num">02</span> <span><strong>Complimentary Art Materials:</strong> Complimentary supplies from leading Indian and global art brands <span style="font-size: 0.7rem; color: var(--text-muted);">(*T&amp;C Apply)</span>.</span>
+          </li>
+          <li class="inner-circle-item">
+            <span class="inner-circle-num">03</span> <span><strong>Master Mentorship:</strong> Direct 1-on-1 mentorship &amp; masterclasses from leading artists.</span>
+          </li>
+          <li class="inner-circle-item">
+            <span class="inner-circle-num">04</span> <span><strong>Studio Space Access:</strong> Free access to shared studio spaces and creative residency hubs.</span>
+          </li>
+          <li class="inner-circle-item">
+            <span class="inner-circle-num">05</span> <span><strong>Professional Photography:</strong> High-resolution studio photography &amp; digitization of your works.</span>
+          </li>
+          <li class="inner-circle-item">
+            <span class="inner-circle-num">06</span> <span><strong>Free Framing &amp; Logistics:</strong> Complimentary framing, packing, and white-glove shipping for selected works.</span>
+          </li>
+          <li class="inner-circle-item">
+            <span class="inner-circle-num">07</span> <span><strong>Grants &amp; Scholarships:</strong> Pre-qualification for upcoming Rivani Grants &amp; Talent Scholarships.</span>
+          </li>
+          <li class="inner-circle-item">
+            <span class="inner-circle-num">08</span> <span><strong>Dedicated Marketing Spends:</strong> Promoted across all Rivani platforms with real marketing ad budgets.</span>
+          </li>
+          <li class="inner-circle-item">
+            <span class="inner-circle-num">09</span> <span><strong>1-on-1 Listing Advisory:</strong> Dedicated consultations to optimize your artwork listings &amp; pricing.</span>
+          </li>
+          <li class="inner-circle-item">
+            <span class="inner-circle-num">10</span> <span><strong>Global Sales &amp; Export Assistance:</strong> Complete handling of international buyer inquiries &amp; cross-border payments.</span>
+          </li>
+        </ul>
+
+        <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.15rem; border-top: 1px solid var(--border-subtle);">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Enter your email at the top of the page to submit your portfolio — takes just a few minutes.</span>
+          <button type="button" class="btn-primary" onclick="document.getElementById('landingGate').scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.getElementById('gateEmail')?.focus(), 250);" style="border-radius: 999px; padding: 0.65rem 1.35rem; font-size: 0.74rem;">
+            Apply Above &uarr;
+          </button>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- Generative Ambient Particle Canvas -->
@@ -5540,15 +5652,15 @@
               </div>
 
               <div class="field-group">
-                <label for="email">Email Address <span class="required-symbol">*</span></label>
+                <label for="email">Email Address <span class="required-symbol">*</span> <span style="color: var(--text-muted); font-size: 0.72rem;">(Editable anytime)</span></label>
                 <input type="email" id="email" name="email" placeholder="aarav@example.in" required>
               </div>
             </div>
 
             <div class="grid-2">
               <div class="field-group">
-                <label for="phone">Phone Number <span class="required-symbol">*</span></label>
-                <input type="tel" id="phone" name="phone" placeholder="+91 98200 00000" required>
+                <label for="phone">Phone Number <span style="color: var(--text-muted); font-size: 0.72rem;">(Optional here &middot; Confirmed on final step)</span></label>
+                <input type="tel" id="phone" name="phone" placeholder="+91 98200 00000">
               </div>
 
               <div class="field-group">
@@ -5913,10 +6025,30 @@
                   Enroll me for the &ldquo;RIVANI Grant&rdquo; automatically from this application
                 </span>
                 <span style="display: block; font-size: 0.8rem; color: var(--text-secondary); line-height: 1.55; margin-top: 0.25rem;">
-                  Your current portfolio will automatically carry forward into the upcoming RIVANI Grant &amp; Scholarship cycle. When the scholarship portal opens, we will email you — and you can log in using your same email and OTP anytime to add or update works.
+                  Your current portfolio will automatically carry forward into the upcoming RIVANI Grant &amp; Scholarship cycle. When the scholarship portal opens, we will email you — and you can log in using your same email anytime to add or update works.
                 </span>
               </span>
             </label>
+          </div>
+
+          <!-- FINAL STEP CONTACT CONFIRMATION (EDITABLE EMAIL + PHONE FOR SELECTION CONTACT) -->
+          <div id="finalContactSection" style="margin-top: 1.25rem; padding: 1.15rem 1.25rem; background: var(--bg-surface-solid); border: 1px solid var(--border-strong); border-radius: 14px;">
+            <div style="font-family: var(--font-heading); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent-red); margin-bottom: 0.3rem;">
+              Contact Details Once Selected
+            </div>
+            <p style="font-size: 0.82rem; color: var(--text-secondary); margin: 0 0 0.9rem 0; line-height: 1.5;">
+              Please provide or confirm the email address and phone number where we can reach you once your work is selected (you can update either field below).
+            </p>
+            <div class="grid-2" style="gap: 0.85rem;">
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="finalContactEmail">Contact Email <span class="required-symbol">*</span></label>
+                <input type="email" id="finalContactEmail" placeholder="artist@domain.com" oninput="syncFinalContactField('email', this.value)" required>
+              </div>
+              <div class="field-group" style="margin-bottom: 0;">
+                <label for="finalContactPhone">Phone / WhatsApp Number <span class="required-symbol">*</span></label>
+                <input type="tel" id="finalContactPhone" placeholder="+91 98200 00000" oninput="syncFinalContactField('phone', this.value)" required>
+              </div>
+            </div>
           </div>
 
           <div style="margin-top: 1.15rem; padding: 0.85rem 1.15rem; background: var(--bg-input); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); font-size: 0.825rem; color: var(--text-secondary); line-height: 1.5;">
@@ -5987,15 +6119,15 @@
             <h3 style="font-family: var(--font-heading); font-size: 1.2rem; color: var(--text-primary); margin: 0; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em;">
               RIVANI ARTIST'S INNER CIRCLE
             </h3>
-            <span class="inner-circle-badge">SELECT ARTISTS ONLY</span>
+            <span class="inner-circle-badge">FOR SELECTED ARTISTS</span>
           </div>
           <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.4rem; line-height: 1.65;">
-            While <strong>all artists</strong> are welcome to enroll for gallery representation and sales, completing your profile and uploading comprehensive artwork guidelines qualifies your application for curatorial evaluation into the <strong>Rivani Artist's Inner Circle</strong>:
+            While <strong>all artists</strong> are welcome to enroll for gallery representation and sales, completing your profile and uploading comprehensive artwork details qualifies your application for curatorial evaluation into the <strong>Rivani Artist's Inner Circle</strong>:
           </p>
 
           <ul class="inner-circle-grid">
             <li class="inner-circle-item">
-              <span class="inner-circle-num">01</span> <span><strong>Dedicated Marketing Spends:</strong> Promoted across all Rivani platforms with real marketing ad budgets.</span>
+              <span class="inner-circle-num">01</span> <span><strong>Pan-India Gallery Shows &amp; Representation:</strong> Opportunities for solo and group shows in the best galleries all over India, including Rivani&rsquo;s own upcoming galleries.</span>
             </li>
             <li class="inner-circle-item">
               <span class="inner-circle-num">02</span> <span><strong>Complimentary Art Materials:</strong> Complimentary supplies from leading Indian and global art brands <span style="font-size: 0.7rem; color: var(--text-muted);">(*T&amp;C Apply)</span>.</span>
@@ -6016,7 +6148,7 @@
               <span class="inner-circle-num">07</span> <span><strong>Grants &amp; Scholarships:</strong> Pre-qualification for upcoming Rivani Grants &amp; Talent Scholarships.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">08</span> <span><strong>Pan-India Gallery Representation:</strong> Representation in physical Rivani galleries nationwide and group shows.</span>
+              <span class="inner-circle-num">08</span> <span><strong>Dedicated Marketing Spends:</strong> Promoted across all Rivani platforms with real marketing ad budgets.</span>
             </li>
             <li class="inner-circle-item">
               <span class="inner-circle-num">09</span> <span><strong>1-on-1 Listing Advisory:</strong> Dedicated consultations to optimize your artwork listings &amp; pricing.</span>
@@ -7328,8 +7460,8 @@
         <div class="faq-guide-grid">
           <div class="faq-guide-step">
             <div class="faq-guide-num">Step 01 &bull; Login</div>
-            <div class="faq-guide-title">Verify Email via OTP</div>
-            <div class="faq-guide-desc">Enter your phone number and email address on the home screen, then enter the verification code sent to your email.</div>
+            <div class="faq-guide-title">Enter Your Email</div>
+            <div class="faq-guide-desc">Enter your email address on the home screen to enter the portal immediately (curators use Email OTP).</div>
           </div>
           <div class="faq-guide-step">
             <div class="faq-guide-num">Step 02 &bull; Dossier</div>
@@ -7361,7 +7493,7 @@
               <span class="faq-chevron">+</span>
             </button>
             <div class="faq-answer">
-              On the landing screen, enter your <strong>10-digit Phone Number</strong> and <strong>Email Address</strong>. Enter the 6-digit verification code sent to your email address and click <strong>Verify</strong> to enter the portal.
+              On the landing screen, enter your <strong>Email Address</strong> and click <strong>Access Portal</strong> to begin right away. On the final review step, you can confirm or update both your contact email and phone number where we can reach you once selected. <em>(Curators and team members sign in via the OTP login link.)</em>
             </div>
           </div>
 
@@ -8297,7 +8429,7 @@ const landingOtpStatus = document.getElementById('landingOtpStatus');
 async function sendLandingOtp(emailVal, phoneVal, isResend) {
 const emailClean = (emailVal || '').trim().toLowerCase();
 const phoneClean = (phoneVal || '').trim();
-if (!emailClean || !phoneClean) return;
+if (!emailClean) return;
 if (!isResend && _lastAutoOtpEmail === emailClean) return;
 const nowMs = Date.now();
 if (nowMs < _otpCooldownUntil) {
@@ -8375,7 +8507,7 @@ throw new Error('Verification service unavailable');
 async function verifyOtpToken(token) {
 if (_isVerifyingOtp || isOtpVerified) return;
 const emailVal = gateEmail.value.trim().toLowerCase();
-const phoneVal = gatePhone.value.trim();
+const phoneVal = gatePhone ? gatePhone.value.trim() : '';
 if (!emailVal || !token || token.length < 6) return;
 _isVerifyingOtp = true;
 window._otpFlowHandlingRedirect = true;
@@ -8430,7 +8562,7 @@ window._otpFlowHandlingRedirect = false;
 }
 }
 
-function getGateValidationError(email, phone) {
+function getGateValidationError(email, phone, requirePhone) {
 if (!email) return 'Please enter your email address.';
 if (/\s/.test(email)) return 'Your email address cannot contain spaces.';
 if (!email.includes('@')) return 'Your email address is missing an "@" symbol (e.g. artist@domain.com).';
@@ -8446,38 +8578,55 @@ return 'Your email address must end with a valid domain extension like .com, .in
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
 return 'Please enter a valid email address (e.g. artist@domain.com).';
 }
-if (!phone) return 'Please enter your phone number.';
-const digitCount = (phone.match(/\d/g) || []).length;
-if (digitCount < 10) return 'Your phone number must include at least 10 digits.';
-if (!/^[\+\d\s\-\(\)]{10,20}$/.test(phone)) return 'Please enter a valid phone number using digits, +, spaces, or dashes.';
+if (requirePhone) {
+  if (!phone) return 'Please enter your phone number.';
+  const digitCount = (phone.match(/\d/g) || []).length;
+  if (digitCount < 10) return 'Your phone number must include at least 10 digits.';
+  if (!/^[\+\d\s\-\(\)]{10,20}$/.test(phone)) return 'Please enter a valid phone number using digits, +, spaces, or dashes.';
+}
 return null;
 }
 
 function validateGateInputs() {
 const email = gateEmail.value.trim();
-const phone = gatePhone.value.trim();
-const otpOverlay = document.getElementById('landingOtpOverlay');
-const err = getGateValidationError(email, phone);
+const err = getGateValidationError(email, '', false);
 if (!err) {
 enterPortalBtn.classList.remove('is-disabled');
 enterPortalBtn.setAttribute('aria-disabled', 'false');
-if (otpOverlay && otpOverlay.dataset.dismissed !== 'true') {
-otpOverlay.classList.add('visible');
-otpOverlay.setAttribute('aria-hidden', 'false');
-}
 clearTimeout(_leadCaptureTimer);
-_leadCaptureTimer = setTimeout(() => recordArtistLead(email, phone, { status: 'GATE_ENTERED' }), 800);
-clearTimeout(_autoOtpTimer);
-_autoOtpTimer = setTimeout(() => sendLandingOtp(email, phone, false), 900);
+_leadCaptureTimer = setTimeout(() => recordArtistLead(email, '', { status: 'GATE_ENTERED' }), 800);
 } else {
 enterPortalBtn.classList.add('is-disabled');
 enterPortalBtn.setAttribute('aria-disabled', 'true');
 clearTimeout(_autoOtpTimer);
+const otpOverlay = document.getElementById('landingOtpOverlay');
 if (otpOverlay) {
 otpOverlay.classList.remove('visible');
 otpOverlay.setAttribute('aria-hidden', 'true');
 }
 }
+}
+
+function triggerLandingCuratorOtpLogin() {
+  const emailVal = gateEmail ? gateEmail.value.trim() : '';
+  const err = getGateValidationError(emailVal, '', false);
+  if (err) {
+    showToast('Enter your curator email address first to receive an OTP.');
+    if (gateEmail) gateEmail.focus();
+    return;
+  }
+  const emailLower = emailVal.toLowerCase();
+  const phoneVal = gatePhone ? gatePhone.value.trim() : '';
+  const otpOvReq = document.getElementById('landingOtpOverlay');
+  if (otpOvReq) {
+    otpOvReq.dataset.dismissed = 'false';
+    otpOvReq.classList.add('visible');
+    otpOvReq.setAttribute('aria-hidden', 'false');
+  }
+  if (landingOtpStatus) landingOtpStatus.textContent = 'Sending 6-digit Curator OTP via Gmail to ' + emailVal + '...';
+  if (typeof sendLandingOtp === 'function') sendLandingOtp(emailLower, phoneVal, false);
+  const gInp = document.getElementById('gateOtpInput');
+  if (gInp) setTimeout(() => gInp.focus(), 120);
 }
 
 const closeOtpOverlayBtn = document.getElementById('closeOtpOverlayBtn');
@@ -8495,7 +8644,7 @@ otpOverlay.setAttribute('aria-hidden', 'true');
 if (resendOtpLink) {
 resendOtpLink.addEventListener('click', () => {
 const emailVal = gateEmail.value.trim();
-const phoneVal = gatePhone.value.trim();
+const phoneVal = gatePhone ? gatePhone.value.trim() : '';
 sendLandingOtp(emailVal, phoneVal, true);
 });
 }
@@ -8604,19 +8753,21 @@ validateGateInputs();
 gateEmail.addEventListener('blur', () => {
 const email = gateEmail.value.trim();
 if (email) {
-const err = getGateValidationError(email, '9999999999');
+const err = getGateValidationError(email, '', false);
 if (err) showToast(err);
 }
 });
-gatePhone.addEventListener('input', validateGateInputs);
-gatePhone.addEventListener('blur', () => {
-const phone = gatePhone.value.trim();
-if (phone) {
-const err = getGateValidationError('artist@domain.com', phone);
-if (err) showToast(err);
+if (gatePhone) {
+  gatePhone.addEventListener('input', validateGateInputs);
+  gatePhone.addEventListener('blur', () => {
+    const phone = gatePhone.value.trim();
+    if (phone) {
+      const err = getGateValidationError('artist@domain.com', phone, true);
+      if (err) showToast(err);
+    }
+  });
 }
-});
-[gateEmail, gatePhone].forEach(el => {
+[gateEmail, gatePhone].filter(Boolean).forEach(el => {
 el.addEventListener('keydown', (e) => {
 if (e.key === 'Enter') {
 e.preventDefault();
@@ -8637,31 +8788,20 @@ return count;
 let currentArtistLoginCount = 1;
 enterPortalBtn.addEventListener('click', async () => {
 const emailVal = gateEmail.value.trim();
-const phoneVal = gatePhone.value.trim();
-const gateErr = getGateValidationError(emailVal, phoneVal);
+const phoneVal = gatePhone ? gatePhone.value.trim() : '';
+const gateErr = getGateValidationError(emailVal, '', false);
 if (gateErr) {
 showToast(gateErr);
-if (gateErr.toLowerCase().includes('email')) gateEmail.focus();
-else gatePhone.focus();
+gateEmail.focus();
 return;
 }
 const emailLower = emailVal.toLowerCase();
-if (!isOtpVerified || verifiedOtpEmail !== emailLower) {
-  await checkAndEnableCuratorRole(emailLower);
-  const otpOvReq = document.getElementById('landingOtpOverlay');
-  if (otpOvReq) {
-    otpOvReq.dataset.dismissed = 'false';
-    otpOvReq.classList.add('visible');
-    otpOvReq.setAttribute('aria-hidden', 'false');
+const isKnownCuratorAccount = (emailLower === 'curator@rivaniart.com') || (assignedCuratorProfile && assignedCuratorProfile.email === emailLower);
+if (isKnownCuratorAccount) {
+  if (!isOtpVerified || verifiedOtpEmail !== emailLower) {
+    triggerLandingCuratorOtpLogin();
+    return;
   }
-  if (landingOtpStatus) landingOtpStatus.textContent = 'Please verify the 6-digit OTP sent via Gmail to ' + emailVal;
-  showToast('Email verification: enter the 6-digit code sent to ' + emailVal);
-  if (typeof sendLandingOtp === 'function') sendLandingOtp(emailLower, phoneVal, false);
-  const gInp = document.getElementById('gateOtpInput');
-  if (gInp) setTimeout(() => gInp.focus(), 100);
-  return;
-}
-if (emailLower === 'curator@rivaniart.com' || (assignedCuratorProfile && assignedCuratorProfile.email === emailLower)) {
   loginCurator(emailVal, phoneVal, true);
   return;
 }
@@ -8671,10 +8811,13 @@ currentArtistLoginCount = getArtistLoginCount(emailVal);
 const step1EmailEl = document.getElementById('email');
 if (step1EmailEl) {
   step1EmailEl.value = emailVal;
-  step1EmailEl.readOnly = true;
-  step1EmailEl.title = 'Verified via Email OTP';
+  step1EmailEl.readOnly = false;
+  step1EmailEl.title = 'You can update your contact email here or on the final submission step';
 }
-document.getElementById('phone').value = phoneVal;
+const step1PhoneEl = document.getElementById('phone');
+if (step1PhoneEl && phoneVal && !step1PhoneEl.value) {
+  step1PhoneEl.value = phoneVal;
+}
 landingGate.classList.add('hidden');
 const otpOv = document.getElementById('landingOtpOverlay');
 if (otpOv) {
@@ -8683,9 +8826,9 @@ otpOv.setAttribute('aria-hidden', 'true');
 }
 
 let restoredCrossDevice = false;
-if (supabaseClient) {
+if (supabaseClient && isOtpVerified && verifiedOtpEmail === emailLower) {
 try {
-const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', emailVal.toLowerCase()).maybeSingle();
+const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', emailLower).maybeSingle();
 if (appRow && appRow.form_snapshot && typeof applyFormSnapshot === 'function') {
 applyFormSnapshot(appRow.form_snapshot);
 restoredCrossDevice = true;
@@ -8693,12 +8836,13 @@ restoredCrossDevice = true;
 } catch (e) {}
 }
 
-const savedProfileJSON = localStorage.getItem('rivani_artist_profile_' + emailVal.toLowerCase());
+const savedProfileJSON = localStorage.getItem('rivani_artist_profile_' + emailLower);
 if (savedProfileJSON) {
 try {
 const profile = JSON.parse(savedProfileJSON);
 populateRetainedProfile(profile);
-showToast('Welcome back, ' + (profile.fullName || 'Artist') + '! Your profile has been loaded.');
+if (step1EmailEl && !step1EmailEl.value) step1EmailEl.value = emailVal;
+showToast('Welcome back, ' + (profile.fullName || 'Artist') + '! Your saved details are ready.');
 } catch (e) {
 console.warn('Profile parse error:', e);
 }
@@ -8709,6 +8853,7 @@ showToast('Welcome to Rivani Artist Connect!');
 }
 goToStep(1);
 saveDraft();
+ensureDraftDriveFolder();
 recordArtistLead(emailVal, phoneVal, { status: 'PORTAL_ENTERED' });
 logArtistActivityToSupabase('portal_login', 'Artist entered portal (login #' + currentArtistLoginCount + ')');
 });
@@ -9287,12 +9432,17 @@ function validateStep1() {
 const missing = [];
 const name = document.getElementById('fullName').value.trim();
 const email = document.getElementById('email').value.trim();
-const phone = document.getElementById('phone').value.trim();
 const birthDate = document.getElementById('birthDate').value.trim();
 const practiceYears = document.getElementById('practiceYears').value;
 if (!name) missing.push('Full Name');
 if (!email) missing.push('Email Address');
-if (!phone) missing.push('Phone Number');
+else {
+  const emailErr = getGateValidationError(email, '', false);
+  if (emailErr) {
+    showToast(emailErr);
+    return false;
+  }
+}
 if (!birthDate) {
 missing.push('Year of Birth');
 } else {
@@ -9371,10 +9521,31 @@ function calculateProgress() {
   const total = fields.length + 3;
   return Math.min(100, Math.round((filled / total) * 100));
 }
+function syncFinalContactField(kind, val) {
+  if (kind === 'email') {
+    const emailEl = document.getElementById('email');
+    const sumEmail = document.getElementById('summaryEmail');
+    if (emailEl) emailEl.value = val;
+    if (sumEmail) sumEmail.textContent = (val || '').trim() || '-';
+  } else if (kind === 'phone') {
+    const phoneEl = document.getElementById('phone');
+    const sumPhone = document.getElementById('summaryPhone');
+    if (phoneEl) phoneEl.value = val;
+    if (sumPhone) sumPhone.textContent = (val || '').trim() || '-';
+  }
+  saveDraft();
+}
+
 function populateSummary() {
+  const curEmailVal = document.getElementById('email')?.value.trim() || '';
+  const curPhoneVal = document.getElementById('phone')?.value.trim() || '';
+  const finalEmIn = document.getElementById('finalContactEmail');
+  const finalPhIn = document.getElementById('finalContactPhone');
+  if (finalEmIn) finalEmIn.value = curEmailVal;
+  if (finalPhIn) finalPhIn.value = curPhoneVal;
   document.getElementById('summaryName').textContent = document.getElementById('fullName')?.value.trim() || '-';
-  document.getElementById('summaryEmail').textContent = document.getElementById('email')?.value.trim() || '-';
-  document.getElementById('summaryPhone').textContent = document.getElementById('phone')?.value.trim() || '-';
+  document.getElementById('summaryEmail').textContent = curEmailVal || '-';
+  document.getElementById('summaryPhone').textContent = curPhoneVal || '-';
   document.getElementById('summaryLocation').textContent = document.getElementById('locationPracticeBirth')?.value.trim() || '-';
   document.getElementById('summaryBirthDate').textContent = document.getElementById('birthDate')?.value.trim() || '-';
   document.getElementById('summaryPracticeYears').textContent = document.getElementById('practiceYears')?.value || '-';
@@ -10294,6 +10465,9 @@ localStorage.setItem('rivani_open_call_draft', JSON.stringify(draft));
 } catch (err) {
 console.warn('Draft storage limit reached (large artwork images). Basic form text saved.', err);
 }
+if (typeof scheduleDriveDraftProfileSync === 'function' && (!landingGate || landingGate.classList.contains('hidden'))) {
+  scheduleDriveDraftProfileSync(false);
+}
 clearTimeout(_activityLogTimer);
 _activityLogTimer = setTimeout(() => {
 logArtistActivityToSupabase('form_change', 'Updated fields on step ' + currentStep);
@@ -10424,9 +10598,18 @@ showToast('Draft cleared.');
 document.addEventListener('visibilitychange', () => {
 if (document.visibilityState === 'hidden') {
 saveDraft();
+if (window._driveDraftDirty && typeof scheduleDriveDraftProfileSync === 'function') {
+  scheduleDriveDraftProfileSync(true);
+}
 }
 });
 window.addEventListener('pagehide', () => saveDraft());
+const _fullNameElForSync = document.getElementById('fullName');
+if (_fullNameElForSync) {
+  _fullNameElForSync.addEventListener('blur', () => {
+    if (typeof scheduleDriveDraftProfileSync === 'function') scheduleDriveDraftProfileSync(true);
+  });
+}
 ['fullName', 'email', 'phone', 'locationPracticeBirth', 'birthDate', 'education', 'practiceYears', 'artGenre', 'galleryRep', 'exhibitions', 'awards', 'socialLinks'].forEach(id => {
 const el = document.getElementById(id);
 if (el) el.addEventListener('input', saveDraft);
@@ -10442,6 +10625,19 @@ console.warn('Sparkle audio error:', e);
 }
 preSubmitBtn.addEventListener('click', () => {
 playSparkleSound();
+const fEmEl = document.getElementById('finalContactEmail');
+const fPhEl = document.getElementById('finalContactPhone');
+const finalEmailVal = (fEmEl ? fEmEl.value : (document.getElementById('email')?.value || '')).trim();
+const finalPhoneVal = (fPhEl ? fPhEl.value : (document.getElementById('phone')?.value || '')).trim();
+if (document.getElementById('email')) document.getElementById('email').value = finalEmailVal;
+if (document.getElementById('phone')) document.getElementById('phone').value = finalPhoneVal;
+const contactErr = getGateValidationError(finalEmailVal, finalPhoneVal, true);
+if (contactErr) {
+  showToast(contactErr + ' (Required so we can contact you once selected.)');
+  if (contactErr.toLowerCase().includes('email') && fEmEl) fEmEl.focus();
+  else if (fPhEl) fPhEl.focus();
+  return;
+}
 if (!validateStep1() || !validateStep2()) return;
 _skipFinalOtpOnce = false;
 const tips = [];
@@ -10571,6 +10767,8 @@ async function uploadLargeFileToDriveChunked(file, folderId, onProgress) {
 
 window._draftUploadState = {
   folderId: '',
+  createdStamp: '',
+  lastSummarySig: '',
   folderPromise: null,
   uploadedSlots: {},
   uploadedSizes: {},
@@ -10578,8 +10776,12 @@ window._draftUploadState = {
 };
 
 function resetDraftUploadState() {
+  clearTimeout(window._driveDraftSyncTimer);
+  window._driveDraftDirty = false;
   window._draftUploadState = {
     folderId: '',
+    createdStamp: '',
+    lastSummarySig: '',
     folderPromise: null,
     uploadedSlots: {},
     uploadedSizes: {},
@@ -10587,27 +10789,76 @@ function resetDraftUploadState() {
   };
 }
 
+function buildLiveDraftSummaryText() {
+  const getV = (id) => (document.getElementById(id)?.value || '').trim();
+  const fullName = getV('fullName') || 'Not yet entered';
+  const email = getV('email') || (gateEmail?.value || '').trim() || 'Not yet entered';
+  const phone = getV('phone') || 'Not yet entered';
+  const artLines = [];
+  document.querySelectorAll('.artwork-card').forEach((card, idx) => {
+    const t = card.querySelector('.art-title')?.value?.trim() || '';
+    const y = card.querySelector('.art-year')?.value?.trim() || '';
+    const m = card.querySelector('.art-medium')?.value?.trim() || '';
+    const l = card.querySelector('.art-length')?.value?.trim() || '';
+    const b = card.querySelector('.art-breadth')?.value?.trim() || '';
+    const p = card.querySelector('.art-price')?.value?.trim() || '';
+    if (t || m || l || b || p) {
+      artLines.push(`  ${idx + 1}. ${t || 'Untitled'} (${y || 'N/A'}) | Medium: ${m || 'N/A'} | Size: ${(l && b) ? (l + 'x' + b) : 'N/A'} | Price: ${p || 'N/A'}`);
+    }
+  });
+  return [
+    'RIVANI ARTIST CONNECT - LIVE DRAFT APPLICATION',
+    'Last Updated: ' + new Date().toLocaleString(),
+    '------------------------------------------------------------',
+    'Full Name: ' + fullName,
+    'Email: ' + email,
+    'Phone: ' + phone,
+    'Year of Birth: ' + (getV('birthDate') || 'N/A'),
+    'Location (Current & Birth): ' + (getV('locationPracticeBirth') || 'N/A'),
+    'Practice Duration: ' + (getV('practiceYears') || 'N/A'),
+    'Genre / Style: ' + (getV('artGenre') || 'N/A'),
+    'Education: ' + (getV('education') || 'N/A'),
+    'Gallery Representation: ' + (getV('galleryRep') || 'N/A'),
+    'Exhibitions: ' + (getV('exhibitions') || 'N/A'),
+    'Awards: ' + (getV('awards') || 'N/A'),
+    'Portfolio / Social Links: ' + (getV('socialLinks') || 'N/A'),
+    'Cloud Portfolio Link: ' + (getV('cloudLinkInput') || 'N/A'),
+    '------------------------------------------------------------',
+    'Artist Statement:',
+    getV('artistStatement') || 'Not yet entered',
+    '------------------------------------------------------------',
+    'Artworks Logged (' + artLines.length + '):',
+    artLines.length ? artLines.join('\n') : '  None logged yet'
+  ].join('\n');
+}
+
 async function ensureDraftDriveFolder() {
   const st = window._draftUploadState;
   if (st.folderId) return st.folderId;
   if (st.folderPromise) return st.folderPromise;
   if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) return '';
+  if (activeCuratorAuth && activeCuratorAuth.token) return '';
   st.folderPromise = (async () => {
     try {
       const artistNameVal = document.getElementById('fullName')?.value?.trim() || 'Artist';
       const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim();
+      const summaryText = buildLiveDraftSummaryText();
       const resp = await fetch(APPS_SCRIPT_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
           action: 'initDraftDriveFolder',
           email: emailVal,
-          artistName: artistNameVal
+          artistName: artistNameVal,
+          summaryText: summaryText
         })
       });
       const data = await resp.json();
       if (data && data.status === 'success' && data.draftFolderId) {
         st.folderId = data.draftFolderId;
+        if (data.draftCreatedStamp) st.createdStamp = data.draftCreatedStamp;
+        st.lastSummarySig = (artistNameVal + '::' + summaryText.replace(/Last Updated:.*\n/, ''));
+        window._driveDraftDirty = false;
         return st.folderId;
       }
     } catch (e) {
@@ -10617,6 +10868,60 @@ async function ensureDraftDriveFolder() {
     return '';
   })();
   return st.folderPromise;
+}
+
+function scheduleDriveDraftProfileSync(immediate) {
+  if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http')) return;
+  if (activeCuratorAuth && activeCuratorAuth.token) return;
+  const dash = document.getElementById('curatorDashboard');
+  if (dash && dash.style.display === 'block') return;
+  if (successScreen && successScreen.style.display === 'block') return;
+  window._driveDraftDirty = true;
+  clearTimeout(window._driveDraftSyncTimer);
+  const runSync = async () => {
+    const artistNameVal = document.getElementById('fullName')?.value?.trim() || 'Artist';
+    const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim();
+    const phoneVal = (document.getElementById('phone')?.value || '').trim();
+    if (!emailVal && (!artistNameVal || artistNameVal === 'Artist')) return;
+    const summaryText = buildLiveDraftSummaryText();
+    const sig = artistNameVal + '::' + summaryText.replace(/Last Updated:.*\n/, '');
+    const st = window._draftUploadState;
+    if (st.folderId && st.lastSummarySig === sig) {
+      window._driveDraftDirty = false;
+      return;
+    }
+    try {
+      const fId = st.folderId || (st.folderPromise ? await st.folderPromise : '');
+      const resp = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        keepalive: !!immediate,
+        body: JSON.stringify({
+          action: 'saveDraftProfileDrive',
+          draftFolderId: fId || '',
+          createdStamp: st.createdStamp || '',
+          email: emailVal,
+          artistName: artistNameVal,
+          phone: phoneVal,
+          summaryText: summaryText
+        })
+      });
+      const res = await resp.json();
+      if (res && res.status === 'success' && res.draftFolderId) {
+        st.folderId = res.draftFolderId;
+        if (res.draftCreatedStamp && !st.createdStamp) st.createdStamp = res.draftCreatedStamp;
+        st.lastSummarySig = sig;
+        window._driveDraftDirty = false;
+      }
+    } catch (errSync) {
+      console.warn('Live Drive draft sync deferred:', errSync);
+    }
+  };
+  if (immediate) {
+    runSync();
+  } else {
+    window._driveDraftSyncTimer = setTimeout(runSync, 2200);
+  }
 }
 
 function queueBackgroundDriveUpload(slotKey, fileOrObj, driveFilename, replacePrefix) {
@@ -13059,8 +13364,8 @@ if (dashboard) dashboard.style.display = 'none';
 const footer = document.querySelector('.footer');
 if (footer) footer.style.display = 'block';
 landingGate.classList.remove('hidden');
-gateEmail.value = '';
-gatePhone.value = '';
+if (gateEmail) gateEmail.value = '';
+if (gatePhone) gatePhone.value = '';
 validateGateInputs();
 showToast('Exited Curator Portal.');
 }
