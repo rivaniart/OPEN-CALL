@@ -377,12 +377,12 @@
 
     /* Massive Full-Width Masthead */
     .brutalist-masthead {
-      padding: 0.5rem 2rem 0.35rem;
+      padding: 1.55rem 2rem 1.35rem;
       border-bottom: 1px solid var(--text-primary);
       background: var(--bg-main);
       overflow: hidden;
       flex-shrink: 0;
-      min-height: clamp(4.8rem, 16vw, 13.8rem);
+      min-height: clamp(8.5rem, 19vw, 17.5rem);
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -409,13 +409,13 @@
 
     .landing-main-title.indic-trio {
       width: 100%;
-      display: flex;
-      justify-content: space-between;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
       align-items: center;
-      gap: 1rem;
-      letter-spacing: 0.01em;
-      line-height: 1.05;
-      font-size: clamp(2.8rem, 10.5vw, 9.8rem);
+      gap: clamp(0.5rem, 2vw, 2.25rem);
+      letter-spacing: 0.005em;
+      line-height: 1.08;
+      font-size: clamp(2rem, 7.4vw, 8.6rem);
     }
 
     .indic-slot {
@@ -423,6 +423,8 @@
       flex-direction: column;
       align-items: flex-start;
       min-width: 0;
+      max-width: 100%;
+      overflow: hidden;
       cursor: pointer;
       transition: opacity 0.2s ease, transform 0.2s ease;
     }
@@ -590,19 +592,22 @@
 
     .indic-slot-word {
       white-space: nowrap;
-      line-height: 1.02;
+      line-height: 1.06;
+      max-width: 100%;
+      display: inline-block;
     }
 
     .indic-slot-lang {
       font-family: var(--font-heading);
-      font-size: 0.55rem;
-      font-weight: 400;
+      font-size: clamp(0.55rem, 0.72vw, 0.72rem);
+      font-weight: 700;
       letter-spacing: 0.16em;
       text-transform: uppercase;
       color: var(--text-muted);
-      opacity: 0.72;
-      margin-top: 0.25rem;
+      opacity: 0.82;
+      margin-top: 0.42rem;
       line-height: 1;
+      white-space: nowrap;
     }
 
     .indic-slot:nth-child(2) .indic-slot-lang {
@@ -620,6 +625,9 @@
       z-index: 1;
       will-change: opacity, filter, transform;
       transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), filter 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .landing-main-title-ghost.indic-trio {
+      width: calc(100% - 4rem);
     }
 
     .masthead-glass-veil {
@@ -664,49 +672,6 @@
       grid-template-columns: 1.05fr 0.95fr;
       min-height: calc(100vh - 135px);
       background: var(--bg-main);
-    }
-
-    .landing-benefits-section {
-      flex-shrink: 0;
-      border-top: 1px solid var(--text-primary);
-      background: var(--bg-main);
-      padding: 3rem 2rem 3.5rem;
-    }
-
-    .landing-benefits-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-    }
-
-    .landing-benefits-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      flex-wrap: wrap;
-      gap: 1rem;
-      padding-bottom: 1.25rem;
-      margin-bottom: 1.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .landing-benefits-kicker {
-      font-family: var(--font-heading);
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-transform: uppercase;
-      color: var(--accent-red);
-      margin-bottom: 0.35rem;
-    }
-
-    .landing-benefits-title {
-      font-family: var(--font-heading);
-      font-size: clamp(1.35rem, 2.4vw, 1.9rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      text-transform: uppercase;
-      color: var(--text-primary);
-      margin: 0;
     }
 
     .brutalist-left-pane {
@@ -1077,7 +1042,7 @@
 
     /* Fanned Exhibition Poster Deck (Empty Middle Space of Brutalist Left Pane) */
     .landing-poster-deck-wrap {
-      padding: 0.35rem 2rem 1.75rem;
+      padding: 1.65rem 2rem 2.25rem;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -1087,11 +1052,24 @@
       -webkit-user-select: none;
     }
 
+    .poster-deck-section-title {
+      width: 100%;
+      max-width: 470px;
+      font-family: var(--font-heading);
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin: 0 0 1.05rem 0;
+      text-align: left;
+    }
+
     .poster-deck-stage {
       position: relative;
       width: 100%;
       max-width: 470px;
-      min-height: 245px;
+      min-height: 240px;
       touch-action: pan-y;
     }
 
@@ -1099,50 +1077,67 @@
       position: absolute;
       inset: 0;
       border-radius: 14px;
-      border: 1px solid rgba(17, 17, 17, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.32);
       overflow: hidden;
       pointer-events: none;
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+      backdrop-filter: blur(10px) saturate(125%);
+      -webkit-backdrop-filter: blur(10px) saturate(125%);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.11);
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
     .poster-deck-back-3 {
-      transform: translate(18px, 10px) rotate(5.2deg);
-      opacity: 0.78;
+      transform: translate(12px, 6px) rotate(3.4deg);
+      opacity: 0.72;
       z-index: 1;
     }
     .poster-deck-back-2 {
-      transform: translate(-10px, 7px) rotate(-3.4deg);
-      opacity: 0.88;
+      transform: translate(-8px, 4px) rotate(-2.4deg);
+      opacity: 0.82;
       z-index: 2;
     }
     .poster-deck-back-1 {
-      transform: translate(10px, 4px) rotate(2.4deg);
-      opacity: 0.95;
+      transform: translate(6px, 2px) rotate(1.6deg);
+      opacity: 0.9;
       z-index: 3;
     }
 
     .poster-deck-card {
       position: relative;
       z-index: 4;
-      min-height: 245px;
+      min-height: 240px;
       border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.34);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       padding: 1.55rem 1.75rem 1.45rem;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
       cursor: grab;
+      backdrop-filter: blur(14px) saturate(135%);
+      -webkit-backdrop-filter: blur(14px) saturate(135%);
       box-shadow:
-        0 20px 44px rgba(0, 0, 0, 0.16),
-        inset 0 1px 0 rgba(255, 255, 255, 0.46),
-        inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+        0 20px 44px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.52),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.14);
       transition:
         transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
         color 0.6s ease,
         border-color 0.6s ease,
         background-color 0.75s ease;
+    }
+
+    .poster-deck-card .poster-surface-layer {
+      opacity: 0.86;
+    }
+
+    .poster-deck-card .landing-btn-glass-tint {
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0.06) 100%),
+        radial-gradient(rgba(255, 255, 255, 0.2) 0.7px, transparent 0.7px);
+      background-size: 100% 100%, 14px 14px;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
 
     .poster-deck-card:active {
@@ -1195,11 +1190,11 @@
 
     .poster-deck-num {
       font-family: var(--font-heading);
-      font-size: 2.35rem;
+      font-size: 1.35rem;
       font-weight: 800;
-      line-height: 0.95;
-      letter-spacing: -0.04em;
-      opacity: 0.94;
+      line-height: 1;
+      letter-spacing: -0.02em;
+      opacity: 0.9;
     }
 
     .poster-deck-title {
@@ -1253,12 +1248,22 @@
     .poster-deck-controls {
       width: 100%;
       max-width: 470px;
-      margin-top: 1rem;
+      margin-top: 2.35rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 0.5rem;
       flex-wrap: wrap;
+    }
+
+    .poster-deck-section-footer {
+      width: 100%;
+      max-width: 470px;
+      margin: 0.95rem 0 0 0;
+      font-size: 0.77rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+      text-align: left;
     }
 
     .poster-deck-pills {
@@ -4190,9 +4195,6 @@
         grid-template-columns: 1fr;
         min-height: auto;
       }
-      .landing-benefits-section {
-        padding: 2.25rem 1.25rem 2.75rem;
-      }
       .brutalist-left-pane {
         border-right: none;
         border-bottom: 1px solid var(--text-primary);
@@ -4215,7 +4217,15 @@
         font-size: 0.65rem;
       }
       .brutalist-masthead {
-        padding: 0.5rem 1rem;
+        padding: 0.85rem 1rem 0.75rem;
+        min-height: 5.5rem;
+      }
+      .landing-main-title-ghost {
+        left: 1rem;
+        right: 1rem;
+      }
+      .landing-main-title-ghost.indic-trio {
+        width: calc(100% - 2rem);
       }
       .brutalist-left-top,
       .brutalist-left-bottom,
@@ -4233,7 +4243,16 @@
         max-width: none;
       }
       .landing-main-title {
-        font-size: clamp(3.1rem, 18vw, 5.5rem);
+        font-size: clamp(2.8rem, 16vw, 5.2rem);
+      }
+      .landing-main-title.indic-trio {
+        gap: 0.45rem;
+        font-size: clamp(1rem, 4.9vw, 2.25rem);
+      }
+      .indic-slot-lang {
+        font-size: 0.48rem;
+        letter-spacing: 0.09em;
+        margin-top: 0.25rem;
       }
       .landing-card {
         padding: 0;
@@ -5892,11 +5911,8 @@
                 <span id="enterPortalBtnLabel" class="landing-btn-label">START THE APPLICATION &rarr;</span>
               </button>
 
-              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem;">
-                <button type="button" id="landingBenefitsShortcutBtn" onclick="document.getElementById('landingBenefitsSection')?.scrollIntoView({ behavior: 'smooth' })" style="background: none; border: none; padding: 0; color: var(--accent-red); font-family: var(--font-heading); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;">
-                  What you could get &darr;
-                </button>
-                <a id="curatorBackToArtistLink" href="/" style="display: none; color: var(--text-muted); font-family: var(--font-heading); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px;">
+              <div id="curatorBackRow" style="display: none; justify-content: flex-end; align-items: center; margin-top: 0.65rem;">
+                <a id="curatorBackToArtistLink" href="/" style="color: var(--text-muted); font-family: var(--font-heading); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px;">
                   &larr; Artist Open Call
                 </a>
               </div>
@@ -5914,7 +5930,8 @@
 
         <!-- FANNED EXHIBITION POSTER DECK (UNNUMBERED COVER + 01–10 INNER CIRCLE BENEFITS) -->
         <div id="landingPosterDeckWrap" class="landing-poster-deck-wrap">
-          <div class="poster-deck-stage" id="posterDeckStage" aria-label="10 Benefits for Rivani Selected Artists">
+          <div class="poster-deck-section-title">Rivani Artist&rsquo;s Inner Circle</div>
+          <div class="poster-deck-stage" id="posterDeckStage" aria-label="Rivani Artist's Inner Circle — 10 Benefits">
             <div class="poster-deck-back poster-deck-back-3 poster-surface-layer" id="posterDeckBack3" data-poster-theme="3" aria-hidden="true"></div>
             <div class="poster-deck-back poster-deck-back-2 poster-surface-layer" id="posterDeckBack2" data-poster-theme="2" aria-hidden="true"></div>
             <div class="poster-deck-back poster-deck-back-1 poster-surface-layer" id="posterDeckBack1" data-poster-theme="1" aria-hidden="true"></div>
@@ -5962,6 +5979,8 @@
               <button type="button" class="poster-deck-arrow-btn" id="posterDeckNextBtn" aria-label="Next poster">&rarr;</button>
             </div>
           </div>
+
+          <p class="poster-deck-section-footer">Anyone can apply for free to have their art reviewed and sold by Rivani. Artists selected for our Inner Circle also receive full gallery support, free of cost.</p>
         </div>
 
         <div class="brutalist-left-bottom">
@@ -6013,62 +6032,6 @@
 
       </div>
     </div>
-
-    <!-- FRONT PAGE: WHAT YOU COULD GET — FOR SELECTED ARTISTS -->
-    <section id="landingBenefitsSection" class="landing-benefits-section" aria-labelledby="landingBenefitsHeading">
-      <div class="landing-benefits-inner">
-        <div class="landing-benefits-head">
-          <div>
-            <div class="landing-benefits-kicker">What You Could Get</div>
-            <h2 id="landingBenefitsHeading" class="landing-benefits-title">Rivani Artist&rsquo;s Inner Circle</h2>
-            <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0.5rem 0 0 0; max-width: 680px; line-height: 1.6;">
-              Anyone can apply for free to have their art reviewed and sold by Rivani. Artists selected for our <strong>Inner Circle</strong> also receive full gallery support at zero cost:
-            </p>
-          </div>
-          <span class="inner-circle-badge">FOR SELECTED ARTISTS</span>
-        </div>
-
-        <ul class="inner-circle-grid">
-          <li class="inner-circle-item">
-            <span class="inner-circle-num">01</span> <span><strong>All-India Gallery Shows:</strong> Show your work in solo and group exhibitions at top galleries across India, including Rivani&rsquo;s own upcoming galleries.</span>
-          </li>
-          <li class="inner-circle-item">
-            <span class="inner-circle-num">02</span> <span><strong>Free Art Supplies:</strong> Receive free paints, canvases, and art materials from leading Indian and global brands <span style="font-size: 0.7rem; color: var(--text-muted);">(*T&amp;C apply)</span>.</span>
-          </li>
-          <li class="inner-circle-item">
-            <span class="inner-circle-num">03</span> <span><strong>1-on-1 Artist Mentorship:</strong> Get personal guidance and masterclasses directly from established artists.</span>
-          </li>
-          <li class="inner-circle-item">
-            <span class="inner-circle-num">04</span> <span><strong>Free Studio Space:</strong> Access dedicated creative studio spaces where you have the freedom and room to express yourself fully.</span>
-          </li>
-          <li class="inner-circle-item">
-            <span class="inner-circle-num">05</span> <span><strong>Professional Artwork Photos:</strong> We professionally photograph your artworks with the industry&rsquo;s best photographers.</span>
-          </li>
-          <li class="inner-circle-item">
-            <span class="inner-circle-num">06</span> <span><strong>Free Framing, Packing &amp; Delivery:</strong> Enjoy complimentary museum-grade framing, protective packing, and insured shipping whenever your work is selected or sold.</span>
-          </li>
-          <li class="inner-circle-item">
-            <span class="inner-circle-num">07</span> <span><strong>Grants &amp; Scholarships:</strong> Automatic consideration for upcoming Rivani art grants and artist scholarships.</span>
-          </li>
-          <li class="inner-circle-item">
-            <span class="inner-circle-num">08</span> <span><strong>Paid Marketing &amp; Promotion:</strong> We promote you and your art across several online platforms with a serious advertising budget.</span>
-          </li>
-          <li class="inner-circle-item">
-            <span class="inner-circle-num">09</span> <span><strong>Pricing &amp; Portfolio Help:</strong> 1-on-1 guidance to price and present your artworks so collectors feel confident buying.</span>
-          </li>
-          <li class="inner-circle-item">
-            <span class="inner-circle-num">10</span> <span><strong>International Sales Support:</strong> We handle overseas buyers, international payments, and shipping paperwork so you can sell your art worldwide.</span>
-          </li>
-        </ul>
-
-        <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.15rem; border-top: 1px solid var(--border-subtle);">
-          <span style="font-size: 0.8rem; color: var(--text-muted);">Enter your name at the top of the page to submit your portfolio &mdash; takes just a few minutes.</span>
-          <button type="button" class="btn-primary" onclick="document.getElementById('landingGate').scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.getElementById('gateFullName')?.focus(), 250);" style="border-radius: 999px; padding: 0.65rem 1.35rem; font-size: 0.74rem;">
-            Apply Above &uarr;
-          </button>
-        </div>
-      </div>
-    </section>
 
     <div class="landing-bottom-archive-bar">
       <div class="brutalist-art-caption">ARCHIVE SELECTION // MONOCHROME</div>
@@ -8310,29 +8273,23 @@ function applyCuratorRouteMode() {
   const hintEl = document.getElementById('landingGateHint');
   const artistFields = document.getElementById('artistGateFields');
   const curatorFields = document.getElementById('curatorGateFields');
-  const benefitsSection = document.getElementById('landingBenefitsSection');
   const posterDeckWrap = document.getElementById('landingPosterDeckWrap');
-  const benefitsShortcutBtn = document.getElementById('landingBenefitsShortcutBtn');
-  const backToArtistLink = document.getElementById('curatorBackToArtistLink');
+  const curatorBackRow = document.getElementById('curatorBackRow');
   const labelEl = document.getElementById('enterPortalBtnLabel');
   if (IS_CURATOR_ROUTE) {
     document.title = 'Rivani Open Call 2026 — Curator Portal';
     if (hintEl) hintEl.textContent = '01 / CURATOR & TEAM OTP LOGIN';
     if (artistFields) artistFields.style.display = 'none';
     if (curatorFields) curatorFields.style.display = 'block';
-    if (benefitsSection) benefitsSection.style.display = 'none';
     if (posterDeckWrap) posterDeckWrap.style.display = 'none';
-    if (benefitsShortcutBtn) benefitsShortcutBtn.style.display = 'none';
-    if (backToArtistLink) backToArtistLink.style.display = 'inline-block';
+    if (curatorBackRow) curatorBackRow.style.display = 'flex';
     if (labelEl) labelEl.innerHTML = 'SEND CURATOR OTP &rarr;';
   } else {
     if (hintEl) hintEl.textContent = '01 / ENTER YOUR NAME TO BEGIN';
     if (artistFields) artistFields.style.display = 'block';
     if (curatorFields) curatorFields.style.display = 'none';
-    if (benefitsSection) benefitsSection.style.display = 'block';
     if (posterDeckWrap) posterDeckWrap.style.display = 'flex';
-    if (benefitsShortcutBtn) benefitsShortcutBtn.style.display = 'inline-block';
-    if (backToArtistLink) backToArtistLink.style.display = 'none';
+    if (curatorBackRow) curatorBackRow.style.display = 'none';
     if (labelEl) labelEl.innerHTML = 'START THE APPLICATION &rarr;';
   }
 }
@@ -8790,6 +8747,28 @@ highlightOneArtWallImage();
     ).join('');
   }
 
+  function fitMastheadTrioSlots(rootTitleEl) {
+    if (!rootTitleEl) return;
+    const slots = rootTitleEl.querySelectorAll('.indic-slot');
+    slots.forEach(slot => {
+      const wordEl = slot.querySelector('.indic-slot-word');
+      if (!wordEl) return;
+      wordEl.style.fontSize = '';
+      const colW = slot.clientWidth;
+      const wordW = wordEl.scrollWidth;
+      if (colW > 0 && wordW > colW * 0.94) {
+        const computedPx = parseFloat(window.getComputedStyle(wordEl).fontSize) || 16;
+        const scaledPx = Math.max(11, Math.floor(computedPx * ((colW * 0.94) / wordW) * 10) / 10);
+        wordEl.style.fontSize = scaledPx + 'px';
+      }
+    });
+  }
+
+  window.addEventListener('resize', () => {
+    clearTimeout(window._mastheadFitTimer);
+    window._mastheadFitTimer = setTimeout(() => fitMastheadTrioSlots(titleEl), 100);
+  });
+
   titleEl.addEventListener('click', (e) => {
     const slot = e.target.closest('.indic-slot');
     if (slot) {
@@ -8833,6 +8812,7 @@ highlightOneArtWallImage();
     const trio = [nextLanguageSlot(usedTexts), nextLanguageSlot(usedTexts), nextLanguageSlot(usedTexts)];
     titleEl.classList.add('indic-trio');
     titleEl.innerHTML = renderTrioHtml(trio);
+    fitMastheadTrioSlots(titleEl);
     if (langTagEl) langTagEl.style.opacity = '0';
 
     titleEl.style.opacity = '0';
