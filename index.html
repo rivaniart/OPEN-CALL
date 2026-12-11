@@ -4163,6 +4163,9 @@
       margin-top: 1.25rem;
       min-height: 10.75rem;
       overflow: hidden;
+      touch-action: pan-y;
+      -webkit-user-select: none;
+      user-select: none;
     }
 
     .landing-pillar-slide,
@@ -8490,6 +8493,7 @@ highlightOneArtWallImage();
 })();
 
 (function initLandingPillarsRotator() {
+  const rotatorEl = document.getElementById('landingPillarsRotator');
   const slideEl = document.getElementById('landingPillarSlide');
   const ghostEl = document.getElementById('landingPillarGhost');
   const veilEl = document.getElementById('landingPillarVeil');
@@ -8513,7 +8517,9 @@ highlightOneArtWallImage();
     }
   ];
 
+  const PILLAR_HOLD_MS = 12000;
   let currentIdx = 0;
+  let autoTimer = null;
   const barBtns = Array.from(document.querySelectorAll('.landing-pillar-bar'));
 
   function renderPillarHtml(item) {
@@ -8530,23 +8536,34 @@ highlightOneArtWallImage();
     });
   }
 
-  function goToPillar(targetIdx) {
+  function startAutoTimer() {
+    clearInterval(autoTimer);
+    autoTimer = setInterval(() => {
+      if (landingGate && landingGate.classList.contains('hidden')) return;
+      goToPillar(currentIdx + 1, 'next');
+    }, PILLAR_HOLD_MS);
+  }
+
+  function goToPillar(targetIdx, direction) {
     const nextIdx = ((targetIdx % pillars.length) + pillars.length) % pillars.length;
     if (nextIdx === currentIdx) return;
+    const isPrev = direction === 'prev';
+    const enterShift = isPrev ? '-24px' : '24px';
+    const exitShift = isPrev ? '24px' : '-24px';
 
     if (ghostEl) {
       ghostEl.style.transition = 'none';
       ghostEl.innerHTML = slideEl.innerHTML;
       ghostEl.style.opacity = '1';
       ghostEl.style.filter = 'blur(0px)';
-      ghostEl.style.transform = 'scale(1)';
+      ghostEl.style.transform = 'translateX(0) scale(1)';
     }
 
     slideEl.style.transition = 'none';
     slideEl.innerHTML = renderPillarHtml(pillars[nextIdx]);
     slideEl.style.opacity = '0';
     slideEl.style.filter = 'blur(10px)';
-    slideEl.style.transform = 'scale(1.015)';
+    slideEl.style.transform = `translateX(${enterShift}) scale(1.015)`;
 
     if (veilEl) veilEl.classList.add('active');
 
@@ -8555,13 +8572,13 @@ highlightOneArtWallImage();
     slideEl.style.transition = '';
     slideEl.style.opacity = '1';
     slideEl.style.filter = 'blur(0px)';
-    slideEl.style.transform = 'scale(1)';
+    slideEl.style.transform = 'translateX(0) scale(1)';
 
     if (ghostEl) {
       ghostEl.style.transition = '';
       ghostEl.style.opacity = '0';
       ghostEl.style.filter = 'blur(10px)';
-      ghostEl.style.transform = 'scale(0.985)';
+      ghostEl.style.transform = `translateX(${exitShift}) scale(0.985)`;
     }
 
     currentIdx = nextIdx;
@@ -8572,23 +8589,73 @@ highlightOneArtWallImage();
     }, 360);
   }
 
-  let autoTimer = setInterval(() => {
-    if (landingGate && landingGate.classList.contains('hidden')) return;
-    goToPillar(currentIdx + 1);
-  }, 10000);
+  startAutoTimer();
 
   barBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const idx = parseInt(btn.getAttribute('data-pillar-idx'), 10);
       if (Number.isNaN(idx)) return;
-      goToPillar(idx);
-      clearInterval(autoTimer);
-      autoTimer = setInterval(() => {
-        if (landingGate && landingGate.classList.contains('hidden')) return;
-        goToPillar(currentIdx + 1);
-      }, 10000);
+      goToPillar(idx, idx < currentIdx ? 'prev' : 'next');
+      startAutoTimer();
     });
   });
+
+  if (rotatorEl) {
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartTime = 0;
+    let trackingHoriz = false;
+
+    rotatorEl.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 1) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartTime = Date.now();
+      trackingHoriz = false;
+      clearInterval(autoTimer);
+    }, { passive: true });
+
+    rotatorEl.addEventListener('touchmove', (e) => {
+      if (!e.touches || e.touches.length !== 1 || !touchStartTime) return;
+      const dx = e.touches[0].clientX - touchStartX;
+      const dy = e.touches[0].clientY - touchStartY;
+      if (!trackingHoriz && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+        trackingHoriz = true;
+      }
+      if (trackingHoriz) {
+        const clamped = Math.max(-44, Math.min(44, dx * 0.45));
+        slideEl.style.transition = 'none';
+        slideEl.style.transform = `translateX(${clamped}px)`;
+      }
+    }, { passive: true });
+
+    const finishSwipe = (e) => {
+      if (!touchStartTime) return;
+      const changed = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : null;
+      const dx = changed ? (changed.clientX - touchStartX) : 0;
+      const dy = changed ? (changed.clientY - touchStartY) : 0;
+      const dt = Date.now() - touchStartTime;
+      touchStartTime = 0;
+
+      const isQuickFlick = dt < 320 && Math.abs(dx) >= 22;
+      const isSwipe = (Math.abs(dx) >= 36 || isQuickFlick) && Math.abs(dx) > Math.abs(dy);
+      if (isSwipe) {
+        if (dx < 0) {
+          goToPillar(currentIdx + 1, 'next');
+        } else {
+          goToPillar(currentIdx - 1, 'prev');
+        }
+      } else if (trackingHoriz) {
+        slideEl.style.transition = '';
+        slideEl.style.transform = 'translateX(0)';
+      }
+      trackingHoriz = false;
+      startAutoTimer();
+    };
+
+    rotatorEl.addEventListener('touchend', finishSwipe, { passive: true });
+    rotatorEl.addEventListener('touchcancel', finishSwipe, { passive: true });
+  }
 })();
 window.addEventListener('resize', () => {
 clearTimeout(window._artWallResizeTimer);
