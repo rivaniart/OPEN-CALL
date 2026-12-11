@@ -207,6 +207,7 @@ create policy "Sessions update own" on public.curator_sessions
 -- 8. Full Visitor Analytics, IP/Geo, Drop-Offs, Field Refusals & Heatmap
 create table if not exists public.visitor_analytics (
   session_id text primary key,
+  session_token text default '',
   email text default '',
   phone text default '',
   ip_address text default '',
@@ -235,14 +236,11 @@ create table if not exists public.visitor_analytics (
   updated_at timestamptz default now()
 );
 
+alter table public.visitor_analytics add column if not exists session_token text default '';
 alter table public.visitor_analytics enable row level security;
 
 drop policy if exists "Analytics insert anon" on public.visitor_analytics;
-create policy "Analytics insert anon" on public.visitor_analytics
-  for insert to anon, authenticated with check (session_id <> '');
 drop policy if exists "Analytics update anon" on public.visitor_analytics;
-create policy "Analytics update anon" on public.visitor_analytics
-  for update to anon, authenticated using (session_id <> '') with check (session_id <> '');
 drop policy if exists "Analytics read curators" on public.visitor_analytics;
 create policy "Analytics read curators" on public.visitor_analytics
   for select to authenticated using (
@@ -252,3 +250,92 @@ create policy "Analytics read curators" on public.visitor_analytics
       where cr.email = (auth.jwt() ->> 'email') and cr.active = true
     )
   );
+
+create or replace function public.upsert_visitor_analytics(
+  p_session_id text,
+  p_session_token text,
+  p_email text default '',
+  p_phone text default '',
+  p_ip_address text default '',
+  p_city text default '',
+  p_region text default '',
+  p_country text default '',
+  p_timezone text default '',
+  p_isp text default '',
+  p_device_type text default '',
+  p_os text default '',
+  p_browser text default '',
+  p_screen_size text default '',
+  p_referrer text default '',
+  p_utm_source text default '',
+  p_utm_campaign text default '',
+  p_current_step text default 'gate',
+  p_max_step_reached text default 'gate',
+  p_furthest_field text default '',
+  p_refused_fields jsonb default '[]'::jsonb,
+  p_click_heatmap jsonb default '[]'::jsonb,
+  p_scroll_depth integer default 0,
+  p_duration_seconds integer default 0,
+  p_exit_status text default 'active'
+)
+returns void
+language plpgsql
+security definer
+set search_path = public
+as $$
+begin
+  if coalesce(trim(p_session_id), '') = '' or coalesce(trim(p_session_token), '') = '' then
+    return;
+  end if;
+
+  insert into public.visitor_analytics (
+    session_id, session_token, email, phone, ip_address, city, region, country, timezone, isp,
+    device_type, os, browser, screen_size, referrer, utm_source, utm_campaign,
+    current_step, max_step_reached, furthest_field, refused_fields, click_heatmap,
+    scroll_depth, duration_seconds, exit_status, updated_at
+  )
+  values (
+    p_session_id, p_session_token, coalesce(p_email, ''), coalesce(p_phone, ''), coalesce(p_ip_address, ''),
+    coalesce(p_city, ''), coalesce(p_region, ''), coalesce(p_country, ''), coalesce(p_timezone, ''), coalesce(p_isp, ''),
+    coalesce(p_device_type, ''), coalesce(p_os, ''), coalesce(p_browser, ''), coalesce(p_screen_size, ''),
+    coalesce(p_referrer, ''), coalesce(p_utm_source, ''), coalesce(p_utm_campaign, ''),
+    coalesce(p_current_step, 'gate'), coalesce(p_max_step_reached, 'gate'), coalesce(p_furthest_field, ''),
+    coalesce(p_refused_fields, '[]'::jsonb), coalesce(p_click_heatmap, '[]'::jsonb),
+    coalesce(p_scroll_depth, 0), coalesce(p_duration_seconds, 0), coalesce(p_exit_status, 'active'), now()
+  )
+  on conflict (session_id) do update
+  set
+    email = excluded.email,
+    phone = excluded.phone,
+    ip_address = excluded.ip_address,
+    city = excluded.city,
+    region = excluded.region,
+    country = excluded.country,
+    timezone = excluded.timezone,
+    isp = excluded.isp,
+    device_type = excluded.device_type,
+    os = excluded.os,
+    browser = excluded.browser,
+    screen_size = excluded.screen_size,
+    referrer = excluded.referrer,
+    utm_source = excluded.utm_source,
+    utm_campaign = excluded.utm_campaign,
+    current_step = excluded.current_step,
+    max_step_reached = excluded.max_step_reached,
+    furthest_field = excluded.furthest_field,
+    refused_fields = excluded.refused_fields,
+    click_heatmap = excluded.click_heatmap,
+    scroll_depth = excluded.scroll_depth,
+    duration_seconds = excluded.duration_seconds,
+    exit_status = excluded.exit_status,
+    updated_at = now()
+  where public.visitor_analytics.session_token = p_session_token;
+end;
+$$;
+
+revoke all on function public.upsert_visitor_analytics(
+  text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, jsonb, jsonb, integer, integer, text
+) from public;
+grant execute on function public.upsert_visitor_analytics(
+  text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, text, jsonb, jsonb, integer, integer, text
+) to anon, authenticated;

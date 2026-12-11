@@ -11071,13 +11071,14 @@ function isDangerousClientFile(file) {
   return badMimes.some(m => typeLow.includes(m));
 }
 
-async function uploadLargeFileToDriveChunked(file, folderId, onProgress) {
+async function uploadLargeFileToDriveChunked(file, folderId, onProgress, folderSecret) {
   const initResp = await fetch(APPS_SCRIPT_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'text/plain;charset=utf-8' },
     body: JSON.stringify({
       action: 'initDriveResumableUpload',
       folderId: folderId,
+      draftSecret: folderSecret || window._draftUploadState?.draftSecret || '',
       fileName: file.name,
       mimeType: file.type || 'application/octet-stream',
       fileSize: file.size,
@@ -11113,6 +11114,7 @@ async function uploadLargeFileToDriveChunked(file, folderId, onProgress) {
 
 window._draftUploadState = {
   folderId: '',
+  draftSecret: '',
   createdStamp: '',
   lastSummarySig: '',
   folderPromise: null,
@@ -11126,6 +11128,7 @@ function resetDraftUploadState() {
   window._driveDraftDirty = false;
   window._draftUploadState = {
     folderId: '',
+    draftSecret: '',
     createdStamp: '',
     lastSummarySig: '',
     folderPromise: null,
@@ -11202,6 +11205,7 @@ async function ensureDraftDriveFolder() {
       const data = await resp.json();
       if (data && data.status === 'success' && data.draftFolderId) {
         st.folderId = data.draftFolderId;
+        if (data.draftSecret) st.draftSecret = data.draftSecret;
         if (data.draftCreatedStamp) st.createdStamp = data.draftCreatedStamp;
         st.lastSummarySig = (artistNameVal + '::' + summaryText.replace(/Last Updated:.*\n/, ''));
         window._driveDraftDirty = false;
@@ -11245,6 +11249,7 @@ function scheduleDriveDraftProfileSync(immediate) {
         body: JSON.stringify({
           action: 'saveDraftProfileDrive',
           draftFolderId: fId || '',
+          draftSecret: st.draftSecret || '',
           createdStamp: st.createdStamp || '',
           email: emailVal,
           artistName: artistNameVal,
@@ -11255,6 +11260,7 @@ function scheduleDriveDraftProfileSync(immediate) {
       const res = await resp.json();
       if (res && res.status === 'success' && res.draftFolderId) {
         st.folderId = res.draftFolderId;
+        if (res.draftSecret) st.draftSecret = res.draftSecret;
         if (res.draftCreatedStamp && !st.createdStamp) st.createdStamp = res.draftCreatedStamp;
         st.lastSummarySig = sig;
         window._driveDraftDirty = false;
@@ -11288,6 +11294,7 @@ function queueBackgroundDriveUpload(slotKey, fileOrObj, driveFilename, replacePr
           body: JSON.stringify({
             action: 'uploadDraftFile',
             draftFolderId: folderId,
+            draftSecret: st.draftSecret || '',
             fileObj: {
               base64: fileOrObj.base64,
               mimeType: fileOrObj.mimeType || 'audio/webm',
@@ -11303,7 +11310,7 @@ function queueBackgroundDriveUpload(slotKey, fileOrObj, driveFilename, replacePr
           st.uploadedSizes[slotKey] = Math.round((fileOrObj.base64?.length || 0) * 0.75);
         }
       } else if (fileOrObj.size > 10 * 1024 * 1024) {
-        await uploadLargeFileToDriveChunked(fileOrObj, folderId);
+        await uploadLargeFileToDriveChunked(fileOrObj, folderId, undefined, st.draftSecret || '');
         st.uploadedSlots[slotKey] = true;
         st.uploadedSizes[slotKey] = fileOrObj.size || 0;
       } else {
@@ -11315,6 +11322,7 @@ function queueBackgroundDriveUpload(slotKey, fileOrObj, driveFilename, replacePr
           body: JSON.stringify({
             action: 'uploadDraftFile',
             draftFolderId: folderId,
+            draftSecret: st.draftSecret || '',
             fileObj: encoded,
             fileName: driveFilename,
             replacePrefix: replacePrefix || ''
@@ -11348,6 +11356,7 @@ function trashBackgroundDraftFile(slotKey, matchText) {
       body: JSON.stringify({
         action: 'trashDraftFile',
         draftFolderId: st.folderId,
+        draftSecret: st.draftSecret || '',
         matchText: matchText
       })
     }).catch(() => {});
@@ -11497,6 +11506,7 @@ const payload = {
 action: 'artistSubmission',
 refId: generatedRefId,
 draftFolderId: draftFolderId,
+draftSecret: window._draftUploadState?.draftSecret || '',
 bulkUploadedCount: bulkFilesList.length,
 isEditUpdate: isEditUpdateMode,
 artistProfile: {
@@ -11541,6 +11551,7 @@ payload.tracking.submissionSizeBytes = totalReportedBytes;
 const payloadStr = JSON.stringify(payload);
 
 let targetFolderId = '';
+let targetUploadSecret = '';
 if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
 const resp = await fetch(APPS_SCRIPT_URL, {
 method: 'POST',
@@ -11559,6 +11570,7 @@ throw new Error(resData.message || 'Drive save failed on server.');
 }
 if (resData && resData.refId) generatedRefId = resData.refId;
 if (resData && resData.folderId) targetFolderId = resData.folderId;
+if (resData && (resData.uploadSecret || resData.draftSecret)) targetUploadSecret = resData.uploadSecret || resData.draftSecret;
 } else {
 showToast('Submission endpoint is not configured.');
 return;
@@ -11572,7 +11584,7 @@ if (largeBulkFiles.length > 0) {
     const lf = largeBulkFiles[li];
     await uploadLargeFileToDriveChunked(lf, targetFolderId, (pct) => {
       if (submitBtnText) submitBtnText.textContent = `UPLOADING ${li + 1}/${largeBulkFiles.length} (${pct}%)...`;
-    });
+    }, targetUploadSecret || window._draftUploadState?.draftSecret || '');
   }
 }
 
@@ -11792,15 +11804,16 @@ window.addEventListener('beforeunload', () => {
 
 function saveStickyMainCuratorSession(email, phone, token) {
   try {
+    localStorage.removeItem('rivani_main_curator_sticky_v1');
     const emailClean = String(email || '').trim().toLowerCase();
     if (!emailClean || !token) return;
     let existing = null;
-    try { existing = JSON.parse(localStorage.getItem('rivani_main_curator_sticky_v1') || 'null'); } catch (e0) {}
+    try { existing = JSON.parse(sessionStorage.getItem('rivani_main_curator_sticky_v1') || 'null'); } catch (e0) {}
     const now = Date.now();
     const keepExp = (existing && existing.email === emailClean && existing.token === token && Number(existing.expiresAt || 0) > now)
       ? Number(existing.expiresAt)
       : (now + 15 * 60 * 1000);
-    localStorage.setItem('rivani_main_curator_sticky_v1', JSON.stringify({
+    sessionStorage.setItem('rivani_main_curator_sticky_v1', JSON.stringify({
       email: emailClean,
       phone: phone || '',
       role: 'main',
@@ -11811,14 +11824,16 @@ function saveStickyMainCuratorSession(email, phone, token) {
 }
 
 function clearStickyMainCuratorSession() {
+  try { sessionStorage.removeItem('rivani_main_curator_sticky_v1'); } catch (e) {}
   try { localStorage.removeItem('rivani_main_curator_sticky_v1'); } catch (e) {}
   try { localStorage.removeItem('rivani_curator_session'); } catch (e) {}
 }
 
 async function tryRestoreStickyMainCuratorSession() {
   try {
+    try { localStorage.removeItem('rivani_main_curator_sticky_v1'); } catch (eClean) {}
     if (landingGate && landingGate.classList.contains('hidden')) return false;
-    const raw = localStorage.getItem('rivani_main_curator_sticky_v1');
+    const raw = sessionStorage.getItem('rivani_main_curator_sticky_v1');
     if (!raw) return false;
     const saved = JSON.parse(raw);
     if (!saved || saved.role !== 'main' || !saved.email || !saved.token || Date.now() >= Number(saved.expiresAt || 0)) {
@@ -13948,10 +13963,20 @@ updateLangSwitcherUI(initialLangCode);
 // ============================================================================
 (function initFullVisitorAnalytics() {
   let sid = '';
-  try { sid = sessionStorage.getItem('rivani_analytics_sid') || ''; } catch (e) {}
+  let sToken = '';
+  try {
+    sid = sessionStorage.getItem('rivani_analytics_sid') || '';
+    sToken = sessionStorage.getItem('rivani_analytics_stoken') || '';
+  } catch (e) {}
   if (!sid) {
     sid = 'VAN-' + Date.now() + '-' + Math.floor(1000 + Math.random() * 9000);
     try { sessionStorage.setItem('rivani_analytics_sid', sid); } catch (e) {}
+  }
+  if (!sToken) {
+    sToken = (window.crypto && typeof window.crypto.randomUUID === 'function')
+      ? ('STK-' + window.crypto.randomUUID())
+      : ('STK-' + Date.now() + '-' + Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2));
+    try { sessionStorage.setItem('rivani_analytics_stoken', sToken); } catch (e) {}
   }
 
   let visitCount = 1;
@@ -14276,33 +14301,33 @@ updateLangSwitcherUI(initialLangCode);
     const p = buildPayload(isExit);
     if (supabaseClient) {
       try {
-        supabaseClient.from('visitor_analytics').upsert({
-          session_id: p.sessionId,
-          email: p.email,
-          phone: p.phone,
-          ip_address: p.ip,
-          city: p.city,
-          region: p.region,
-          country: p.country,
-          timezone: p.timezone,
-          isp: p.isp,
-          device_type: p.deviceType,
-          os: p.os,
-          browser: p.browser,
-          screen_size: p.screenSize,
-          referrer: p.referrer,
-          utm_source: p.utmSource,
-          utm_campaign: p.utmCampaign,
-          current_step: p.currentStep,
-          max_step_reached: p.maxStepReached,
-          furthest_field: p.furthestField,
-          refused_fields: p.refusedFields,
-          click_heatmap: p.heatmapPoints,
-          scroll_depth: p.scrollDepth,
-          duration_seconds: p.durationSeconds,
-          exit_status: p.exitStatus,
-          updated_at: new Date().toISOString()
-        }, { onConflict: 'session_id' }).then(() => {}).catch(() => {});
+        supabaseClient.rpc('upsert_visitor_analytics', {
+          p_session_id: p.sessionId,
+          p_session_token: sToken,
+          p_email: p.email,
+          p_phone: p.phone,
+          p_ip_address: p.ip,
+          p_city: p.city,
+          p_region: p.region,
+          p_country: p.country,
+          p_timezone: p.timezone,
+          p_isp: p.isp,
+          p_device_type: p.deviceType,
+          p_os: p.os,
+          p_browser: p.browser,
+          p_screen_size: p.screenSize,
+          p_referrer: p.referrer,
+          p_utm_source: p.utmSource,
+          p_utm_campaign: p.utmCampaign,
+          p_current_step: p.currentStep,
+          p_max_step_reached: p.maxStepReached,
+          p_furthest_field: p.furthestField,
+          p_refused_fields: p.refusedFields,
+          p_click_heatmap: p.heatmapPoints,
+          p_scroll_depth: p.scrollDepth,
+          p_duration_seconds: p.durationSeconds,
+          p_exit_status: p.exitStatus
+        }).then(() => {}).catch(() => {});
       } catch (e) {}
     }
     if (APPS_SCRIPT_URL && APPS_SCRIPT_URL.startsWith('http')) {
