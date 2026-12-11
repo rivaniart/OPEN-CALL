@@ -902,15 +902,29 @@
       opacity: 1 !important;
     }
 
+    /* Global 9-Poster Theme Tokens synced every 3s across button, popup & form CTAs */
+    html[data-poster-theme="0"] { --poster-bg: #6E102B; --poster-bg-soft: rgba(110, 16, 43, 0.22); --poster-ink: #FFFFFF; --poster-border: rgba(29, 78, 216, 0.72); }
+    html[data-poster-theme="1"] { --poster-bg: #1932A6; --poster-bg-soft: rgba(25, 50, 166, 0.22); --poster-ink: #FFFFFF; --poster-border: rgba(17, 17, 17, 0.65); }
+    html[data-poster-theme="2"] { --poster-bg: #185C33; --poster-bg-soft: rgba(24, 92, 51, 0.22); --poster-ink: #FFFFFF; --poster-border: rgba(18, 68, 38, 0.72); }
+    html[data-poster-theme="3"] { --poster-bg: #1F4BB8; --poster-bg-soft: rgba(31, 75, 184, 0.22); --poster-ink: #FFFFFF; --poster-border: rgba(22, 55, 145, 0.72); }
+    html[data-poster-theme="4"] { --poster-bg: #23221F; --poster-bg-soft: rgba(35, 34, 31, 0.22); --poster-ink: #F6EFE2; --poster-border: rgba(35, 34, 31, 0.72); }
+    html[data-poster-theme="5"] { --poster-bg: #132E96; --poster-bg-soft: rgba(19, 46, 150, 0.22); --poster-ink: #FFFFFF; --poster-border: rgba(19, 46, 150, 0.72); }
+    html[data-poster-theme="6"] { --poster-bg: #092096; --poster-bg-soft: rgba(9, 32, 150, 0.22); --poster-ink: #FFFFFF; --poster-border: rgba(7, 25, 117, 0.72); }
+    html[data-poster-theme="7"] { --poster-bg: #DF9120; --poster-bg-soft: rgba(223, 145, 32, 0.26); --poster-ink: #111111; --poster-border: rgba(17, 17, 17, 0.65); }
+    html[data-poster-theme="8"] { --poster-bg: #EC3518; --poster-bg-soft: rgba(236, 53, 24, 0.24); --poster-ink: #111111; --poster-border: rgba(17, 17, 17, 0.65); }
+
     /* 0: Urdu — Wine-Crimson Feather Ink Wash on Cream Parchment w/ Cobalt Hairline */
     #enterPortalBtn.landing-enter-btn[data-poster-theme="0"],
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="0"]:hover:not(:disabled) {
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="0"]:hover:not(:disabled),
+    #toast[data-poster-theme="0"],
+    .poster-deck-card[data-poster-theme="0"] {
       background-color: #6E102B;
       color: #FFFFFF;
       border-color: rgba(29, 78, 216, 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
-    .landing-btn-layer[data-poster-theme="0"] {
+    .landing-btn-layer[data-poster-theme="0"],
+    .poster-surface-layer[data-poster-theme="0"] {
       background:
         radial-gradient(ellipse 68% 150% at 22% 35%, rgba(166, 26, 67, 0.92) 0%, rgba(110, 16, 43, 0.85) 54%, transparent 82%),
         radial-gradient(circle at 92% 85%, rgba(244, 234, 210, 0.34) 0%, transparent 45%),
@@ -919,13 +933,16 @@
 
     /* 1: Telugu — Vermilion Red + Ultramarine Cobalt Intersecting Diagonal Brushstrokes */
     #enterPortalBtn.landing-enter-btn[data-poster-theme="1"],
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="1"]:hover:not(:disabled) {
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="1"]:hover:not(:disabled),
+    #toast[data-poster-theme="1"],
+    .poster-deck-card[data-poster-theme="1"] {
       background-color: #1932A6;
       color: #FFFFFF;
       border-color: rgba(17, 17, 17, 0.6);
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
     }
-    .landing-btn-layer[data-poster-theme="1"] {
+    .landing-btn-layer[data-poster-theme="1"],
+    .poster-surface-layer[data-poster-theme="1"] {
       background:
         linear-gradient(128deg, rgba(228, 51, 28, 0.96) 0%, rgba(228, 51, 28, 0.92) 44%, transparent 48%),
         linear-gradient(240deg, rgba(25, 50, 166, 0.96) 0%, rgba(25, 50, 166, 0.9) 52%, transparent 56%),
@@ -935,13 +952,16 @@
 
     /* 2: Tamil — Forest Botanical Green Brush Band on Warm Sand Cream */
     #enterPortalBtn.landing-enter-btn[data-poster-theme="2"],
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="2"]:hover:not(:disabled) {
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="2"]:hover:not(:disabled),
+    #toast[data-poster-theme="2"],
+    .poster-deck-card[data-poster-theme="2"] {
       background-color: #185C33;
       color: #FFFFFF;
       border-color: rgba(18, 68, 38, 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
-    .landing-btn-layer[data-poster-theme="2"] {
+    .landing-btn-layer[data-poster-theme="2"],
+    .poster-surface-layer[data-poster-theme="2"] {
       background:
         linear-gradient(164deg, rgba(235, 230, 217, 0.24) 0%, transparent 32%),
         repeating-linear-gradient(-12deg, rgba(38, 115, 68, 0.55) 0 3px, rgba(20, 74, 42, 0.55) 3px 8px),
@@ -950,13 +970,16 @@
 
     /* 3: Odia — Sky-Blue & Cobalt Halftone Dot-Matrix Gradient Sweep */
     #enterPortalBtn.landing-enter-btn[data-poster-theme="3"],
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="3"]:hover:not(:disabled) {
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="3"]:hover:not(:disabled),
+    #toast[data-poster-theme="3"],
+    .poster-deck-card[data-poster-theme="3"] {
       background-color: #1F4BB8;
       color: #FFFFFF;
       border-color: rgba(22, 55, 145, 0.72);
       text-shadow: 0 1px 2px rgba(10, 25, 70, 0.45);
     }
-    .landing-btn-layer[data-poster-theme="3"] {
+    .landing-btn-layer[data-poster-theme="3"],
+    .poster-surface-layer[data-poster-theme="3"] {
       background-image:
         radial-gradient(circle, rgba(255, 255, 255, 0.34) 1.55px, transparent 1.65px),
         radial-gradient(circle, rgba(16, 40, 120, 0.35) 1.35px, transparent 1.45px),
@@ -967,13 +990,16 @@
 
     /* 4: Marathi — Charcoal Ink Oval Brushstroke + Grainy Kraft Ochre */
     #enterPortalBtn.landing-enter-btn[data-poster-theme="4"],
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="4"]:hover:not(:disabled) {
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="4"]:hover:not(:disabled),
+    #toast[data-poster-theme="4"],
+    .poster-deck-card[data-poster-theme="4"] {
       background-color: #23221F;
       color: #F6EFE2;
       border-color: rgba(35, 34, 31, 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
-    .landing-btn-layer[data-poster-theme="4"] {
+    .landing-btn-layer[data-poster-theme="4"],
+    .poster-surface-layer[data-poster-theme="4"] {
       background:
         radial-gradient(ellipse 66% 120% at 50% 50%, rgba(20, 19, 17, 0.94) 0%, rgba(38, 36, 32, 0.88) 62%, rgba(214, 197, 169, 0.48) 100%),
         repeating-radial-gradient(circle at 20% 50%, rgba(216, 200, 174, 0.12) 0 1px, transparent 1px 4px),
@@ -982,13 +1008,16 @@
 
     /* 5: Kannada — Raw Vertical Ultramarine Brush Wash on Cotton Paper */
     #enterPortalBtn.landing-enter-btn[data-poster-theme="5"],
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="5"]:hover:not(:disabled) {
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="5"]:hover:not(:disabled),
+    #toast[data-poster-theme="5"],
+    .poster-deck-card[data-poster-theme="5"] {
       background-color: #132E96;
       color: #FFFFFF;
       border-color: rgba(19, 46, 150, 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
-    .landing-btn-layer[data-poster-theme="5"] {
+    .landing-btn-layer[data-poster-theme="5"],
+    .poster-surface-layer[data-poster-theme="5"] {
       background:
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 9px),
         linear-gradient(90deg, #0E2375 0%, #1534A8 76%, rgba(21, 52, 168, 0.86) 89%, #DFDDD3 100%);
@@ -996,13 +1025,16 @@
 
     /* 6: Hindi — Full-Bleed Mottled Ultramarine / Indigo Ink Canvas */
     #enterPortalBtn.landing-enter-btn[data-poster-theme="6"],
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="6"]:hover:not(:disabled) {
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="6"]:hover:not(:disabled),
+    #toast[data-poster-theme="6"],
+    .poster-deck-card[data-poster-theme="6"] {
       background-color: #092096;
       color: #FFFFFF;
       border-color: rgba(7, 25, 117, 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
-    .landing-btn-layer[data-poster-theme="6"] {
+    .landing-btn-layer[data-poster-theme="6"],
+    .poster-surface-layer[data-poster-theme="6"] {
       background:
         radial-gradient(circle at 18% 28%, rgba(44, 82, 232, 0.55) 0%, transparent 45%),
         radial-gradient(circle at 82% 72%, rgba(5, 18, 92, 0.72) 0%, transparent 52%),
@@ -1011,13 +1043,16 @@
 
     /* 7: Gujarati — Golden Mustard Ochre Arc on Warm Kraft Paper */
     #enterPortalBtn.landing-enter-btn[data-poster-theme="7"],
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="7"]:hover:not(:disabled) {
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="7"]:hover:not(:disabled),
+    #toast[data-poster-theme="7"],
+    .poster-deck-card[data-poster-theme="7"] {
       background-color: #DF9120;
       color: #111111;
       border-color: rgba(17, 17, 17, 0.65);
       text-shadow: none;
     }
-    .landing-btn-layer[data-poster-theme="7"] {
+    .landing-btn-layer[data-poster-theme="7"],
+    .poster-surface-layer[data-poster-theme="7"] {
       background:
         radial-gradient(ellipse 75% 155% at 38% 55%, rgba(214, 132, 20, 0.96) 0%, rgba(227, 156, 46, 0.88) 58%, rgba(235, 221, 198, 0.94) 100%),
         repeating-linear-gradient(45deg, rgba(166, 94, 8, 0.1) 0 2px, transparent 2px 7px);
@@ -1025,16 +1060,259 @@
 
     /* 8: Bengali — Vibrant Vermilion Circle w/ Warm Paper Corner & Crisp Ink */
     #enterPortalBtn.landing-enter-btn[data-poster-theme="8"],
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="8"]:hover:not(:disabled) {
+    #enterPortalBtn.landing-enter-btn[data-poster-theme="8"]:hover:not(:disabled),
+    #toast[data-poster-theme="8"],
+    .poster-deck-card[data-poster-theme="8"] {
       background-color: #EC3518;
       color: #111111;
       border-color: rgba(17, 17, 17, 0.65);
       text-shadow: none;
     }
-    .landing-btn-layer[data-poster-theme="8"] {
+    .landing-btn-layer[data-poster-theme="8"],
+    .poster-surface-layer[data-poster-theme="8"] {
       background:
         radial-gradient(circle at 52% 52%, rgba(242, 56, 26, 0.96) 0%, rgba(217, 38, 14, 0.92) 74%, rgba(239, 232, 218, 0.92) 100%),
         linear-gradient(135deg, rgba(17, 17, 17, 0.08) 0%, transparent 40%);
+    }
+
+    /* Fanned Exhibition Poster Deck (Empty Middle Space of Brutalist Left Pane) */
+    .landing-poster-deck-wrap {
+      padding: 0.35rem 2rem 1.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      margin: auto 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .poster-deck-stage {
+      position: relative;
+      width: 100%;
+      max-width: 470px;
+      min-height: 245px;
+      touch-action: pan-y;
+    }
+
+    .poster-deck-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 14px;
+      border: 1px solid rgba(17, 17, 17, 0.22);
+      overflow: hidden;
+      pointer-events: none;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.12);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .poster-deck-back-3 {
+      transform: translate(18px, 10px) rotate(5.2deg);
+      opacity: 0.78;
+      z-index: 1;
+    }
+    .poster-deck-back-2 {
+      transform: translate(-10px, 7px) rotate(-3.4deg);
+      opacity: 0.88;
+      z-index: 2;
+    }
+    .poster-deck-back-1 {
+      transform: translate(10px, 4px) rotate(2.4deg);
+      opacity: 0.95;
+      z-index: 3;
+    }
+
+    .poster-deck-card {
+      position: relative;
+      z-index: 4;
+      min-height: 245px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      padding: 1.55rem 1.75rem 1.45rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      cursor: grab;
+      box-shadow:
+        0 20px 44px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.46),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.16);
+      transition:
+        transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.6s ease,
+        border-color 0.6s ease,
+        background-color 0.75s ease;
+    }
+
+    .poster-deck-card:active {
+      cursor: grabbing;
+    }
+
+    .poster-deck-inner {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.95rem;
+      min-height: 195px;
+      transition: opacity 0.24s ease, transform 0.24s ease;
+    }
+
+    .poster-deck-card.is-switching .poster-deck-inner {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .poster-deck-toprow {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .poster-deck-kicker {
+      font-family: var(--font-heading);
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      opacity: 0.9;
+      padding: 0.26rem 0.62rem;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.26);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .poster-deck-card[data-poster-theme="7"] .poster-deck-kicker,
+    .poster-deck-card[data-poster-theme="8"] .poster-deck-kicker {
+      background: rgba(17, 17, 17, 0.08);
+      border-color: rgba(17, 17, 17, 0.22);
+    }
+
+    .poster-deck-num {
+      font-family: var(--font-heading);
+      font-size: 2.35rem;
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.04em;
+      opacity: 0.94;
+    }
+
+    .poster-deck-title {
+      font-family: var(--font-heading);
+      font-size: clamp(1.18rem, 1.8vw, 1.48rem);
+      font-weight: 800;
+      line-height: 1.16;
+      letter-spacing: -0.02em;
+      margin: 0 0 0.45rem 0;
+    }
+
+    .poster-deck-body {
+      font-size: 0.87rem;
+      line-height: 1.55;
+      margin: 0;
+      opacity: 0.95;
+      max-width: 38ch;
+    }
+
+    .poster-deck-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding-top: 0.65rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.22);
+      font-family: var(--font-heading);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .poster-deck-card[data-poster-theme="7"] .poster-deck-foot,
+    .poster-deck-card[data-poster-theme="8"] .poster-deck-foot {
+      border-top-color: rgba(17, 17, 17, 0.18);
+    }
+
+    .poster-deck-swipe-cue {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.38rem;
+      animation: posterDeckNudge 2.4s ease-in-out infinite;
+    }
+
+    @keyframes posterDeckNudge {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(4px); }
+    }
+
+    .poster-deck-controls {
+      width: 100%;
+      max-width: 470px;
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .poster-deck-pills {
+      display: flex;
+      align-items: center;
+      gap: 0.26rem;
+      flex-wrap: wrap;
+    }
+
+    .poster-deck-pill {
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text-muted);
+      font-family: var(--font-heading);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 0.28rem 0.46rem;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .poster-deck-pill.active {
+      background: var(--poster-bg, var(--accent-red));
+      border-color: var(--poster-bg, var(--accent-red));
+      color: var(--poster-ink, #FFFFFF);
+    }
+
+    .poster-deck-arrows {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+
+    .poster-deck-arrow-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-strong);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .poster-deck-arrow-btn:hover {
+      background: var(--poster-bg, var(--accent-red));
+      border-color: var(--poster-bg, var(--accent-red));
+      color: var(--poster-ink, #FFFFFF);
     }
 
     /* Bottom Left Meta + Rotating Stamp */
@@ -2810,10 +3088,11 @@
     }
 
     .step-item.active .step-number {
-      border-color: var(--accent-red);
-      background: var(--accent-red);
-      color: #FFFFFF;
-      box-shadow: none;
+      border-color: var(--poster-border, var(--accent-red));
+      background: var(--poster-bg, var(--accent-red));
+      color: var(--poster-ink, #FFFFFF);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      transition: background 0.95s ease, color 0.75s ease, border-color 0.75s ease;
     }
 
     .step-item.completed .step-number {
@@ -3492,15 +3771,30 @@
       transform: none;
     }
 
-    .form-card .btn-primary {
+    .form-card .btn-primary:not(:disabled),
+    #preSubmitBtn:not(:disabled) {
       border-radius: 999px;
-      box-shadow: 0 10px 26px rgba(163, 22, 33, 0.22);
-      transition: transform 0.22s ease, box-shadow 0.22s ease, background-color var(--transition-fast), border-color var(--transition-fast);
+      background: var(--poster-bg, var(--accent-red)) !important;
+      border-color: var(--poster-border, var(--accent-red)) !important;
+      color: var(--poster-ink, #FFFFFF) !important;
+      box-shadow:
+        0 10px 26px rgba(0, 0, 0, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38) !important;
+      transition:
+        transform 0.22s ease,
+        box-shadow 0.3s ease,
+        background-color 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.85s ease,
+        color 0.85s ease !important;
     }
 
-    .form-card .btn-primary:hover {
+    .form-card .btn-primary:hover:not(:disabled),
+    #preSubmitBtn:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: 0 14px 32px rgba(163, 22, 33, 0.3);
+      filter: brightness(1.06) contrast(1.03);
+      box-shadow:
+        0 14px 32px rgba(0, 0, 0, 0.18),
+        inset 0 1px 0 rgba(255, 255, 255, 0.48) !important;
     }
 
     .btn-primary {
@@ -3533,15 +3827,7 @@
     }
 
     #preSubmitBtn {
-      transition: all var(--transition-fast);
       position: relative;
-    }
-    #preSubmitBtn:hover:not(:disabled) {
-      background: var(--text-primary) !important;
-      color: var(--bg-main) !important;
-      box-shadow: none !important;
-      transform: none;
-      border-color: var(--text-primary) !important;
     }
 
     .btn-primary:disabled {
@@ -3645,26 +3931,38 @@
       margin-bottom: 0.75rem;
     }
 
-    /* Toast */
+    /* Toast (Synced with 9-Poster Colors & Liquid Glass Transition) */
     .toast {
       position: fixed;
       bottom: 2rem;
       right: 2rem;
-      background: var(--text-primary);
-      border: 1px solid var(--text-primary);
-      border-left: 4px solid var(--accent-red);
-      color: var(--bg-main);
-      padding: 0.9rem 1.35rem;
-      border-radius: 0;
-      box-shadow: none;
+      isolation: isolate;
+      overflow: hidden;
+      background-color: var(--poster-bg, #6E102B);
+      border: 1px solid var(--poster-border, rgba(255, 255, 255, 0.34));
+      color: var(--poster-ink, #FFFFFF);
+      padding: 0.95rem 1.4rem;
+      border-radius: 12px;
+      backdrop-filter: blur(14px) saturate(140%);
+      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.2),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.16);
       font-family: var(--font-heading);
-      font-size: 0.8rem;
-      font-weight: 600;
+      font-size: 0.82rem;
+      font-weight: 700;
       letter-spacing: 0.04em;
+      max-width: min(92vw, 430px);
       z-index: 6000;
       opacity: 0;
       transform: translateY(16px);
-      transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+      transition:
+        opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.85s ease;
       pointer-events: none;
     }
 
@@ -3920,8 +4218,19 @@
         padding: 0.5rem 1rem;
       }
       .brutalist-left-top,
-      .brutalist-left-bottom {
+      .brutalist-left-bottom,
+      .landing-poster-deck-wrap {
         padding: 1.25rem 1rem;
+      }
+      .poster-deck-card,
+      .poster-deck-stage {
+        min-height: 225px;
+      }
+      .toast {
+        right: 1rem;
+        left: 1rem;
+        bottom: 1rem;
+        max-width: none;
       }
       .landing-main-title {
         font-size: clamp(3.1rem, 18vw, 5.5rem);
@@ -5603,8 +5912,60 @@
           </div>
         </div>
 
+        <!-- FANNED EXHIBITION POSTER DECK (UNNUMBERED COVER + 01–10 INNER CIRCLE BENEFITS) -->
+        <div id="landingPosterDeckWrap" class="landing-poster-deck-wrap">
+          <div class="poster-deck-stage" id="posterDeckStage" aria-label="10 Benefits for Rivani Selected Artists">
+            <div class="poster-deck-back poster-deck-back-3 poster-surface-layer" id="posterDeckBack3" data-poster-theme="3" aria-hidden="true"></div>
+            <div class="poster-deck-back poster-deck-back-2 poster-surface-layer" id="posterDeckBack2" data-poster-theme="2" aria-hidden="true"></div>
+            <div class="poster-deck-back poster-deck-back-1 poster-surface-layer" id="posterDeckBack1" data-poster-theme="1" aria-hidden="true"></div>
+
+            <div class="poster-deck-card" id="posterDeckCard" data-poster-theme="0" role="region" aria-live="polite" tabindex="0">
+              <span class="poster-surface-layer landing-btn-layer is-active" id="posterDeckBgLayer" data-poster-theme="0" aria-hidden="true"></span>
+              <span class="landing-btn-glass-tint" aria-hidden="true"></span>
+              <span class="landing-btn-glass-sweep" id="posterDeckSweep" aria-hidden="true"></span>
+
+              <div class="poster-deck-inner" id="posterDeckInner">
+                <div class="poster-deck-toprow">
+                  <span class="poster-deck-kicker" id="posterDeckKicker">WHAT YOU COULD GET &middot; FOR SELECTED ARTISTS</span>
+                  <span class="poster-deck-num" id="posterDeckNum" style="display: none;"></span>
+                </div>
+
+                <div>
+                  <h3 class="poster-deck-title" id="posterDeckTitle">10 Benefits That Rivani Selected Artists Get</h3>
+                  <p class="poster-deck-body" id="posterDeckBody">Anyone can apply for free to have their art reviewed and sold by Rivani. Selected artists unlock full gallery support at zero cost.</p>
+                </div>
+
+                <div class="poster-deck-foot">
+                  <span class="poster-deck-swipe-cue" id="posterDeckFootCue">Swipe or tap to know more &rarr;</span>
+                  <span id="posterDeckCounterTag">COVER &middot; SWIPE</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="poster-deck-controls">
+            <div class="poster-deck-pills" id="posterDeckPills" role="tablist" aria-label="Poster benefit selector">
+              <button type="button" class="poster-deck-pill active" data-deck-idx="0">Cover</button>
+              <button type="button" class="poster-deck-pill" data-deck-idx="1">01</button>
+              <button type="button" class="poster-deck-pill" data-deck-idx="2">02</button>
+              <button type="button" class="poster-deck-pill" data-deck-idx="3">03</button>
+              <button type="button" class="poster-deck-pill" data-deck-idx="4">04</button>
+              <button type="button" class="poster-deck-pill" data-deck-idx="5">05</button>
+              <button type="button" class="poster-deck-pill" data-deck-idx="6">06</button>
+              <button type="button" class="poster-deck-pill" data-deck-idx="7">07</button>
+              <button type="button" class="poster-deck-pill" data-deck-idx="8">08</button>
+              <button type="button" class="poster-deck-pill" data-deck-idx="9">09</button>
+              <button type="button" class="poster-deck-pill" data-deck-idx="10">10</button>
+            </div>
+            <div class="poster-deck-arrows">
+              <button type="button" class="poster-deck-arrow-btn" id="posterDeckPrevBtn" aria-label="Previous poster">&larr;</button>
+              <button type="button" class="poster-deck-arrow-btn" id="posterDeckNextBtn" aria-label="Next poster">&rarr;</button>
+            </div>
+          </div>
+        </div>
+
         <div class="brutalist-left-bottom">
-          <div class="brutalist-stamp-badge" onclick="document.getElementById('gateEmail').focus()" title="Begin Enrollment">
+          <div class="brutalist-stamp-badge" onclick="document.getElementById(IS_CURATOR_ROUTE ? 'gateEmail' : 'gateFullName')?.focus()" title="Begin Enrollment">
             <svg class="brutalist-stamp-ring" viewBox="0 0 100 100">
               <defs>
                 <path id="stampCirclePath" d="M 50, 50 m -36, 0 a 36,36 0 1,1 72,0 a 36,36 0 1,1 -72,0" />
@@ -6860,7 +7221,13 @@
 
   </div>
 
-  <div id="toast" class="toast"></div>
+  <div id="toast" class="toast" data-poster-theme="0" role="status" aria-live="polite">
+    <span class="landing-btn-layer landing-btn-layer-a is-active" data-poster-theme="0" aria-hidden="true"></span>
+    <span class="landing-btn-layer landing-btn-layer-b" data-poster-theme="0" aria-hidden="true"></span>
+    <span class="landing-btn-glass-tint" aria-hidden="true"></span>
+    <span class="landing-btn-glass-sweep" aria-hidden="true"></span>
+    <span id="toastLabel" class="landing-btn-label"></span>
+  </div>
 
   <!-- LIGHTBOX PREVIEW MODAL -->
   <div id="lightboxModal" class="modal-overlay" onclick="closeModal('lightboxModal')">
@@ -7944,6 +8311,7 @@ function applyCuratorRouteMode() {
   const artistFields = document.getElementById('artistGateFields');
   const curatorFields = document.getElementById('curatorGateFields');
   const benefitsSection = document.getElementById('landingBenefitsSection');
+  const posterDeckWrap = document.getElementById('landingPosterDeckWrap');
   const benefitsShortcutBtn = document.getElementById('landingBenefitsShortcutBtn');
   const backToArtistLink = document.getElementById('curatorBackToArtistLink');
   const labelEl = document.getElementById('enterPortalBtnLabel');
@@ -7953,6 +8321,7 @@ function applyCuratorRouteMode() {
     if (artistFields) artistFields.style.display = 'none';
     if (curatorFields) curatorFields.style.display = 'block';
     if (benefitsSection) benefitsSection.style.display = 'none';
+    if (posterDeckWrap) posterDeckWrap.style.display = 'none';
     if (benefitsShortcutBtn) benefitsShortcutBtn.style.display = 'none';
     if (backToArtistLink) backToArtistLink.style.display = 'inline-block';
     if (labelEl) labelEl.innerHTML = 'SEND CURATOR OTP &rarr;';
@@ -7961,6 +8330,7 @@ function applyCuratorRouteMode() {
     if (artistFields) artistFields.style.display = 'block';
     if (curatorFields) curatorFields.style.display = 'none';
     if (benefitsSection) benefitsSection.style.display = 'block';
+    if (posterDeckWrap) posterDeckWrap.style.display = 'flex';
     if (benefitsShortcutBtn) benefitsShortcutBtn.style.display = 'inline-block';
     if (backToArtistLink) backToArtistLink.style.display = 'none';
     if (labelEl) labelEl.innerHTML = 'START THE APPLICATION &rarr;';
@@ -10765,11 +11135,43 @@ reader.readAsDataURL(file);
   }
 }
 }
+let _toastHideTimer = null;
+function applyPosterSurfaceTheme(containerEl, themeIdx, sweepBool) {
+  if (!containerEl) return;
+  const themeStr = String(themeIdx);
+  const layerA = containerEl.querySelector('.landing-btn-layer-a');
+  const layerB = containerEl.querySelector('.landing-btn-layer-b');
+  const sweepEl = containerEl.querySelector('.landing-btn-glass-sweep');
+  if (layerA && layerB) {
+    const aActive = layerA.classList.contains('is-active');
+    const incoming = aActive ? layerB : layerA;
+    const outgoing = aActive ? layerA : layerB;
+    incoming.setAttribute('data-poster-theme', themeStr);
+    void incoming.offsetWidth;
+    incoming.classList.add('is-active');
+    outgoing.classList.remove('is-active');
+  }
+  containerEl.setAttribute('data-poster-theme', themeStr);
+  if (sweepBool && sweepEl) {
+    sweepEl.classList.remove('is-sweeping');
+    void sweepEl.offsetWidth;
+    sweepEl.classList.add('is-sweeping');
+  }
+}
+
 function showToast(msg) {
-toast.textContent = msg;
+const labelEl = document.getElementById('toastLabel');
+if (labelEl) {
+  labelEl.textContent = msg;
+} else {
+  toast.textContent = msg;
+}
+const activeIdx = (typeof window._rivaniPosterThemeIdx === 'number') ? window._rivaniPosterThemeIdx : 0;
+applyPosterSurfaceTheme(toast, activeIdx, true);
 toast.classList.add('show');
 if (typeof window._trackAnalyticsToast === 'function') window._trackAnalyticsToast(msg);
-setTimeout(() => toast.classList.remove('show'), 4000);
+clearTimeout(_toastHideTimer);
+_toastHideTimer = setTimeout(() => toast.classList.remove('show'), 4200);
 }
 function fileToBase64(file) {
 return new Promise((resolve, reject) => {
@@ -15501,49 +15903,217 @@ function renderCuratorHeatmap() {
   }
 }
 let _landingPosterCycleTimer = null;
+window._rivaniPosterThemeIdx = 0;
+
 function startLandingPosterButtonCycle() {
-  if (!enterPortalBtn) return;
   if (_landingPosterCycleTimer) clearInterval(_landingPosterCycleTimer);
-  const layerA = enterPortalBtn.querySelector('.landing-btn-layer-a');
-  const layerB = enterPortalBtn.querySelector('.landing-btn-layer-b');
-  const sweepEl = enterPortalBtn.querySelector('.landing-btn-glass-sweep');
-  let idx = parseInt(enterPortalBtn.getAttribute('data-poster-theme') || '0', 10) || 0;
-  let activeIsA = true;
-  enterPortalBtn.setAttribute('data-poster-theme', String(idx));
-  if (layerA) {
-    layerA.setAttribute('data-poster-theme', String(idx));
-    layerA.classList.add('is-active');
-  }
-  if (layerB) {
-    layerB.setAttribute('data-poster-theme', String(idx));
-    layerB.classList.remove('is-active');
+  let idx = parseInt((enterPortalBtn && enterPortalBtn.getAttribute('data-poster-theme')) || '0', 10) || 0;
+  window._rivaniPosterThemeIdx = idx;
+  document.documentElement.setAttribute('data-poster-theme', String(idx));
+  if (enterPortalBtn) {
+    const layerA = enterPortalBtn.querySelector('.landing-btn-layer-a');
+    const layerB = enterPortalBtn.querySelector('.landing-btn-layer-b');
+    enterPortalBtn.setAttribute('data-poster-theme', String(idx));
+    if (layerA) {
+      layerA.setAttribute('data-poster-theme', String(idx));
+      layerA.classList.add('is-active');
+    }
+    if (layerB) {
+      layerB.setAttribute('data-poster-theme', String(idx));
+      layerB.classList.remove('is-active');
+    }
   }
   _landingPosterCycleTimer = setInterval(() => {
-    if (!enterPortalBtn) return;
-    if (landingGate && landingGate.classList.contains('hidden')) return;
     idx = (idx + 1) % 9;
-    const incoming = activeIsA ? layerB : layerA;
-    const outgoing = activeIsA ? layerA : layerB;
-    if (incoming) {
-      incoming.setAttribute('data-poster-theme', String(idx));
-      void incoming.offsetWidth;
-      incoming.classList.add('is-active');
+    window._rivaniPosterThemeIdx = idx;
+    document.documentElement.setAttribute('data-poster-theme', String(idx));
+    if (enterPortalBtn && !(landingGate && landingGate.classList.contains('hidden'))) {
+      applyPosterSurfaceTheme(enterPortalBtn, idx, true);
     }
-    if (outgoing) outgoing.classList.remove('is-active');
-    activeIsA = !activeIsA;
-    enterPortalBtn.setAttribute('data-poster-theme', String(idx));
-    if (sweepEl) {
+    if (toast && toast.classList.contains('show')) {
+      applyPosterSurfaceTheme(toast, idx, true);
+    }
+  }, 3000);
+}
+
+function initLandingPosterDeck() {
+  const stage = document.getElementById('posterDeckStage');
+  const cardEl = document.getElementById('posterDeckCard');
+  const bgLayer = document.getElementById('posterDeckBgLayer');
+  const sweepEl = document.getElementById('posterDeckSweep');
+  const kickerEl = document.getElementById('posterDeckKicker');
+  const numEl = document.getElementById('posterDeckNum');
+  const titleEl = document.getElementById('posterDeckTitle');
+  const bodyEl = document.getElementById('posterDeckBody');
+  const cueEl = document.getElementById('posterDeckFootCue');
+  const counterEl = document.getElementById('posterDeckCounterTag');
+  const back1 = document.getElementById('posterDeckBack1');
+  const back2 = document.getElementById('posterDeckBack2');
+  const back3 = document.getElementById('posterDeckBack3');
+  const prevBtn = document.getElementById('posterDeckPrevBtn');
+  const nextBtn = document.getElementById('posterDeckNextBtn');
+  const pills = Array.from(document.querySelectorAll('.poster-deck-pill'));
+  if (!stage || !cardEl || !titleEl || !bodyEl) return;
+
+  const cards = [
+    {
+      num: '',
+      theme: 0,
+      kicker: 'WHAT YOU COULD GET · FOR SELECTED ARTISTS',
+      title: '10 Benefits That Rivani Selected Artists Get',
+      body: 'Anyone can apply for free to have their art reviewed and sold by Rivani. Selected artists unlock full gallery support at zero cost.',
+      cue: 'Swipe to know more →',
+      tag: 'UNNUMBERED COVER · SWIPE'
+    },
+    { num: '01', theme: 1, kicker: 'FOR SELECTED ARTISTS', title: 'All-India Gallery Shows', body: 'Show your work in solo and group exhibitions at top galleries across India, including Rivani’s own upcoming galleries.', cue: 'Swipe for next benefit →', tag: '01 / 10' },
+    { num: '02', theme: 2, kicker: 'FOR SELECTED ARTISTS', title: 'Free Art Supplies', body: 'Receive free paints, canvases, and art materials from leading Indian and global brands (*T&C apply).', cue: 'Swipe for next benefit →', tag: '02 / 10' },
+    { num: '03', theme: 3, kicker: 'FOR SELECTED ARTISTS', title: '1-on-1 Artist Mentorship', body: 'Get personal guidance and masterclasses directly from established artists.', cue: 'Swipe for next benefit →', tag: '03 / 10' },
+    { num: '04', theme: 4, kicker: 'FOR SELECTED ARTISTS', title: 'Free Studio Space', body: 'Access dedicated creative studio spaces where you have the freedom and room to express yourself fully.', cue: 'Swipe for next benefit →', tag: '04 / 10' },
+    { num: '05', theme: 5, kicker: 'FOR SELECTED ARTISTS', title: 'Professional Artwork Photos', body: 'We professionally photograph your artworks with the industry’s best photographers.', cue: 'Swipe for next benefit →', tag: '05 / 10' },
+    { num: '06', theme: 6, kicker: 'FOR SELECTED ARTISTS', title: 'Free Framing, Packing & Delivery', body: 'Enjoy complimentary museum-grade framing, protective packing, and insured shipping whenever your work is selected or sold.', cue: 'Swipe for next benefit →', tag: '06 / 10' },
+    { num: '07', theme: 7, kicker: 'FOR SELECTED ARTISTS', title: 'Grants & Scholarships', body: 'Automatic consideration for upcoming Rivani art grants and artist scholarships.', cue: 'Swipe for next benefit →', tag: '07 / 10' },
+    { num: '08', theme: 8, kicker: 'FOR SELECTED ARTISTS', title: 'Paid Marketing & Promotion', body: 'We promote you and your art across several online platforms with a serious advertising budget.', cue: 'Swipe for next benefit →', tag: '08 / 10' },
+    { num: '09', theme: 0, kicker: 'FOR SELECTED ARTISTS', title: 'Pricing & Portfolio Help', body: '1-on-1 guidance to price and present your artworks so collectors feel confident buying.', cue: 'Swipe for next benefit →', tag: '09 / 10' },
+    { num: '10', theme: 3, kicker: 'FOR SELECTED ARTISTS', title: 'International Sales Support', body: 'We handle overseas buyers, international payments, and shipping paperwork so you can sell your art worldwide.', cue: 'Back to cover →', tag: '10 / 10' }
+  ];
+
+  let activeIdx = 0;
+  let deckTimer = null;
+
+  function renderDeckCard(targetIdx, withSweep) {
+    const nextIdx = ((targetIdx % cards.length) + cards.length) % cards.length;
+    const item = cards[nextIdx];
+    activeIdx = nextIdx;
+
+    cardEl.setAttribute('data-poster-theme', String(item.theme));
+    if (bgLayer) bgLayer.setAttribute('data-poster-theme', String(item.theme));
+    if (back1) back1.setAttribute('data-poster-theme', String(cards[(nextIdx + 1) % cards.length].theme));
+    if (back2) back2.setAttribute('data-poster-theme', String(cards[(nextIdx + 2) % cards.length].theme));
+    if (back3) back3.setAttribute('data-poster-theme', String(cards[(nextIdx + 3) % cards.length].theme));
+
+    if (kickerEl) kickerEl.textContent = item.kicker;
+    if (numEl) {
+      if (item.num) {
+        numEl.textContent = item.num;
+        numEl.style.display = 'block';
+      } else {
+        numEl.textContent = '';
+        numEl.style.display = 'none';
+      }
+    }
+    titleEl.textContent = item.title;
+    bodyEl.textContent = item.body;
+    if (cueEl) cueEl.textContent = item.cue;
+    if (counterEl) counterEl.textContent = item.tag;
+
+    pills.forEach(p => {
+      const pIdx = parseInt(p.getAttribute('data-deck-idx'), 10);
+      p.classList.toggle('active', pIdx === nextIdx);
+    });
+
+    if (withSweep && sweepEl) {
       sweepEl.classList.remove('is-sweeping');
       void sweepEl.offsetWidth;
       sweepEl.classList.add('is-sweeping');
     }
-  }, 3000);
+  }
+
+  function stepDeck(delta) {
+    cardEl.classList.add('is-switching');
+    setTimeout(() => {
+      renderDeckCard(activeIdx + delta, true);
+      cardEl.classList.remove('is-switching');
+    }, 110);
+  }
+
+  function startDeckTimer() {
+    clearInterval(deckTimer);
+    deckTimer = setInterval(() => {
+      if (IS_CURATOR_ROUTE) return;
+      if (landingGate && landingGate.classList.contains('hidden')) return;
+      stepDeck(1);
+    }, 6500);
+  }
+
+  if (prevBtn) prevBtn.addEventListener('click', () => { stepDeck(-1); startDeckTimer(); });
+  if (nextBtn) nextBtn.addEventListener('click', () => { stepDeck(1); startDeckTimer(); });
+  pills.forEach(p => {
+    p.addEventListener('click', () => {
+      const idx = parseInt(p.getAttribute('data-deck-idx'), 10);
+      if (Number.isNaN(idx) || idx === activeIdx) return;
+      cardEl.classList.add('is-switching');
+      setTimeout(() => {
+        renderDeckCard(idx, true);
+        cardEl.classList.remove('is-switching');
+      }, 110);
+      startDeckTimer();
+    });
+  });
+
+  // Tap card to advance; swipe left/right on phone or mouse drag
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let touchStartTime = 0;
+  let swiped = false;
+
+  stage.addEventListener('touchstart', (e) => {
+    if (!e.touches || e.touches.length !== 1) return;
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+    touchStartTime = Date.now();
+    swiped = false;
+    clearInterval(deckTimer);
+  }, { passive: true });
+
+  stage.addEventListener('touchmove', (e) => {
+    if (!e.touches || e.touches.length !== 1 || !touchStartTime) return;
+    const dx = e.touches[0].clientX - touchStartX;
+    const dy = e.touches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+      swiped = true;
+      const clamped = Math.max(-70, Math.min(70, dx * 0.55));
+      cardEl.style.transition = 'none';
+      cardEl.style.transform = `translateX(${clamped}px) rotate(${(clamped * 0.06).toFixed(2)}deg)`;
+    }
+  }, { passive: true });
+
+  const finishDeckTouch = (e) => {
+    if (!touchStartTime) return;
+    const changed = (e.changedTouches && e.changedTouches[0]) ? e.changedTouches[0] : null;
+    const dx = changed ? (changed.clientX - touchStartX) : 0;
+    const dy = changed ? (changed.clientY - touchStartY) : 0;
+    const dt = Date.now() - touchStartTime;
+    touchStartTime = 0;
+    cardEl.style.transition = '';
+    cardEl.style.transform = '';
+    const isFlick = dt < 320 && Math.abs(dx) >= 22;
+    if ((Math.abs(dx) >= 38 || isFlick) && Math.abs(dx) > Math.abs(dy)) {
+      stepDeck(dx < 0 ? 1 : -1);
+    }
+    startDeckTimer();
+  };
+
+  stage.addEventListener('touchend', finishDeckTouch, { passive: true });
+  stage.addEventListener('touchcancel', finishDeckTouch, { passive: true });
+
+  cardEl.addEventListener('click', () => {
+    if (swiped) { swiped = false; return; }
+    stepDeck(1);
+    startDeckTimer();
+  });
+
+  stage.addEventListener('mouseenter', () => clearInterval(deckTimer));
+  stage.addEventListener('mouseleave', () => startDeckTimer());
+
+  renderDeckCard(0, false);
+  startDeckTimer();
 }
 
 window.addEventListener('DOMContentLoaded', () => {
   applyCuratorRouteMode();
   validateGateInputs();
   startLandingPosterButtonCycle();
+  initLandingPosterDeck();
   if (IS_CURATOR_ROUTE) {
     setTimeout(() => {
       tryRestoreStickyMainCuratorSession();
