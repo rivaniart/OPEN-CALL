@@ -794,45 +794,105 @@
       font-weight: 700;
       letter-spacing: 0.12em;
       text-transform: uppercase;
-      background-color: #A31621;
+      background-color: #6E102B;
       color: #FFFFFF;
-      border: 1.5px solid #A31621;
-      border-radius: 0 !important;
-      box-shadow: none !important;
-      transition: background-color 0.65s ease, color 0.45s ease, border-color 0.45s ease, transform 0.25s ease, box-shadow 0.25s ease;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px !important;
+      backdrop-filter: blur(12px) saturate(135%);
+      -webkit-backdrop-filter: blur(12px) saturate(135%);
+      box-shadow:
+        0 8px 22px rgba(0, 0, 0, 0.1),
+        inset 0 1px 0 rgba(255, 255, 255, 0.38),
+        inset 0 -1px 0 rgba(0, 0, 0, 0.14) !important;
+      transition:
+        background-color 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        color 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        border-color 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+        text-shadow 0.85s ease,
+        transform 0.25s ease,
+        box-shadow 0.35s ease;
     }
 
-    .landing-enter-btn::before,
-    .landing-enter-btn::after {
-      content: '';
+    .landing-btn-layer {
       position: absolute;
       inset: 0;
+      z-index: 0;
+      opacity: 0;
       pointer-events: none;
-      transition: opacity 0.65s ease;
+      transform: scale(1.035);
+      filter: blur(2px);
+      transition:
+        opacity 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 1.05s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .landing-enter-btn::before {
-      z-index: -2;
+    .landing-btn-layer.is-active {
       opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
     }
 
-    /* Tactile archival paper & ink grain overlay across all 9 poster motifs */
-    .landing-enter-btn::after {
-      z-index: -1;
-      opacity: 0.28;
-      background-image:
-        radial-gradient(rgba(255, 255, 255, 0.22) 0.75px, transparent 0.75px),
-        radial-gradient(rgba(0, 0, 0, 0.22) 0.75px, transparent 0.75px);
-      background-size: 14px 14px;
-      background-position: 0 0, 7px 7px;
-      mix-blend-mode: overlay;
+    .landing-btn-glass-tint {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.06) 44%, rgba(0, 0, 0, 0.08) 100%),
+        radial-gradient(rgba(255, 255, 255, 0.18) 0.7px, transparent 0.7px);
+      background-size: 100% 100%, 14px 14px;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.48),
+        inset 0 -1px 1px rgba(0, 0, 0, 0.14);
+    }
+
+    @keyframes landingGlassSweep {
+      0% {
+        transform: translateX(-130%) skewX(-22deg);
+        opacity: 0;
+      }
+      18% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateX(150%) skewX(-22deg);
+        opacity: 0;
+      }
+    }
+
+    .landing-btn-glass-sweep {
+      position: absolute;
+      top: -20%;
+      bottom: -20%;
+      left: 0;
+      width: 48%;
+      z-index: 2;
+      pointer-events: none;
+      opacity: 0;
+      background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.42) 50%, rgba(255, 255, 255, 0) 100%);
+    }
+
+    .landing-btn-glass-sweep.is-sweeping {
+      animation: landingGlassSweep 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .landing-btn-label {
+      position: relative;
+      z-index: 3;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
     }
 
     #enterPortalBtn.landing-enter-btn:hover:not(:disabled),
     #enterPortalBtn.landing-enter-btn[data-poster-theme]:hover:not(:disabled) {
       transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14) !important;
-      filter: brightness(1.06) contrast(1.04);
+      box-shadow:
+        0 12px 28px rgba(0, 0, 0, 0.16),
+        inset 0 1px 0 rgba(255, 255, 255, 0.52) !important;
+      filter: brightness(1.06) contrast(1.03);
     }
 
     #enterPortalBtn.landing-enter-btn:disabled {
@@ -847,10 +907,10 @@
     #enterPortalBtn.landing-enter-btn[data-poster-theme="0"]:hover:not(:disabled) {
       background-color: #6E102B;
       color: #FFFFFF;
-      border-color: #1D4ED8;
+      border-color: rgba(29, 78, 216, 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="0"]::before {
+    .landing-btn-layer[data-poster-theme="0"] {
       background:
         radial-gradient(ellipse 68% 150% at 22% 35%, rgba(166, 26, 67, 0.92) 0%, rgba(110, 16, 43, 0.85) 54%, transparent 82%),
         radial-gradient(circle at 92% 85%, rgba(244, 234, 210, 0.34) 0%, transparent 45%),
@@ -862,10 +922,10 @@
     #enterPortalBtn.landing-enter-btn[data-poster-theme="1"]:hover:not(:disabled) {
       background-color: #1932A6;
       color: #FFFFFF;
-      border-color: #111111;
+      border-color: rgba(17, 17, 17, 0.6);
       text-shadow: 0 1px 3px rgba(0, 0, 0, 0.42);
     }
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="1"]::before {
+    .landing-btn-layer[data-poster-theme="1"] {
       background:
         linear-gradient(128deg, rgba(228, 51, 28, 0.96) 0%, rgba(228, 51, 28, 0.92) 44%, transparent 48%),
         linear-gradient(240deg, rgba(25, 50, 166, 0.96) 0%, rgba(25, 50, 166, 0.9) 52%, transparent 56%),
@@ -878,10 +938,10 @@
     #enterPortalBtn.landing-enter-btn[data-poster-theme="2"]:hover:not(:disabled) {
       background-color: #185C33;
       color: #FFFFFF;
-      border-color: #124426;
+      border-color: rgba(18, 68, 38, 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="2"]::before {
+    .landing-btn-layer[data-poster-theme="2"] {
       background:
         linear-gradient(164deg, rgba(235, 230, 217, 0.24) 0%, transparent 32%),
         repeating-linear-gradient(-12deg, rgba(38, 115, 68, 0.55) 0 3px, rgba(20, 74, 42, 0.55) 3px 8px),
@@ -893,10 +953,10 @@
     #enterPortalBtn.landing-enter-btn[data-poster-theme="3"]:hover:not(:disabled) {
       background-color: #1F4BB8;
       color: #FFFFFF;
-      border-color: #163791;
+      border-color: rgba(22, 55, 145, 0.72);
       text-shadow: 0 1px 2px rgba(10, 25, 70, 0.45);
     }
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="3"]::before {
+    .landing-btn-layer[data-poster-theme="3"] {
       background-image:
         radial-gradient(circle, rgba(255, 255, 255, 0.34) 1.55px, transparent 1.65px),
         radial-gradient(circle, rgba(16, 40, 120, 0.35) 1.35px, transparent 1.45px),
@@ -910,10 +970,10 @@
     #enterPortalBtn.landing-enter-btn[data-poster-theme="4"]:hover:not(:disabled) {
       background-color: #23221F;
       color: #F6EFE2;
-      border-color: #23221F;
+      border-color: rgba(35, 34, 31, 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
     }
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="4"]::before {
+    .landing-btn-layer[data-poster-theme="4"] {
       background:
         radial-gradient(ellipse 66% 120% at 50% 50%, rgba(20, 19, 17, 0.94) 0%, rgba(38, 36, 32, 0.88) 62%, rgba(214, 197, 169, 0.48) 100%),
         repeating-radial-gradient(circle at 20% 50%, rgba(216, 200, 174, 0.12) 0 1px, transparent 1px 4px),
@@ -925,10 +985,10 @@
     #enterPortalBtn.landing-enter-btn[data-poster-theme="5"]:hover:not(:disabled) {
       background-color: #132E96;
       color: #FFFFFF;
-      border-color: #132E96;
+      border-color: rgba(19, 46, 150, 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="5"]::before {
+    .landing-btn-layer[data-poster-theme="5"] {
       background:
         repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 2px, transparent 2px 9px),
         linear-gradient(90deg, #0E2375 0%, #1534A8 76%, rgba(21, 52, 168, 0.86) 89%, #DFDDD3 100%);
@@ -939,10 +999,10 @@
     #enterPortalBtn.landing-enter-btn[data-poster-theme="6"]:hover:not(:disabled) {
       background-color: #092096;
       color: #FFFFFF;
-      border-color: #071975;
+      border-color: rgba(7, 25, 117, 0.72);
       text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
     }
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="6"]::before {
+    .landing-btn-layer[data-poster-theme="6"] {
       background:
         radial-gradient(circle at 18% 28%, rgba(44, 82, 232, 0.55) 0%, transparent 45%),
         radial-gradient(circle at 82% 72%, rgba(5, 18, 92, 0.72) 0%, transparent 52%),
@@ -954,10 +1014,10 @@
     #enterPortalBtn.landing-enter-btn[data-poster-theme="7"]:hover:not(:disabled) {
       background-color: #DF9120;
       color: #111111;
-      border-color: #111111;
+      border-color: rgba(17, 17, 17, 0.65);
       text-shadow: none;
     }
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="7"]::before {
+    .landing-btn-layer[data-poster-theme="7"] {
       background:
         radial-gradient(ellipse 75% 155% at 38% 55%, rgba(214, 132, 20, 0.96) 0%, rgba(227, 156, 46, 0.88) 58%, rgba(235, 221, 198, 0.94) 100%),
         repeating-linear-gradient(45deg, rgba(166, 94, 8, 0.1) 0 2px, transparent 2px 7px);
@@ -968,10 +1028,10 @@
     #enterPortalBtn.landing-enter-btn[data-poster-theme="8"]:hover:not(:disabled) {
       background-color: #EC3518;
       color: #111111;
-      border-color: #111111;
+      border-color: rgba(17, 17, 17, 0.65);
       text-shadow: none;
     }
-    #enterPortalBtn.landing-enter-btn[data-poster-theme="8"]::before {
+    .landing-btn-layer[data-poster-theme="8"] {
       background:
         radial-gradient(circle at 52% 52%, rgba(242, 56, 26, 0.96) 0%, rgba(217, 38, 14, 0.92) 74%, rgba(239, 232, 218, 0.92) 100%),
         linear-gradient(135deg, rgba(17, 17, 17, 0.08) 0%, transparent 40%);
@@ -5513,7 +5573,11 @@
               </div>
 
               <button type="button" id="enterPortalBtn" class="btn-primary landing-enter-btn is-disabled" data-poster-theme="0" aria-disabled="true">
-                ACCESS PORTAL &rarr;
+                <span class="landing-btn-layer landing-btn-layer-a is-active" data-poster-theme="0" aria-hidden="true"></span>
+                <span class="landing-btn-layer landing-btn-layer-b" data-poster-theme="0" aria-hidden="true"></span>
+                <span class="landing-btn-glass-tint" aria-hidden="true"></span>
+                <span class="landing-btn-glass-sweep" aria-hidden="true"></span>
+                <span id="enterPortalBtnLabel" class="landing-btn-label">START THE APPLICATION &rarr;</span>
               </button>
 
               <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem;">
@@ -7693,7 +7757,7 @@
               <span class="faq-chevron">+</span>
             </button>
             <div class="faq-answer">
-              On the landing screen, enter your <strong>Name</strong> and click <strong>Access Portal</strong> to begin right away (your name is pre-filled on Page 2 where you add your <strong>Email ID</strong> and profile details). On the final review step, you can confirm or update both your contact email and phone number where we can reach you once selected.
+              On the landing screen, enter your <strong>Name</strong> and click <strong>Start the application</strong> to begin right away (your name is pre-filled on Page 2 where you add your <strong>Email ID</strong> and profile details). On the final review step, you can confirm or update both your contact email and phone number where we can reach you once selected.
             </div>
           </div>
 
@@ -7879,6 +7943,7 @@ function applyCuratorRouteMode() {
   const benefitsSection = document.getElementById('landingBenefitsSection');
   const benefitsShortcutBtn = document.getElementById('landingBenefitsShortcutBtn');
   const backToArtistLink = document.getElementById('curatorBackToArtistLink');
+  const labelEl = document.getElementById('enterPortalBtnLabel');
   if (IS_CURATOR_ROUTE) {
     document.title = 'Rivani Open Call 2026 — Curator Portal';
     if (hintEl) hintEl.textContent = '01 / CURATOR & TEAM OTP LOGIN';
@@ -7887,7 +7952,7 @@ function applyCuratorRouteMode() {
     if (benefitsSection) benefitsSection.style.display = 'none';
     if (benefitsShortcutBtn) benefitsShortcutBtn.style.display = 'none';
     if (backToArtistLink) backToArtistLink.style.display = 'inline-block';
-    if (enterPortalBtn) enterPortalBtn.innerHTML = 'SEND CURATOR OTP &rarr;';
+    if (labelEl) labelEl.innerHTML = 'SEND CURATOR OTP &rarr;';
   } else {
     if (hintEl) hintEl.textContent = '01 / ENTER YOUR NAME TO BEGIN';
     if (artistFields) artistFields.style.display = 'block';
@@ -7895,7 +7960,7 @@ function applyCuratorRouteMode() {
     if (benefitsSection) benefitsSection.style.display = 'block';
     if (benefitsShortcutBtn) benefitsShortcutBtn.style.display = 'inline-block';
     if (backToArtistLink) backToArtistLink.style.display = 'none';
-    if (enterPortalBtn) enterPortalBtn.innerHTML = 'ACCESS PORTAL &rarr;';
+    if (labelEl) labelEl.innerHTML = 'START THE APPLICATION &rarr;';
   }
 }
 applyCuratorRouteMode();
@@ -15347,13 +15412,39 @@ let _landingPosterCycleTimer = null;
 function startLandingPosterButtonCycle() {
   if (!enterPortalBtn) return;
   if (_landingPosterCycleTimer) clearInterval(_landingPosterCycleTimer);
+  const layerA = enterPortalBtn.querySelector('.landing-btn-layer-a');
+  const layerB = enterPortalBtn.querySelector('.landing-btn-layer-b');
+  const sweepEl = enterPortalBtn.querySelector('.landing-btn-glass-sweep');
   let idx = parseInt(enterPortalBtn.getAttribute('data-poster-theme') || '0', 10) || 0;
+  let activeIsA = true;
   enterPortalBtn.setAttribute('data-poster-theme', String(idx));
+  if (layerA) {
+    layerA.setAttribute('data-poster-theme', String(idx));
+    layerA.classList.add('is-active');
+  }
+  if (layerB) {
+    layerB.setAttribute('data-poster-theme', String(idx));
+    layerB.classList.remove('is-active');
+  }
   _landingPosterCycleTimer = setInterval(() => {
     if (!enterPortalBtn) return;
     if (landingGate && landingGate.classList.contains('hidden')) return;
     idx = (idx + 1) % 9;
+    const incoming = activeIsA ? layerB : layerA;
+    const outgoing = activeIsA ? layerA : layerB;
+    if (incoming) {
+      incoming.setAttribute('data-poster-theme', String(idx));
+      void incoming.offsetWidth;
+      incoming.classList.add('is-active');
+    }
+    if (outgoing) outgoing.classList.remove('is-active');
+    activeIsA = !activeIsA;
     enterPortalBtn.setAttribute('data-poster-theme', String(idx));
+    if (sweepEl) {
+      sweepEl.classList.remove('is-sweeping');
+      void sweepEl.offsetWidth;
+      sweepEl.classList.add('is-sweeping');
+    }
   }, 3000);
 }
 
