@@ -7144,8 +7144,14 @@
               <input type="text" id="artPrice_{INDEX}" class="art-price" placeholder="e.g. ₹35,000 or $450 (Realistic gallery-ready sale price)" style="margin-top: 0.25rem;">
               <div class="art-price-guidance">
                 <span class="art-price-guidance-icon" aria-hidden="true">i</span>
-                <div>
-                  <strong style="color: var(--text-primary);">How to price this work:</strong> Imagine showing a series of similar works in a gallery &mdash; at what price would most collectors feel confident buying this piece immediately? Please share that realistic, sellable price here so we can actively represent and sell your work.
+                <div style="flex: 1;">
+                  <div>
+                    <strong style="color: var(--text-primary);">How to price this work:</strong> Set a realistic price at which collectors would buy this immediately.
+                    <button type="button" class="art-price-readmore-btn" aria-expanded="false" style="background: none; border: none; padding: 0; margin-left: 0.2rem; color: var(--accent-red); font-size: inherit; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; cursor: pointer;">(Read more)</button>
+                  </div>
+                  <div class="art-price-guidance-more" style="display: none; margin-top: 0.45rem; padding-top: 0.45rem; border-top: 1px dashed var(--border-subtle); color: var(--text-secondary);">
+                    Imagine showing a series of similar works in a gallery &mdash; at what price would most buyers feel confident purchasing right away? Please enter that realistic, sellable gallery price rather than a speculative valuation so we can actively represent and sell your work.
+                  </div>
                 </div>
               </div>
             </div>
@@ -7834,6 +7840,19 @@ function setupTooltipTouchSupport() {
   if (window._tooltipDelegationInit) return;
   window._tooltipDelegationInit = true;
   document.addEventListener('click', (e) => {
+    const readMoreBtn = e.target.closest ? e.target.closest('.art-price-readmore-btn') : null;
+    if (readMoreBtn) {
+      e.preventDefault();
+      const box = readMoreBtn.closest('.art-price-guidance');
+      const more = box ? box.querySelector('.art-price-guidance-more') : null;
+      if (more) {
+        const isOpen = more.style.display !== 'none';
+        more.style.display = isOpen ? 'none' : 'block';
+        readMoreBtn.textContent = isOpen ? '(Read more)' : '(Show less)';
+        readMoreBtn.setAttribute('aria-expanded', isOpen ? 'false' : 'true');
+      }
+      return;
+    }
     const wrapper = e.target.closest ? e.target.closest('.info-tooltip-wrapper') : null;
     if (wrapper) {
       e.stopPropagation();
