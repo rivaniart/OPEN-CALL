@@ -935,10 +935,31 @@
       100% { transform: translateY(-33.333%); }
     }
 
+    .landing-bottom-archive-bar {
+      width: 100%;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      padding: 0.9rem 2rem 1.35rem;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-main);
+    }
+
+    @media (max-width: 960px) {
+      .landing-bottom-archive-bar {
+        padding: 0.85rem 1.25rem 1.25rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .landing-bottom-archive-bar {
+        justify-content: center;
+        padding: 0.8rem 1rem 1.15rem;
+      }
+    }
+
     .brutalist-art-caption {
-      position: absolute;
-      bottom: 1rem;
-      right: 1rem;
+      display: inline-block;
       background: #0A0A0A;
       color: #FFFFFF;
       font-family: var(--font-heading);
@@ -947,7 +968,6 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       padding: 0.35rem 0.65rem;
-      z-index: 4;
       border: 1px solid rgba(255,255,255,0.2);
     }
 
@@ -5306,13 +5326,25 @@
           </div>
 
           <div class="landing-card">
-            <p class="landing-card-hint">01 / ENTER YOUR EMAIL TO BEGIN</p>
+            <p class="landing-card-hint" id="landingGateHint">01 / ENTER YOUR NAME TO BEGIN</p>
             <form id="landingGateForm" onsubmit="return false;">
-              <input type="hidden" id="gatePhone" value="">
+              <div id="artistGateFields">
+                <div class="landing-field-group">
+                  <label for="gateFullName">ARTIST NAME</label>
+                  <input type="text" id="gateFullName" placeholder="e.g. Aarav Mehta" autocomplete="name" required>
+                </div>
+              </div>
 
-              <div class="landing-field-group">
-                <label for="gateEmail">EMAIL ADDRESS</label>
-                <input type="email" id="gateEmail" placeholder="artist@domain.com" required>
+              <div id="curatorGateFields" style="display: none;">
+                <div class="landing-field-group">
+                  <label for="gatePhone">CURATOR PHONE / WHATSAPP (OPTIONAL)</label>
+                  <input type="tel" id="gatePhone" placeholder="+91 98200 00000" autocomplete="tel">
+                </div>
+
+                <div class="landing-field-group">
+                  <label for="gateEmail">CURATOR EMAIL ADDRESS</label>
+                  <input type="email" id="gateEmail" placeholder="curator@rivaniart.com" autocomplete="email">
+                </div>
               </div>
 
               <button type="button" id="enterPortalBtn" class="btn-primary landing-enter-btn is-disabled" aria-disabled="true">
@@ -5320,12 +5352,12 @@
               </button>
 
               <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.65rem;">
-                <button type="button" onclick="document.getElementById('landingBenefitsSection')?.scrollIntoView({ behavior: 'smooth' })" style="background: none; border: none; padding: 0; color: var(--accent-red); font-family: var(--font-heading); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;">
+                <button type="button" id="landingBenefitsShortcutBtn" onclick="document.getElementById('landingBenefitsSection')?.scrollIntoView({ behavior: 'smooth' })" style="background: none; border: none; padding: 0; color: var(--accent-red); font-family: var(--font-heading); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; cursor: pointer;">
                   What you could get &darr;
                 </button>
-                <button type="button" id="landingCuratorOtpBtn" onclick="triggerLandingCuratorOtpLogin()" style="background: none; border: none; padding: 0; color: var(--text-muted); font-family: var(--font-heading); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; text-decoration: underline; text-underline-offset: 3px;">
-                  Curator Login (OTP) &rarr;
-                </button>
+                <a id="curatorBackToArtistLink" href="/" style="display: none; color: var(--text-muted); font-family: var(--font-heading); font-size: 0.66rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: underline; text-underline-offset: 3px;">
+                  &larr; Artist Open Call
+                </a>
               </div>
 
               <p style="margin: 0.65rem 0 0 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.45;">
@@ -5386,7 +5418,6 @@
           </div>
         </div>
 
-        <div class="brutalist-art-caption">ARCHIVE SELECTION // MONOCHROME</div>
       </div>
     </div>
 
@@ -5398,7 +5429,7 @@
             <div class="landing-benefits-kicker">What You Could Get</div>
             <h2 id="landingBenefitsHeading" class="landing-benefits-title">Rivani Artist&rsquo;s Inner Circle</h2>
             <p style="font-size: 0.88rem; color: var(--text-secondary); margin: 0.5rem 0 0 0; max-width: 680px; line-height: 1.6;">
-              While <strong>all artists</strong> are welcome to enroll for gallery representation and sales, selected artists receive direct access to Rivani&rsquo;s flagship exhibition network and Inner Circle support:
+              Anyone can apply for free to have their art reviewed and sold by Rivani. Artists selected for our <strong>Inner Circle</strong> also receive full gallery support at zero cost:
             </p>
           </div>
           <span class="inner-circle-badge">FOR SELECTED ARTISTS</span>
@@ -5406,45 +5437,49 @@
 
         <ul class="inner-circle-grid">
           <li class="inner-circle-item">
-            <span class="inner-circle-num">01</span> <span><strong>Pan-India Gallery Shows &amp; Representation:</strong> Opportunities for solo and group shows in the best galleries all over India, including Rivani&rsquo;s own upcoming galleries.</span>
+            <span class="inner-circle-num">01</span> <span><strong>All-India Gallery Shows:</strong> Show your work in solo and group exhibitions at top galleries across India, including Rivani&rsquo;s own upcoming galleries.</span>
           </li>
           <li class="inner-circle-item">
-            <span class="inner-circle-num">02</span> <span><strong>Complimentary Art Materials:</strong> Complimentary supplies from leading Indian and global art brands <span style="font-size: 0.7rem; color: var(--text-muted);">(*T&amp;C Apply)</span>.</span>
+            <span class="inner-circle-num">02</span> <span><strong>Free Art Supplies:</strong> Receive free paints, canvases, and art materials from leading Indian and global brands <span style="font-size: 0.7rem; color: var(--text-muted);">(*T&amp;C apply)</span>.</span>
           </li>
           <li class="inner-circle-item">
-            <span class="inner-circle-num">03</span> <span><strong>Master Mentorship:</strong> Direct 1-on-1 mentorship &amp; masterclasses from leading artists.</span>
+            <span class="inner-circle-num">03</span> <span><strong>1-on-1 Artist Mentorship:</strong> Get personal guidance and masterclasses directly from established artists.</span>
           </li>
           <li class="inner-circle-item">
-            <span class="inner-circle-num">04</span> <span><strong>Studio Space Access:</strong> Free access to shared studio spaces and creative residency hubs.</span>
+            <span class="inner-circle-num">04</span> <span><strong>Free Studio Space:</strong> Access dedicated creative studio spaces where you have the freedom and room to express yourself fully.</span>
           </li>
           <li class="inner-circle-item">
-            <span class="inner-circle-num">05</span> <span><strong>Professional Photography:</strong> High-resolution studio photography &amp; digitization of your works.</span>
+            <span class="inner-circle-num">05</span> <span><strong>Professional Artwork Photos:</strong> We professionally photograph your artworks with the industry&rsquo;s best photographers.</span>
           </li>
           <li class="inner-circle-item">
-            <span class="inner-circle-num">06</span> <span><strong>Free Framing &amp; Logistics:</strong> Complimentary framing, packing, and white-glove shipping for selected works.</span>
+            <span class="inner-circle-num">06</span> <span><strong>Free Framing, Packing &amp; Delivery:</strong> Enjoy complimentary museum-grade framing, protective packing, and insured shipping whenever your work is selected or sold.</span>
           </li>
           <li class="inner-circle-item">
-            <span class="inner-circle-num">07</span> <span><strong>Grants &amp; Scholarships:</strong> Pre-qualification for upcoming Rivani Grants &amp; Talent Scholarships.</span>
+            <span class="inner-circle-num">07</span> <span><strong>Grants &amp; Scholarships:</strong> Automatic consideration for upcoming Rivani art grants and artist scholarships.</span>
           </li>
           <li class="inner-circle-item">
-            <span class="inner-circle-num">08</span> <span><strong>Dedicated Marketing Spends:</strong> Promoted across all Rivani platforms with real marketing ad budgets.</span>
+            <span class="inner-circle-num">08</span> <span><strong>Paid Marketing &amp; Promotion:</strong> We promote you and your art across several online platforms with a serious advertising budget.</span>
           </li>
           <li class="inner-circle-item">
-            <span class="inner-circle-num">09</span> <span><strong>1-on-1 Listing Advisory:</strong> Dedicated consultations to optimize your artwork listings &amp; pricing.</span>
+            <span class="inner-circle-num">09</span> <span><strong>Pricing &amp; Portfolio Help:</strong> 1-on-1 guidance to price and present your artworks so collectors feel confident buying.</span>
           </li>
           <li class="inner-circle-item">
-            <span class="inner-circle-num">10</span> <span><strong>Global Sales &amp; Export Assistance:</strong> Complete handling of international buyer inquiries &amp; cross-border payments.</span>
+            <span class="inner-circle-num">10</span> <span><strong>International Sales Support:</strong> We handle overseas buyers, international payments, and shipping paperwork so you can sell your art worldwide.</span>
           </li>
         </ul>
 
         <div style="margin-top: 1.5rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; padding-top: 1.15rem; border-top: 1px solid var(--border-subtle);">
-          <span style="font-size: 0.8rem; color: var(--text-muted);">Enter your email at the top of the page to submit your portfolio — takes just a few minutes.</span>
-          <button type="button" class="btn-primary" onclick="document.getElementById('landingGate').scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.getElementById('gateEmail')?.focus(), 250);" style="border-radius: 999px; padding: 0.65rem 1.35rem; font-size: 0.74rem;">
+          <span style="font-size: 0.8rem; color: var(--text-muted);">Enter your name at the top of the page to submit your portfolio &mdash; takes just a few minutes.</span>
+          <button type="button" class="btn-primary" onclick="document.getElementById('landingGate').scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(() => document.getElementById('gateFullName')?.focus(), 250);" style="border-radius: 999px; padding: 0.65rem 1.35rem; font-size: 0.74rem;">
             Apply Above &uarr;
           </button>
         </div>
       </div>
     </section>
+
+    <div class="landing-bottom-archive-bar">
+      <div class="brutalist-art-caption">ARCHIVE SELECTION // MONOCHROME</div>
+    </div>
   </div>
 
   <!-- Generative Ambient Particle Canvas -->
@@ -6122,39 +6157,39 @@
             <span class="inner-circle-badge">FOR SELECTED ARTISTS</span>
           </div>
           <p style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 1.4rem; line-height: 1.65;">
-            While <strong>all artists</strong> are welcome to enroll for gallery representation and sales, completing your profile and uploading comprehensive artwork details qualifies your application for curatorial evaluation into the <strong>Rivani Artist's Inner Circle</strong>:
+            Anyone can apply for free to have their art reviewed and sold by Rivani. Artists selected for the <strong>Rivani Artist&rsquo;s Inner Circle</strong> also receive full gallery support at zero cost:
           </p>
 
           <ul class="inner-circle-grid">
             <li class="inner-circle-item">
-              <span class="inner-circle-num">01</span> <span><strong>Pan-India Gallery Shows &amp; Representation:</strong> Opportunities for solo and group shows in the best galleries all over India, including Rivani&rsquo;s own upcoming galleries.</span>
+              <span class="inner-circle-num">01</span> <span><strong>All-India Gallery Shows:</strong> Show your work in solo and group exhibitions at top galleries across India, including Rivani&rsquo;s own upcoming galleries.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">02</span> <span><strong>Complimentary Art Materials:</strong> Complimentary supplies from leading Indian and global art brands <span style="font-size: 0.7rem; color: var(--text-muted);">(*T&amp;C Apply)</span>.</span>
+              <span class="inner-circle-num">02</span> <span><strong>Free Art Supplies:</strong> Receive free paints, canvases, and art materials from leading Indian and global brands <span style="font-size: 0.7rem; color: var(--text-muted);">(*T&amp;C apply)</span>.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">03</span> <span><strong>Master Mentorship:</strong> Direct 1-on-1 mentorship &amp; masterclasses from leading artists.</span>
+              <span class="inner-circle-num">03</span> <span><strong>1-on-1 Artist Mentorship:</strong> Get personal guidance and masterclasses directly from established artists.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">04</span> <span><strong>Studio Space Access:</strong> Free access to shared studio spaces and creative residency hubs.</span>
+              <span class="inner-circle-num">04</span> <span><strong>Free Studio Space:</strong> Access dedicated creative studio spaces where you have the freedom and room to express yourself fully.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">05</span> <span><strong>Professional Photography:</strong> High-resolution studio photography &amp; digitization of your works.</span>
+              <span class="inner-circle-num">05</span> <span><strong>Professional Artwork Photos:</strong> We professionally photograph your artworks with the industry&rsquo;s best photographers.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">06</span> <span><strong>Free Framing &amp; Logistics:</strong> Complimentary framing, packing, and white-glove shipping for selected works.</span>
+              <span class="inner-circle-num">06</span> <span><strong>Free Framing, Packing &amp; Delivery:</strong> Enjoy complimentary museum-grade framing, protective packing, and insured shipping whenever your work is selected or sold.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">07</span> <span><strong>Grants &amp; Scholarships:</strong> Pre-qualification for upcoming Rivani Grants &amp; Talent Scholarships.</span>
+              <span class="inner-circle-num">07</span> <span><strong>Grants &amp; Scholarships:</strong> Automatic consideration for upcoming Rivani art grants and artist scholarships.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">08</span> <span><strong>Dedicated Marketing Spends:</strong> Promoted across all Rivani platforms with real marketing ad budgets.</span>
+              <span class="inner-circle-num">08</span> <span><strong>Paid Marketing &amp; Promotion:</strong> We promote you and your art across several online platforms with a serious advertising budget.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">09</span> <span><strong>1-on-1 Listing Advisory:</strong> Dedicated consultations to optimize your artwork listings &amp; pricing.</span>
+              <span class="inner-circle-num">09</span> <span><strong>Pricing &amp; Portfolio Help:</strong> 1-on-1 guidance to price and present your artworks so collectors feel confident buying.</span>
             </li>
             <li class="inner-circle-item">
-              <span class="inner-circle-num">10</span> <span><strong>Global Sales &amp; Export Assistance:</strong> Complete handling of international buyer inquiries &amp; cross-border payments.</span>
+              <span class="inner-circle-num">10</span> <span><strong>International Sales Support:</strong> We handle overseas buyers, international payments, and shipping paperwork so you can sell your art worldwide.</span>
             </li>
           </ul>
         </div>
@@ -7459,9 +7494,9 @@
 
         <div class="faq-guide-grid">
           <div class="faq-guide-step">
-            <div class="faq-guide-num">Step 01 &bull; Login</div>
-            <div class="faq-guide-title">Enter Your Email</div>
-            <div class="faq-guide-desc">Enter your email address on the home screen to enter the portal immediately (curators use Email OTP).</div>
+            <div class="faq-guide-num">Step 01 &bull; Start</div>
+            <div class="faq-guide-title">Enter Your Name</div>
+            <div class="faq-guide-desc">Enter your name on the home screen to enter the portal immediately; add your email ID and profile details on Page 2.</div>
           </div>
           <div class="faq-guide-step">
             <div class="faq-guide-num">Step 02 &bull; Dossier</div>
@@ -7493,7 +7528,7 @@
               <span class="faq-chevron">+</span>
             </button>
             <div class="faq-answer">
-              On the landing screen, enter your <strong>Email Address</strong> and click <strong>Access Portal</strong> to begin right away. On the final review step, you can confirm or update both your contact email and phone number where we can reach you once selected. <em>(Curators and team members sign in via the OTP login link.)</em>
+              On the landing screen, enter your <strong>Name</strong> and click <strong>Access Portal</strong> to begin right away (your name is pre-filled on Page 2 where you add your <strong>Email ID</strong> and profile details). On the final review step, you can confirm or update both your contact email and phone number where we can reach you once selected.
             </div>
           </div>
 
@@ -7665,10 +7700,40 @@ const toast = document.getElementById('toast');
 const draftBanner = document.getElementById('draftBanner');
 const themeToggleBtn = document.getElementById('themeToggleBtn');
 const optSalesRepresentation = document.getElementById('optSalesRepresentation');
+const gateFullName = document.getElementById('gateFullName');
 const gateEmail = document.getElementById('gateEmail');
 const gatePhone = document.getElementById('gatePhone');
 const enterPortalBtn = document.getElementById('enterPortalBtn');
 const landingGate = document.getElementById('landingGate');
+const IS_CURATOR_ROUTE = /^\/curator(\/index\.html)?\/?$/i.test(window.location.pathname) || window.__RIVANI_CURATOR_ENTRY__ === true;
+
+function applyCuratorRouteMode() {
+  const hintEl = document.getElementById('landingGateHint');
+  const artistFields = document.getElementById('artistGateFields');
+  const curatorFields = document.getElementById('curatorGateFields');
+  const benefitsSection = document.getElementById('landingBenefitsSection');
+  const benefitsShortcutBtn = document.getElementById('landingBenefitsShortcutBtn');
+  const backToArtistLink = document.getElementById('curatorBackToArtistLink');
+  if (IS_CURATOR_ROUTE) {
+    document.title = 'Rivani Open Call 2026 — Curator Portal';
+    if (hintEl) hintEl.textContent = '01 / CURATOR & TEAM OTP LOGIN';
+    if (artistFields) artistFields.style.display = 'none';
+    if (curatorFields) curatorFields.style.display = 'block';
+    if (benefitsSection) benefitsSection.style.display = 'none';
+    if (benefitsShortcutBtn) benefitsShortcutBtn.style.display = 'none';
+    if (backToArtistLink) backToArtistLink.style.display = 'inline-block';
+    if (enterPortalBtn) enterPortalBtn.innerHTML = 'SEND CURATOR OTP &rarr;';
+  } else {
+    if (hintEl) hintEl.textContent = '01 / ENTER YOUR NAME TO BEGIN';
+    if (artistFields) artistFields.style.display = 'block';
+    if (curatorFields) curatorFields.style.display = 'none';
+    if (benefitsSection) benefitsSection.style.display = 'block';
+    if (benefitsShortcutBtn) benefitsShortcutBtn.style.display = 'inline-block';
+    if (backToArtistLink) backToArtistLink.style.display = 'none';
+    if (enterPortalBtn) enterPortalBtn.innerHTML = 'ACCESS PORTAL &rarr;';
+  }
+}
+applyCuratorRouteMode();
 const lightboxModal = document.getElementById('lightboxModal');
 const lightboxImg = document.getElementById('lightboxImg');
 const lightboxCaption = document.getElementById('lightboxCaption');
@@ -8542,6 +8607,12 @@ if (otpOvNow) {
 }
 if (assignedCuratorProfile && assignedCuratorProfile.email === emailVal && assignedCuratorProfile.token) {
   await loginCurator(emailVal, phoneVal, true);
+} else if (IS_CURATOR_ROUTE) {
+  isOtpVerified = false;
+  verifiedOtpEmail = '';
+  const deniedMsg = 'Access restricted: this email is not registered as a Rivani curator.';
+  if (landingOtpStatus) landingOtpStatus.textContent = deniedMsg;
+  showToast(deniedMsg);
 } else {
   enterPortalBtn.click();
 }
@@ -8587,23 +8658,58 @@ if (requirePhone) {
 return null;
 }
 
+function getArtistGateNameError(name) {
+const clean = String(name || '').trim();
+if (!clean) return 'Please enter your name to continue.';
+if (clean.length < 2) return 'Please enter at least 2 characters for your name.';
+return null;
+}
+
 function validateGateInputs() {
-const email = gateEmail.value.trim();
+if (!IS_CURATOR_ROUTE) {
+  const nameVal = gateFullName ? gateFullName.value.trim() : '';
+  const err = getArtistGateNameError(nameVal);
+  if (!err) {
+    enterPortalBtn.classList.remove('is-disabled');
+    enterPortalBtn.setAttribute('aria-disabled', 'false');
+  } else {
+    enterPortalBtn.classList.add('is-disabled');
+    enterPortalBtn.setAttribute('aria-disabled', 'true');
+  }
+  clearTimeout(_autoOtpTimer);
+  const otpOverlay = document.getElementById('landingOtpOverlay');
+  if (otpOverlay) {
+    otpOverlay.classList.remove('visible');
+    otpOverlay.setAttribute('aria-hidden', 'true');
+  }
+  return;
+}
+const email = gateEmail ? gateEmail.value.trim() : '';
 const err = getGateValidationError(email, '', false);
 if (!err) {
-enterPortalBtn.classList.remove('is-disabled');
-enterPortalBtn.setAttribute('aria-disabled', 'false');
-clearTimeout(_leadCaptureTimer);
-_leadCaptureTimer = setTimeout(() => recordArtistLead(email, '', { status: 'GATE_ENTERED' }), 800);
+  enterPortalBtn.classList.remove('is-disabled');
+  enterPortalBtn.setAttribute('aria-disabled', 'false');
+  clearTimeout(_leadCaptureTimer);
+  _leadCaptureTimer = setTimeout(() => recordArtistLead(email, '', { status: 'CURATOR_GATE_ENTERED' }), 800);
+  const emailLow = email.toLowerCase();
+  const otpOverlay = document.getElementById('landingOtpOverlay');
+  if (otpOverlay && otpOverlay.dataset.dismissed !== 'true' && (!isOtpVerified || verifiedOtpEmail !== emailLow) && _lastAutoOtpEmail !== emailLow) {
+    clearTimeout(_autoOtpTimer);
+    _autoOtpTimer = setTimeout(() => {
+      if (IS_CURATOR_ROUTE && gateEmail && gateEmail.value.trim().toLowerCase() === emailLow && !isOtpVerified) {
+        triggerLandingCuratorOtpLogin();
+      }
+    }, 850);
+  }
 } else {
-enterPortalBtn.classList.add('is-disabled');
-enterPortalBtn.setAttribute('aria-disabled', 'true');
-clearTimeout(_autoOtpTimer);
-const otpOverlay = document.getElementById('landingOtpOverlay');
-if (otpOverlay) {
-otpOverlay.classList.remove('visible');
-otpOverlay.setAttribute('aria-hidden', 'true');
-}
+  enterPortalBtn.classList.add('is-disabled');
+  enterPortalBtn.setAttribute('aria-disabled', 'true');
+  clearTimeout(_autoOtpTimer);
+  const otpOverlay = document.getElementById('landingOtpOverlay');
+  if (otpOverlay) {
+    otpOverlay.classList.remove('visible');
+    otpOverlay.setAttribute('aria-hidden', 'true');
+  }
 }
 }
 
@@ -8717,25 +8823,25 @@ populateRetainedProfile(appRow.form_snapshot);
 }
 } catch (e) {}
 await checkAndEnableCuratorRole(verifiedEmail);
-if (landingGate && !landingGate.classList.contains('hidden')) {
+if (IS_CURATOR_ROUTE && landingGate && !landingGate.classList.contains('hidden')) {
 if (verifiedEmail === 'curator@rivaniart.com' || (assignedCuratorProfile && assignedCuratorProfile.email === verifiedEmail)) {
 loginCurator(verifiedEmail, phoneVal, true);
 return;
 }
-document.getElementById('email').value = verifiedEmail;
-if (phoneVal) document.getElementById('phone').value = phoneVal;
-landingGate.classList.add('hidden');
-const otpOv = document.getElementById('landingOtpOverlay');
-if (otpOv) {
-otpOv.classList.remove('visible');
-otpOv.setAttribute('aria-hidden', 'true');
-}
-goToStep(1);
-showToast('Email verified! Welcome back to Rivani Artist Connect.');
 }
 }
 });
 }
+if (gateFullName) {
+  gateFullName.addEventListener('input', validateGateInputs);
+  gateFullName.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      enterPortalBtn.click();
+    }
+  });
+}
+if (gateEmail) {
 gateEmail.addEventListener('input', () => {
 const currentLow = gateEmail.value.trim().toLowerCase();
 if (verifiedOtpEmail && currentLow !== verifiedOtpEmail) {
@@ -8751,18 +8857,21 @@ if (otpOv) otpOv.dataset.dismissed = 'false';
 validateGateInputs();
 });
 gateEmail.addEventListener('blur', () => {
+if (!IS_CURATOR_ROUTE) return;
 const email = gateEmail.value.trim();
 if (email) {
 const err = getGateValidationError(email, '', false);
 if (err) showToast(err);
 }
 });
+}
 if (gatePhone) {
   gatePhone.addEventListener('input', validateGateInputs);
   gatePhone.addEventListener('blur', () => {
+    if (!IS_CURATOR_ROUTE) return;
     const phone = gatePhone.value.trim();
     if (phone) {
-      const err = getGateValidationError('artist@domain.com', phone, true);
+      const err = getGateValidationError('curator@rivaniart.com', phone, true);
       if (err) showToast(err);
     }
   });
@@ -8787,74 +8896,71 @@ return count;
 }
 let currentArtistLoginCount = 1;
 enterPortalBtn.addEventListener('click', async () => {
-const emailVal = gateEmail.value.trim();
-const phoneVal = gatePhone ? gatePhone.value.trim() : '';
-const gateErr = getGateValidationError(emailVal, '', false);
-if (gateErr) {
-showToast(gateErr);
-gateEmail.focus();
-return;
-}
-const emailLower = emailVal.toLowerCase();
-const isKnownCuratorAccount = (emailLower === 'curator@rivaniart.com') || (assignedCuratorProfile && assignedCuratorProfile.email === emailLower);
-if (isKnownCuratorAccount) {
-  if (!isOtpVerified || verifiedOtpEmail !== emailLower) {
+if (IS_CURATOR_ROUTE) {
+  const emailVal = gateEmail ? gateEmail.value.trim() : '';
+  const phoneVal = gatePhone ? gatePhone.value.trim() : '';
+  const gateErr = getGateValidationError(emailVal, '', false);
+  if (gateErr) {
+    showToast(gateErr);
+    if (gateEmail) gateEmail.focus();
+    return;
+  }
+  const emailLower = emailVal.toLowerCase();
+  if (!isOtpVerified || verifiedOtpEmail !== emailLower || !assignedCuratorProfile || assignedCuratorProfile.email !== emailLower) {
     triggerLandingCuratorOtpLogin();
     return;
   }
   loginCurator(emailVal, phoneVal, true);
   return;
 }
+
+const nameVal = gateFullName ? gateFullName.value.trim() : '';
+const nameErr = getArtistGateNameError(nameVal);
+if (nameErr) {
+  showToast(nameErr);
+  if (gateFullName) gateFullName.focus();
+  return;
+}
+
 portalSessionStartTime = Date.now();
 portalLoginTimeFormatted = new Date().toLocaleString();
-currentArtistLoginCount = getArtistLoginCount(emailVal);
+const step1NameEl = document.getElementById('fullName');
+if (step1NameEl) step1NameEl.value = nameVal;
 const step1EmailEl = document.getElementById('email');
 if (step1EmailEl) {
-  step1EmailEl.value = emailVal;
   step1EmailEl.readOnly = false;
-  step1EmailEl.title = 'You can update your contact email here or on the final submission step';
+  step1EmailEl.title = 'Enter your email address here or confirm it on the final submission step';
 }
-const step1PhoneEl = document.getElementById('phone');
-if (step1PhoneEl && phoneVal && !step1PhoneEl.value) {
-  step1PhoneEl.value = phoneVal;
-}
+const emailVal = (step1EmailEl && step1EmailEl.value) ? step1EmailEl.value.trim() : '';
+const emailLower = emailVal.toLowerCase();
+currentArtistLoginCount = getArtistLoginCount(emailVal || nameVal);
+
 landingGate.classList.add('hidden');
 const otpOv = document.getElementById('landingOtpOverlay');
 if (otpOv) {
-otpOv.classList.remove('visible');
-otpOv.setAttribute('aria-hidden', 'true');
+  otpOv.classList.remove('visible');
+  otpOv.setAttribute('aria-hidden', 'true');
 }
 
-let restoredCrossDevice = false;
-if (supabaseClient && isOtpVerified && verifiedOtpEmail === emailLower) {
-try {
-const { data: appRow } = await supabaseClient.from('artist_applications').select('*').eq('email', emailLower).maybeSingle();
-if (appRow && appRow.form_snapshot && typeof applyFormSnapshot === 'function') {
-applyFormSnapshot(appRow.form_snapshot);
-restoredCrossDevice = true;
-}
-} catch (e) {}
-}
-
-const savedProfileJSON = localStorage.getItem('rivani_artist_profile_' + emailLower);
+const savedProfileJSON = emailLower ? localStorage.getItem('rivani_artist_profile_' + emailLower) : null;
 if (savedProfileJSON) {
-try {
-const profile = JSON.parse(savedProfileJSON);
-populateRetainedProfile(profile);
-if (step1EmailEl && !step1EmailEl.value) step1EmailEl.value = emailVal;
-showToast('Welcome back, ' + (profile.fullName || 'Artist') + '! Your saved details are ready.');
-} catch (e) {
-console.warn('Profile parse error:', e);
-}
-} else if (restoredCrossDevice) {
-showToast('Welcome back! Restored your saved progress across devices.');
+  try {
+    const profile = JSON.parse(savedProfileJSON);
+    populateRetainedProfile(profile);
+    if (step1NameEl && nameVal) step1NameEl.value = nameVal;
+    showToast('Welcome back, ' + nameVal + '! Your saved details are ready.');
+  } catch (e) {
+    showToast('Welcome to Rivani Artist Connect, ' + nameVal + '!');
+  }
 } else {
-showToast('Welcome to Rivani Artist Connect!');
+  showToast('Welcome to Rivani Artist Connect, ' + nameVal + '!');
 }
 goToStep(1);
 saveDraft();
 ensureDraftDriveFolder();
-recordArtistLead(emailVal, phoneVal, { status: 'PORTAL_ENTERED' });
+if (emailVal) {
+  recordArtistLead(emailVal, document.getElementById('phone')?.value?.trim() || '', { status: 'PORTAL_ENTERED' });
+}
 logArtistActivityToSupabase('portal_login', 'Artist entered portal (login #' + currentArtistLoginCount + ')');
 });
 function populateRetainedProfile(profile) {
@@ -10572,8 +10678,9 @@ if (saved) {
 try {
 const data = JSON.parse(saved);
 applyFormSnapshot(data);
-if (data.email && gateEmail && !gateEmail.value) gateEmail.value = data.email;
-if (data.phone && gatePhone && !gatePhone.value) gatePhone.value = data.phone;
+if (!IS_CURATOR_ROUTE && data.fullName && gateFullName && !gateFullName.value) gateFullName.value = data.fullName;
+if (IS_CURATOR_ROUTE && data.email && gateEmail && !gateEmail.value) gateEmail.value = data.email;
+if (IS_CURATOR_ROUTE && data.phone && gatePhone && !gatePhone.value) gatePhone.value = data.phone;
 if (typeof validateGateInputs === 'function') validateGateInputs();
 } catch (e) {
 console.warn('Auto-restore draft warning:', e);
@@ -10608,6 +10715,15 @@ const _fullNameElForSync = document.getElementById('fullName');
 if (_fullNameElForSync) {
   _fullNameElForSync.addEventListener('blur', () => {
     if (typeof scheduleDriveDraftProfileSync === 'function') scheduleDriveDraftProfileSync(true);
+  });
+}
+const _step1EmailElForLead = document.getElementById('email');
+if (_step1EmailElForLead) {
+  _step1EmailElForLead.addEventListener('blur', () => {
+    const emailVal = _step1EmailElForLead.value.trim();
+    if (emailVal && !getGateValidationError(emailVal, '', false)) {
+      recordArtistLead(emailVal, document.getElementById('phone')?.value?.trim() || '', { status: 'STEP1_EMAIL_ENTERED' });
+    }
   });
 }
 ['fullName', 'email', 'phone', 'locationPracticeBirth', 'birthDate', 'education', 'practiceYears', 'artGenre', 'galleryRep', 'exhibitions', 'awards', 'socialLinks'].forEach(id => {
@@ -13364,8 +13480,16 @@ if (dashboard) dashboard.style.display = 'none';
 const footer = document.querySelector('.footer');
 if (footer) footer.style.display = 'block';
 landingGate.classList.remove('hidden');
+if (gateFullName) gateFullName.value = '';
 if (gateEmail) gateEmail.value = '';
 if (gatePhone) gatePhone.value = '';
+const otpOvOut = document.getElementById('landingOtpOverlay');
+if (otpOvOut) {
+  otpOvOut.dataset.dismissed = 'false';
+  otpOvOut.classList.remove('visible');
+  otpOvOut.setAttribute('aria-hidden', 'true');
+}
+applyCuratorRouteMode();
 validateGateInputs();
 showToast('Exited Curator Portal.');
 }
@@ -15055,9 +15179,13 @@ function renderCuratorHeatmap() {
   }
 }
 window.addEventListener('DOMContentLoaded', () => {
-  setTimeout(() => {
-    tryRestoreStickyMainCuratorSession();
-  }, 150);
+  applyCuratorRouteMode();
+  validateGateInputs();
+  if (IS_CURATOR_ROUTE) {
+    setTimeout(() => {
+      tryRestoreStickyMainCuratorSession();
+    }, 150);
+  }
 });
 </script>
 <div id="google_translate_element" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;"></div>
