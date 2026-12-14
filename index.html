@@ -689,8 +689,8 @@
     .brutalist-left-top {
       padding: 2.25rem 2rem 1.5rem;
       display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 2rem;
+      grid-template-columns: 1.06fr 0.94fr;
+      gap: 2.25rem;
       align-items: start;
     }
 
@@ -1040,16 +1040,29 @@
         linear-gradient(135deg, rgba(17, 17, 17, 0.08) 0%, transparent 40%);
     }
 
-    /* Fanned Exhibition Poster Deck (Empty Middle Space of Brutalist Left Pane) */
+    /* Fanned Exhibition Poster Deck (Top-Left Editorial Column under Subtitle) */
     .landing-poster-deck-wrap {
-      padding: 1.65rem 2rem 2.25rem;
+      padding: 1.2rem 0 0 0;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      margin: auto 0;
+      align-items: flex-start;
+      justify-content: flex-start;
+      margin: 0;
+      width: 100%;
       user-select: none;
       -webkit-user-select: none;
+    }
+
+    .landing-pillars-section {
+      padding: 1.35rem 2rem 2rem;
+      margin: auto 0;
+      width: 100%;
+      max-width: 680px;
+    }
+
+    .landing-pillars-section .landing-pillars-rotator {
+      margin-top: 0;
+      min-height: 9.25rem;
     }
 
     .poster-deck-section-title {
@@ -1061,7 +1074,7 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--text-primary);
-      margin: 0 0 1.05rem 0;
+      margin: 0 0 0.85rem 0;
       text-align: left;
     }
 
@@ -1069,7 +1082,7 @@
       position: relative;
       width: 100%;
       max-width: 470px;
-      min-height: 240px;
+      min-height: 215px;
       touch-action: pan-y;
     }
 
@@ -1105,7 +1118,7 @@
     .poster-deck-card {
       position: relative;
       z-index: 4;
-      min-height: 240px;
+      min-height: 215px;
       border-radius: 14px;
       border: 1px solid rgba(255, 255, 255, 0.42);
       padding: 1.55rem 1.75rem 1.45rem;
@@ -4229,12 +4242,15 @@
       }
       .brutalist-left-top,
       .brutalist-left-bottom,
-      .landing-poster-deck-wrap {
+      .landing-pillars-section {
         padding: 1.25rem 1rem;
+      }
+      .landing-poster-deck-wrap {
+        padding: 1rem 0 0 0;
       }
       .poster-deck-card,
       .poster-deck-stage {
-        min-height: 225px;
+        min-height: 205px;
       }
       .toast {
         right: 1rem;
@@ -5860,24 +5876,60 @@
         <div class="brutalist-left-top">
           <div>
             <p class="landing-subtitle">ARTIST ENROLLMENT PORTAL, CONTINUOUS CURATION</p>
-            <div class="landing-pillars-rotator" id="landingPillarsRotator" aria-live="polite">
-              <div class="landing-pillar-veil" id="landingPillarVeil"></div>
-              <div class="landing-pillar-ghost" id="landingPillarGhost" aria-hidden="true"></div>
-              <div class="landing-pillar-slide" id="landingPillarSlide">
-                <div class="landing-pillar-counter">PILLAR 01 / 03</div>
-                <h3 class="landing-pillar-title">01 / We take the risk. You create the art.</h3>
-                <p class="landing-pillar-body">
-                  Creating art comes with enough uncertainties. Selling it should not be another one. Through our selected return and exchange programmes, Rivani assumes the commercial responsibility, not the artist. You create. We build the market for your work.
-                </p>
+
+            <!-- FANNED EXHIBITION POSTER DECK (UNNUMBERED COVER + 01–10 INNER CIRCLE BENEFITS) -->
+            <div id="landingPosterDeckWrap" class="landing-poster-deck-wrap">
+              <div class="poster-deck-section-title">Rivani Artist&rsquo;s Inner Circle</div>
+              <div class="poster-deck-stage" id="posterDeckStage" aria-label="Rivani Artist's Inner Circle — 10 Benefits">
+                <div class="poster-deck-back poster-deck-back-3 poster-surface-layer" id="posterDeckBack3" data-poster-theme="3" aria-hidden="true"></div>
+                <div class="poster-deck-back poster-deck-back-2 poster-surface-layer" id="posterDeckBack2" data-poster-theme="2" aria-hidden="true"></div>
+                <div class="poster-deck-back poster-deck-back-1 poster-surface-layer" id="posterDeckBack1" data-poster-theme="1" aria-hidden="true"></div>
+
+                <div class="poster-deck-card" id="posterDeckCard" data-poster-theme="0" role="region" aria-live="polite" tabindex="0">
+                  <span class="poster-surface-layer landing-btn-layer is-active" id="posterDeckBgLayer" data-poster-theme="0" aria-hidden="true"></span>
+                  <span class="landing-btn-glass-tint" aria-hidden="true"></span>
+                  <span class="landing-btn-glass-sweep" id="posterDeckSweep" aria-hidden="true"></span>
+
+                  <div class="poster-deck-inner" id="posterDeckInner">
+                    <div class="poster-deck-toprow">
+                      <span class="poster-deck-kicker" id="posterDeckKicker">WHAT YOU COULD GET &middot; FOR SELECTED ARTISTS</span>
+                      <span class="poster-deck-num" id="posterDeckNum" style="display: none;"></span>
+                    </div>
+
+                    <div>
+                      <h3 class="poster-deck-title" id="posterDeckTitle">10 Benefits That Rivani Selected Artists Get</h3>
+                      <p class="poster-deck-body" id="posterDeckBody">Anyone can apply for free to have their art reviewed and sold by Rivani. Selected artists unlock full gallery support at zero cost.</p>
+                    </div>
+
+                    <div class="poster-deck-foot">
+                      <span class="poster-deck-swipe-cue" id="posterDeckFootCue">Swipe or tap to know more &rarr;</span>
+                      <span id="posterDeckCounterTag">COVER &middot; SWIPE</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-            </div>
-            <div class="landing-pillar-actions">
-              <div class="landing-pillar-bars" role="tablist" aria-label="Pillar navigation">
-                <button type="button" class="landing-pillar-bar active" data-pillar-idx="0" aria-label="Pillar 1" aria-selected="true"></button>
-                <button type="button" class="landing-pillar-bar" data-pillar-idx="1" aria-label="Pillar 2" aria-selected="false"></button>
-                <button type="button" class="landing-pillar-bar" data-pillar-idx="2" aria-label="Pillar 3" aria-selected="false"></button>
+
+              <div class="poster-deck-controls">
+                <div class="poster-deck-pills" id="posterDeckPills" role="tablist" aria-label="Poster benefit selector">
+                  <button type="button" class="poster-deck-pill active" data-deck-idx="0">Cover</button>
+                  <button type="button" class="poster-deck-pill" data-deck-idx="1">01</button>
+                  <button type="button" class="poster-deck-pill" data-deck-idx="2">02</button>
+                  <button type="button" class="poster-deck-pill" data-deck-idx="3">03</button>
+                  <button type="button" class="poster-deck-pill" data-deck-idx="4">04</button>
+                  <button type="button" class="poster-deck-pill" data-deck-idx="5">05</button>
+                  <button type="button" class="poster-deck-pill" data-deck-idx="6">06</button>
+                  <button type="button" class="poster-deck-pill" data-deck-idx="7">07</button>
+                  <button type="button" class="poster-deck-pill" data-deck-idx="8">08</button>
+                  <button type="button" class="poster-deck-pill" data-deck-idx="9">09</button>
+                  <button type="button" class="poster-deck-pill" data-deck-idx="10">10</button>
+                </div>
+                <div class="poster-deck-arrows">
+                  <button type="button" class="poster-deck-arrow-btn" id="posterDeckPrevBtn" aria-label="Previous poster">&larr;</button>
+                  <button type="button" class="poster-deck-arrow-btn" id="posterDeckNextBtn" aria-label="Next poster">&rarr;</button>
+                </div>
               </div>
-              <button type="button" class="landing-pillar-btn landing-pillar-btn-know" onclick="openModal('aboutModal')">KNOW MORE</button>
+
+              <p class="poster-deck-section-footer">Anyone can apply for free to have their art reviewed and sold by Rivani. Artists selected for our Inner Circle also receive full gallery support, free of cost.</p>
             </div>
           </div>
 
@@ -5928,59 +5980,27 @@
           </div>
         </div>
 
-        <!-- FANNED EXHIBITION POSTER DECK (UNNUMBERED COVER + 01–10 INNER CIRCLE BENEFITS) -->
-        <div id="landingPosterDeckWrap" class="landing-poster-deck-wrap">
-          <div class="poster-deck-section-title">Rivani Artist&rsquo;s Inner Circle</div>
-          <div class="poster-deck-stage" id="posterDeckStage" aria-label="Rivani Artist's Inner Circle — 10 Benefits">
-            <div class="poster-deck-back poster-deck-back-3 poster-surface-layer" id="posterDeckBack3" data-poster-theme="3" aria-hidden="true"></div>
-            <div class="poster-deck-back poster-deck-back-2 poster-surface-layer" id="posterDeckBack2" data-poster-theme="2" aria-hidden="true"></div>
-            <div class="poster-deck-back poster-deck-back-1 poster-surface-layer" id="posterDeckBack1" data-poster-theme="1" aria-hidden="true"></div>
-
-            <div class="poster-deck-card" id="posterDeckCard" data-poster-theme="0" role="region" aria-live="polite" tabindex="0">
-              <span class="poster-surface-layer landing-btn-layer is-active" id="posterDeckBgLayer" data-poster-theme="0" aria-hidden="true"></span>
-              <span class="landing-btn-glass-tint" aria-hidden="true"></span>
-              <span class="landing-btn-glass-sweep" id="posterDeckSweep" aria-hidden="true"></span>
-
-              <div class="poster-deck-inner" id="posterDeckInner">
-                <div class="poster-deck-toprow">
-                  <span class="poster-deck-kicker" id="posterDeckKicker">WHAT YOU COULD GET &middot; FOR SELECTED ARTISTS</span>
-                  <span class="poster-deck-num" id="posterDeckNum" style="display: none;"></span>
-                </div>
-
-                <div>
-                  <h3 class="poster-deck-title" id="posterDeckTitle">10 Benefits That Rivani Selected Artists Get</h3>
-                  <p class="poster-deck-body" id="posterDeckBody">Anyone can apply for free to have their art reviewed and sold by Rivani. Selected artists unlock full gallery support at zero cost.</p>
-                </div>
-
-                <div class="poster-deck-foot">
-                  <span class="poster-deck-swipe-cue" id="posterDeckFootCue">Swipe or tap to know more &rarr;</span>
-                  <span id="posterDeckCounterTag">COVER &middot; SWIPE</span>
-                </div>
-              </div>
+        <!-- PILLARS SECTION (POSITIONED IN MIDDLE SPACE BELOW FORM & POSTER DECK) -->
+        <div id="landingPillarsSection" class="landing-pillars-section">
+          <div class="landing-pillars-rotator" id="landingPillarsRotator" aria-live="polite">
+            <div class="landing-pillar-veil" id="landingPillarVeil"></div>
+            <div class="landing-pillar-ghost" id="landingPillarGhost" aria-hidden="true"></div>
+            <div class="landing-pillar-slide" id="landingPillarSlide">
+              <div class="landing-pillar-counter">PILLAR 01 / 03</div>
+              <h3 class="landing-pillar-title">01 / We take the risk. You create the art.</h3>
+              <p class="landing-pillar-body">
+                Creating art comes with enough uncertainties. Selling it should not be another one. Through our selected return and exchange programmes, Rivani assumes the commercial responsibility, not the artist. You create. We build the market for your work.
+              </p>
             </div>
           </div>
-
-          <div class="poster-deck-controls">
-            <div class="poster-deck-pills" id="posterDeckPills" role="tablist" aria-label="Poster benefit selector">
-              <button type="button" class="poster-deck-pill active" data-deck-idx="0">Cover</button>
-              <button type="button" class="poster-deck-pill" data-deck-idx="1">01</button>
-              <button type="button" class="poster-deck-pill" data-deck-idx="2">02</button>
-              <button type="button" class="poster-deck-pill" data-deck-idx="3">03</button>
-              <button type="button" class="poster-deck-pill" data-deck-idx="4">04</button>
-              <button type="button" class="poster-deck-pill" data-deck-idx="5">05</button>
-              <button type="button" class="poster-deck-pill" data-deck-idx="6">06</button>
-              <button type="button" class="poster-deck-pill" data-deck-idx="7">07</button>
-              <button type="button" class="poster-deck-pill" data-deck-idx="8">08</button>
-              <button type="button" class="poster-deck-pill" data-deck-idx="9">09</button>
-              <button type="button" class="poster-deck-pill" data-deck-idx="10">10</button>
+          <div class="landing-pillar-actions">
+            <div class="landing-pillar-bars" role="tablist" aria-label="Pillar navigation">
+              <button type="button" class="landing-pillar-bar active" data-pillar-idx="0" aria-label="Pillar 1" aria-selected="true"></button>
+              <button type="button" class="landing-pillar-bar" data-pillar-idx="1" aria-label="Pillar 2" aria-selected="false"></button>
+              <button type="button" class="landing-pillar-bar" data-pillar-idx="2" aria-label="Pillar 3" aria-selected="false"></button>
             </div>
-            <div class="poster-deck-arrows">
-              <button type="button" class="poster-deck-arrow-btn" id="posterDeckPrevBtn" aria-label="Previous poster">&larr;</button>
-              <button type="button" class="poster-deck-arrow-btn" id="posterDeckNextBtn" aria-label="Next poster">&rarr;</button>
-            </div>
+            <button type="button" class="landing-pillar-btn landing-pillar-btn-know" onclick="openModal('aboutModal')">KNOW MORE</button>
           </div>
-
-          <p class="poster-deck-section-footer">Anyone can apply for free to have their art reviewed and sold by Rivani. Artists selected for our Inner Circle also receive full gallery support, free of cost.</p>
         </div>
 
         <div class="brutalist-left-bottom">
