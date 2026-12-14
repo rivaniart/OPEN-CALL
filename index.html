@@ -10256,9 +10256,12 @@ function openPostStep1OtpReminder(forFinalSubmit) {
     if (skipBtn) skipBtn.style.display = 'block';
   }
 
-  if (emailVal && supabaseClient && _lastAutoOtpEmail !== emailVal) {
+  if (emailVal && _lastAutoOtpEmail !== emailVal) {
     sendLandingOtp(emailVal, phoneVal, false);
-    if (statusEl) statusEl.textContent = 'OTP sent to ' + emailVal;
+    if (statusEl) {
+      statusEl.style.color = 'var(--text-secondary)';
+      statusEl.textContent = 'OTP sent to ' + emailVal;
+    }
   }
   openModal('postStep1OtpModal');
 }
@@ -10286,7 +10289,10 @@ if (step1SendOtpBtn) {
     const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
     const statusEl = document.getElementById('step1OtpStatus');
     if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-      if (statusEl) statusEl.textContent = 'Please enter a valid email address.';
+      if (statusEl) {
+        statusEl.style.color = 'var(--accent-red)';
+        statusEl.textContent = 'Please enter a valid email address.';
+      }
       if (step1OtpEmailInput) step1OtpEmailInput.focus();
       return;
     }
@@ -10296,7 +10302,10 @@ if (step1SendOtpBtn) {
       if (otpInput) otpInput.value = '';
     }
     sendLandingOtp(emailVal, phoneVal, true);
-    if (statusEl) statusEl.textContent = 'OTP sent to ' + emailVal;
+    if (statusEl) {
+      statusEl.style.color = 'var(--text-secondary)';
+      statusEl.textContent = 'OTP sent to ' + emailVal;
+    }
   });
 }
 
@@ -10308,16 +10317,21 @@ if (step1VerifyOtpBtn) {
     const token = (document.getElementById('step1OtpInput')?.value || '').trim();
     const statusEl = document.getElementById('step1OtpStatus');
     if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
-      if (statusEl) statusEl.textContent = 'Please enter a valid email address.';
+      if (statusEl) {
+        statusEl.style.color = 'var(--accent-red)';
+        statusEl.textContent = 'Please enter a valid email address.';
+      }
       if (step1OtpEmailInput) step1OtpEmailInput.focus();
       return;
     }
     syncOtpModalEmailToForm(emailVal);
     if (!token || token.length < 4) {
-      if (statusEl) statusEl.textContent = 'Please enter the OTP code from your email.';
+      if (statusEl) {
+        statusEl.style.color = 'var(--accent-red)';
+        statusEl.textContent = 'Please enter the OTP code from your email.';
+      }
       return;
     }
-    if (!supabaseClient) return;
     step1VerifyOtpBtn.disabled = true;
     try {
       await verifySupabaseOtpWithFallback(emailVal, token);
@@ -10335,7 +10349,10 @@ if (typeof window._trackAnalyticsOtp === 'function') window._trackAnalyticsOtp('
         goToStep(2);
       }
     } catch (err) {
-      if (statusEl) statusEl.textContent = 'Wrong or expired OTP. Please try again.';
+      if (statusEl) {
+        statusEl.style.color = 'var(--accent-red)';
+        statusEl.textContent = 'Wrong or expired OTP. Please try again.';
+      }
       showToast('Wrong or expired OTP. Please check your email and try again.');
     } finally {
       step1VerifyOtpBtn.disabled = false;
