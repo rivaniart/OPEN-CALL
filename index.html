@@ -1244,9 +1244,7 @@
       border: 1px solid rgba(255, 255, 255, 0.32);
       overflow: hidden;
       pointer-events: none;
-      backdrop-filter: blur(10px) saturate(125%);
-      -webkit-backdrop-filter: blur(10px) saturate(125%);
-      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.11);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.11);
       transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
 
@@ -1311,8 +1309,6 @@
         linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(255, 255, 255, 0.12) 48%, rgba(255, 255, 255, 0.06) 100%),
         radial-gradient(rgba(255, 255, 255, 0.2) 0.7px, transparent 0.7px);
       background-size: 100% 100%, 14px 14px;
-      backdrop-filter: blur(4px);
-      -webkit-backdrop-filter: blur(4px);
     }
 
     .poster-deck-card:active {
@@ -1596,6 +1592,32 @@
       text-underline-offset: 2px;
       cursor: pointer;
       font-size: inherit;
+    }
+
+    .landing-bottom-credit-bar {
+      width: 100%;
+      flex-shrink: 0;
+      padding: 0.45rem 1.5rem 0.65rem;
+      border-top: 1px solid var(--border-subtle);
+      background: var(--bg-main);
+      text-align: center;
+      font-family: var(--font-heading);
+      font-size: 0.48rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: lowercase;
+      color: var(--text-muted);
+      opacity: 0.65;
+    }
+
+    .landing-bottom-credit-bar a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .landing-bottom-credit-bar a:hover {
+      opacity: 1;
+      text-decoration: underline;
     }
 
     /* Optional Email OTP Overlay Over Moving Artwork Wall (Top-Left Aligned with Login Card) */
@@ -6110,9 +6132,6 @@
           <div class="landing-footer-note">
             <div>01 / ROLLING SUBMISSIONS</div>
             <div style="color: var(--text-muted);">MUMBAI / GLOBAL &bull; <a href="https://www.instagram.com/rivaniart.co/" target="_blank" rel="noopener noreferrer" style="color: var(--text-primary); text-decoration: none; font-weight: 700;">IG @rivaniart.co</a></div>
-            <div style="margin-top: 0.35rem; font-size: 0.6rem; font-weight: 500; letter-spacing: 0.04em; text-transform: lowercase; color: var(--text-muted); opacity: 0.72;">
-              <a href="http://ash.studios" target="_blank" rel="noopener noreferrer" style="color: inherit; text-decoration: none;">created by ashstudios</a>
-            </div>
           </div>
         </div>
       </div>
@@ -6150,6 +6169,10 @@
         </div>
 
       </div>
+    </div>
+
+    <div class="landing-bottom-credit-bar">
+      <a href="https://ashstudios.space/" target="_blank" rel="noopener noreferrer">created by ashstudios</a>
     </div>
 
     <button type="button" id="mobileFloatingApplyBtn" class="mobile-floating-apply-btn is-hidden" onclick="document.getElementById('landingGateCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => document.getElementById('gateFullName')?.focus(), 260);">
@@ -7304,7 +7327,7 @@
         </div>
         <div class="copyright-text" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.45rem; width: 100%; font-size: 0.62rem; padding-top: 0.1rem; border-top: none; margin-top: 0;">
           <span>&copy; <span class="dynamic-year">2026</span> Rivani Artist Open Call &amp; Grant. Based in Mumbai, India. All rights reserved.</span>
-          <a href="http://ash.studios" target="_blank" rel="noopener noreferrer" style="font-size: 0.6rem; color: var(--text-muted); opacity: 0.72; letter-spacing: 0.03em; text-decoration: none;">created by ashstudios</a>
+          <a href="https://ashstudios.space/" target="_blank" rel="noopener noreferrer" style="font-size: 0.48rem; color: var(--text-muted); opacity: 0.65; letter-spacing: 0.04em; text-decoration: none;">created by ashstudios</a>
         </div>
       </div>
     </footer>
@@ -8777,9 +8800,11 @@ const col = document.createElement('div');
 col.className = 'art-wall-col';
 for (let loop = 0; loop < 3; loop++) {
 shuffled.forEach((file, idx) => {
-if ((idx + i) % numCols === 0 || loop > 0) {
+if ((idx + i) % numCols === 0) {
 const img = document.createElement('img');
 const encodedName = encodeURIComponent(file);
+img.decoding = 'async';
+if (loop > 0) img.loading = 'lazy';
 img.src = `Historical Art works compressed/${encodedName}`;
 img.alt = "Historical Artwork";
 col.appendChild(img);
@@ -8809,6 +8834,7 @@ if (chosen) chosen.classList.add('art-wall-colored');
 initLandingArtWall();
 if (_artWallColorTimer) clearInterval(_artWallColorTimer);
 _artWallColorTimer = setInterval(() => {
+if (document.hidden) return;
 const gate = document.getElementById('landingGate');
 if (gate && gate.classList.contains('hidden')) return;
 highlightOneArtWallImage();
@@ -8955,6 +8981,7 @@ highlightOneArtWallImage();
   });
 
   setInterval(() => {
+    if (document.hidden) return;
     if (landingGate && landingGate.classList.contains('hidden')) return;
 
     if (ghostEl) {
@@ -9998,6 +10025,10 @@ if (this.y < 0 || this.y > canvas.height) this.vy *= -1;
 }
 for (let i = 0; i < 50; i++) particles.push(new Particle());
 function animateParticles() {
+if (document.hidden || (typeof landingGate !== 'undefined' && landingGate && !landingGate.classList.contains('hidden'))) {
+  setTimeout(() => requestAnimationFrame(animateParticles), 500);
+  return;
+}
 ctx.clearRect(0, 0, canvas.width, canvas.height);
 const isLight = document.documentElement.classList.contains('light-mode');
 const particleColor = isLight ? 'rgba(0, 0, 0, 0.25)' : 'rgba(255, 255, 255, 0.25)';
@@ -10025,13 +10056,17 @@ ctx.stroke();
 requestAnimationFrame(animateParticles);
 }
 animateParticles();
+let _cardGlowTicking = false;
 document.addEventListener('mousemove', (e) => {
-document.querySelectorAll('.form-card, .grant-breakdown-card').forEach(card => {
-const rect = card.getBoundingClientRect();
-const x = e.clientX - rect.left;
-const y = e.clientY - rect.top;
-card.style.setProperty('--mouse-x', `${x}px`);
-card.style.setProperty('--mouse-y', `${y}px`);
+if (_cardGlowTicking || document.hidden || (typeof landingGate !== 'undefined' && landingGate && !landingGate.classList.contains('hidden'))) return;
+_cardGlowTicking = true;
+requestAnimationFrame(() => {
+  _cardGlowTicking = false;
+  document.querySelectorAll('.form-card, .grant-breakdown-card').forEach(card => {
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  });
 });
 });
 function goToStep(step, isPopState) {
@@ -10559,7 +10594,10 @@ function initGridGlowLayer() {
     }, 2200);
   }
 
-  setInterval(spawnGlowTile, 1500);
+  setInterval(() => {
+    if (document.hidden || (typeof landingGate !== 'undefined' && landingGate && !landingGate.classList.contains('hidden'))) return;
+    spawnGlowTile();
+  }, 1500);
 }
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -16067,6 +16105,7 @@ function startLandingPosterButtonCycle() {
     }
   }
   _landingPosterCycleTimer = setInterval(() => {
+    if (document.hidden) return;
     idx = (idx + 1) % 9;
     window._rivaniPosterThemeIdx = idx;
     document.documentElement.setAttribute('data-poster-theme', String(idx));
@@ -16187,7 +16226,7 @@ function initLandingPosterDeck() {
   function startDeckTimer() {
     clearInterval(deckTimer);
     deckTimer = setInterval(() => {
-      if (IS_CURATOR_ROUTE) return;
+      if (document.hidden || IS_CURATOR_ROUTE) return;
       if (landingGate && landingGate.classList.contains('hidden')) return;
       stepDeck(1);
     }, 6500);
@@ -16311,6 +16350,6 @@ window.addEventListener('DOMContentLoaded', () => {
 });
 </script>
 <div id="google_translate_element" aria-hidden="true" style="position:fixed;left:-9999px;top:-9999px;opacity:0;pointer-events:none;"></div>
-<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
 </body>
 </html>
