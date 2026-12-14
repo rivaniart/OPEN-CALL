@@ -11632,7 +11632,7 @@ if (contactErr) {
 }
 if (!validateStep1() || !validateStep2()) return;
 if (!isOtpVerified && !_skipFinalOtpOnce) {
-  openPostStep1OtpModal(true);
+  openPostStep1OtpReminder(true);
   return;
 }
 _skipFinalOtpOnce = false;
