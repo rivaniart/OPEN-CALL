@@ -16089,6 +16089,9 @@ function initLandingPosterDeck() {
   const titleEl = document.getElementById('posterDeckTitle');
   const bodyEl = document.getElementById('posterDeckBody');
   const cueEl = document.getElementById('posterDeckFootCue');
+  const back1 = document.getElementById('posterDeckBack1');
+  const back2 = document.getElementById('posterDeckBack2');
+  const back3 = document.getElementById('posterDeckBack3');
   const prevBtn = document.getElementById('posterDeckPrevBtn');
   const nextBtn = document.getElementById('posterDeckNextBtn');
   if (!stage || !cardEl || !titleEl || !bodyEl) return;
@@ -16171,6 +16174,7 @@ function initLandingPosterDeck() {
     cardEl.style.transform = 'scale(1)';
 
     const fallDir = delta >= 0 ? -1 : 1;
+    void flyCard.offsetWidth;
     requestAnimationFrame(() => {
       flyCard.style.transform = `translateX(${fallDir * 112}%) translateY(22px) rotate(${fallDir * 12}deg)`;
       flyCard.style.opacity = '0';
