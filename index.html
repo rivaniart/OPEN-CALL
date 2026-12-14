@@ -8110,13 +8110,13 @@
           <input type="email" id="step1OtpEmailInput" autocomplete="email" placeholder="artist@example.com" style="width: 100%; padding: 0.62rem 0.85rem; font-size: 0.84rem; border-radius: 10px; border: 1px solid var(--border-color, rgba(128,128,128,0.28)); background: var(--bg-input, rgba(128,128,128,0.06)); color: var(--text-primary);">
         </div>
         <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
-          <input type="text" id="step1OtpInput" class="landing-otp-input" inputmode="numeric" maxlength="10" autocomplete="one-time-code" placeholder="ENTER OTP">
-          <button type="button" id="step1SendOtpBtn" class="btn-secondary" style="padding: 0.55rem 0.9rem; font-size: 0.72rem; white-space: nowrap;">SEND / RESEND</button>
+          <input type="text" id="step1OtpInput" class="landing-otp-input" inputmode="numeric" maxlength="10" autocomplete="one-time-code" placeholder="ENTER OTP" style="border-radius: 10px;">
+          <button type="button" id="step1SendOtpBtn" class="btn-secondary" style="padding: 0.55rem 0.9rem; font-size: 0.72rem; white-space: nowrap; border-radius: 10px;">SEND / RESEND</button>
         </div>
-        <div id="step1OtpStatus" style="font-size: 0.76rem; font-weight: 600; min-height: 1.1rem; color: var(--accent-red); margin-bottom: 1rem;"></div>
-        <div style="display: flex; gap: 0.6rem; flex-direction: column;">
-          <button type="button" id="step1VerifyOtpBtn" class="btn-primary" style="width: 100%; padding: 0.75rem; font-size: 0.76rem;">VERIFY OTP &amp; CONTINUE &rarr;</button>
-          <button type="button" id="step1SkipOtpBtn" class="btn-secondary" style="width: 100%; padding: 0.68rem; font-size: 0.74rem;">CONTINUE &amp; SAVE WITHOUT OTP &rarr;</button>
+        <div id="step1OtpStatus" style="font-size: 0.76rem; font-weight: 600; min-height: 1.1rem; color: var(--text-secondary); margin-bottom: 0.85rem;"></div>
+        <div style="display: flex; gap: 0.55rem; flex-direction: column; align-items: center;">
+          <button type="button" id="step1VerifyOtpBtn" style="width: 100%; padding: 0.88rem 1rem; font-family: var(--font-heading); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; background: #18181B; color: #FFFFFF; border: 1px solid #18181B; border-radius: 12px; cursor: pointer; box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12); transition: opacity 0.18s ease, transform 0.18s ease;">VERIFY OTP &amp; CONTINUE &rarr;</button>
+          <button type="button" id="step1SkipOtpBtn" style="width: auto; background: transparent; border: none; color: var(--text-muted, #6B7280); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.03em; padding: 0.5rem 0.75rem; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; transition: color 0.18s ease;">Continue &amp; submit without OTP &rarr;</button>
         </div>
       </div>
     </div>
