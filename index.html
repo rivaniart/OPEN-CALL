@@ -1197,6 +1197,7 @@
       justify-content: flex-start;
       margin: 0;
       width: 100%;
+      overflow: hidden;
       user-select: none;
       -webkit-user-select: none;
     }
@@ -1228,9 +1229,10 @@
 
     .poster-deck-stage {
       position: relative;
-      width: 100%;
-      max-width: 470px;
+      width: calc(100% - 16px);
+      max-width: 454px;
       min-height: 205px;
+      margin: 4px 16px 14px 6px;
       touch-action: pan-y;
       overflow: visible;
     }
@@ -1295,11 +1297,13 @@
       z-index: 6;
       pointer-events: none;
       margin: 0;
-      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.36s ease !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.32s ease !important;
     }
 
     .poster-deck-card .poster-surface-layer {
-      opacity: 0.86;
+      opacity: 0.95;
     }
 
     .poster-deck-card .landing-btn-glass-tint {
@@ -16147,13 +16151,14 @@ function initLandingPosterDeck() {
   }
 
   function stepDeck(delta, dragDx) {
+    stage.querySelectorAll('.is-falling-clone').forEach(el => el.remove());
     const flyCard = cardEl.cloneNode(true);
     flyCard.removeAttribute('id');
     flyCard.querySelectorAll('[id]').forEach(el => el.removeAttribute('id'));
     flyCard.classList.add('is-falling-clone');
     const startX = typeof dragDx === 'number' ? dragDx : 0;
-    const startY = Math.abs(startX) * 0.14;
-    const startRot = startX * 0.08;
+    const startY = Math.abs(startX) * 0.12;
+    const startRot = startX * 0.06;
     flyCard.style.transform = `translateX(${startX}px) translateY(${startY}px) rotate(${startRot.toFixed(2)}deg)`;
     flyCard.style.opacity = '1';
     stage.appendChild(flyCard);
@@ -16167,12 +16172,12 @@ function initLandingPosterDeck() {
 
     const fallDir = delta >= 0 ? -1 : 1;
     requestAnimationFrame(() => {
-      flyCard.style.transform = `translateX(${fallDir * 125}%) translateY(44px) rotate(${fallDir * 18}deg)`;
+      flyCard.style.transform = `translateX(${fallDir * 112}%) translateY(22px) rotate(${fallDir * 12}deg)`;
       flyCard.style.opacity = '0';
     });
     setTimeout(() => {
       if (flyCard.parentNode) flyCard.parentNode.removeChild(flyCard);
-    }, 410);
+    }, 360);
   }
 
   function startDeckTimer() {
@@ -16227,7 +16232,11 @@ function initLandingPosterDeck() {
     cardEl.style.transform = '';
     const isFlick = dt < 320 && Math.abs(dx) >= 22;
     if ((Math.abs(dx) >= 38 || isFlick) && Math.abs(dx) > Math.abs(dy)) {
+      swiped = true;
       stepDeck(dx < 0 ? 1 : -1, lastDragDx);
+    }
+    if (swiped) {
+      setTimeout(() => { swiped = false; }, 350);
     }
     lastDragDx = 0;
     startDeckTimer();
