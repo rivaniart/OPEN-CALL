@@ -828,28 +828,50 @@
       text-align: left;
     }
 
-    .landing-scroll-start-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      margin-top: 0.85rem;
-      padding: 0.4rem 0.85rem;
-      border-radius: 999px;
-      background: rgba(163, 22, 33, 0.07);
-      border: 1px solid rgba(163, 22, 33, 0.24);
-      color: var(--accent-red);
-      font-family: var(--font-heading);
-      font-size: 0.67rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      cursor: pointer;
-      transition: background-color 0.2s ease, transform 0.2s ease;
+    .mobile-floating-apply-btn {
+      display: none;
     }
 
-    .landing-scroll-start-btn:hover {
-      background: rgba(163, 22, 33, 0.14);
-      transform: translateY(1px);
+    @media (max-width: 960px) {
+      .mobile-floating-apply-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        position: fixed;
+        left: 50%;
+        bottom: 1.15rem;
+        transform: translateX(-50%) translateY(0);
+        z-index: 95;
+        padding: 0.72rem 1.35rem;
+        border-radius: 999px;
+        background: var(--poster-bg, var(--accent-red));
+        color: var(--poster-ink, #FFFFFF);
+        border: 1px solid var(--poster-border, rgba(255, 255, 255, 0.38));
+        backdrop-filter: blur(14px) saturate(140%);
+        -webkit-backdrop-filter: blur(14px) saturate(140%);
+        box-shadow: 0 14px 32px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+        font-family: var(--font-heading);
+        font-size: 0.74rem;
+        font-weight: 800;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        cursor: pointer;
+        opacity: 1;
+        transition:
+          opacity 0.28s ease,
+          transform 0.28s ease,
+          background-color 1.05s cubic-bezier(0.22, 1, 0.36, 1),
+          color 0.85s ease,
+          border-color 0.85s ease;
+      }
+
+      .mobile-floating-apply-btn.is-hidden {
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(-50%) translateY(14px);
+      }
     }
 
     .landing-field-group {
@@ -1560,6 +1582,36 @@
     @keyframes moveWallCol {
       0% { transform: translateY(0%); }
       100% { transform: translateY(-33.333%); }
+    }
+
+    .landing-artwall-privacy-bar {
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 4;
+      padding: 0.65rem 0.95rem;
+      border-radius: 10px;
+      background: rgba(10, 10, 14, 0.72);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: rgba(255, 255, 255, 0.86);
+      font-size: 0.68rem;
+      line-height: 1.45;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    }
+
+    .landing-artwall-privacy-bar button {
+      background: none;
+      border: none;
+      padding: 0;
+      color: #FFFFFF;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      font-size: inherit;
     }
 
     /* Optional Email OTP Overlay Over Moving Artwork Wall (Top-Left Aligned with Login Card) */
@@ -5954,10 +6006,6 @@
         <div class="brutalist-left-top">
           <div>
             <p class="landing-subtitle">ARTIST ENROLLMENT PORTAL, CONTINUOUS CURATION</p>
-            <button type="button" class="landing-scroll-start-btn" onclick="document.getElementById('landingGateCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => document.getElementById(IS_CURATOR_ROUTE ? 'gateEmail' : 'gateFullName')?.focus(), 260);">
-              <span>Scroll down to start your application</span>
-              <span aria-hidden="true">&darr;</span>
-            </button>
 
             <!-- FANNED EXHIBITION POSTER DECK (UNNUMBERED COVER + 01–10 INNER CIRCLE BENEFITS) -->
             <div id="landingPosterDeckWrap" class="landing-poster-deck-wrap">
@@ -6040,14 +6088,6 @@
                   &larr; Artist Open Call
                 </a>
               </div>
-
-              <p style="margin: 0.65rem 0 0 0; font-size: 0.7rem; color: var(--text-muted); line-height: 1.45;">
-                By continuing to use this website, you agree to our
-                <button type="button" onclick="openModal('privacyModal')" style="background:none;border:none;padding:0;color:var(--text-primary);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit;">Privacy Policy</button>
-                &amp;
-                <button type="button" onclick="openModal('termsModal')" style="background:none;border:none;padding:0;color:var(--text-primary);font-weight:600;text-decoration:underline;cursor:pointer;font-size:inherit;">Terms</button>,
-                including basic usage, security, and diagnostic data collection to build a better platform.
-              </p>
             </form>
           </div>
         </div>
@@ -6122,8 +6162,21 @@
           </div>
         </div>
 
+        <div class="landing-artwall-privacy-bar">
+          By continuing to use this website, you agree to our
+          <button type="button" onclick="openModal('privacyModal')">Privacy Policy</button>
+          &amp;
+          <button type="button" onclick="openModal('termsModal')">Terms</button>,
+          including basic usage, security, and diagnostic data collection to build a better platform.
+        </div>
+
       </div>
     </div>
+
+    <button type="button" id="mobileFloatingApplyBtn" class="mobile-floating-apply-btn" onclick="document.getElementById('landingGateCard')?.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => document.getElementById('gateFullName')?.focus(), 260);">
+      <span>Start Application</span>
+      <span aria-hidden="true">&darr;</span>
+    </button>
   </div>
 
   <!-- Generative Ambient Particle Canvas -->
@@ -8847,17 +8900,18 @@ highlightOneArtWallImage();
     const words = Array.from(rootTitleEl.querySelectorAll('.indic-slot-word'));
     if (!words.length) return;
     words.forEach(w => { w.style.fontSize = ''; });
-    const containerW = rootTitleEl.clientWidth || window.innerWidth;
-    if (!containerW) return;
+    const containerW = rootTitleEl.clientWidth || (rootTitleEl.parentElement ? rootTitleEl.parentElement.clientWidth : window.innerWidth);
+    if (!containerW || containerW < 40) return;
     const totalWordW = words.reduce((acc, w) => acc + w.scrollWidth, 0);
-    // Reserve ~24% of container width (minimum 20px/52px total gap) so all 3 words have even breathing space
-    const maxWordsBudget = containerW * (window.innerWidth <= 640 ? 0.84 : 0.82);
-    if (totalWordW > maxWordsBudget && totalWordW > 0) {
-      const ratio = maxWordsBudget / totalWordW;
-      const basePx = parseFloat(window.getComputedStyle(words[0]).fontSize) || 18;
-      const uniformPx = Math.max(11, Math.floor(basePx * ratio * 10) / 10);
-      words.forEach(w => { w.style.fontSize = uniformPx + 'px'; });
-    }
+    if (!totalWordW) return;
+    const minTotalGap = Math.max(22, containerW * (window.innerWidth <= 640 ? 0.08 : 0.09));
+    const targetWordsW = Math.max(80, containerW - minTotalGap);
+    const mastheadH = rootTitleEl.parentElement ? rootTitleEl.parentElement.clientHeight : 0;
+    const maxHeightPx = mastheadH > 50 ? Math.max(22, (mastheadH - 34) * 0.72) : 160;
+    const basePx = parseFloat(window.getComputedStyle(words[0]).fontSize) || 18;
+    const ratio = targetWordsW / totalWordW;
+    const optimalPx = Math.max(11, Math.min(maxHeightPx, Math.floor(basePx * ratio * 10) / 10));
+    words.forEach(w => { w.style.fontSize = optimalPx + 'px'; });
   }
 
   function closeFloatingNavMenus() {
@@ -16199,11 +16253,29 @@ function initLandingPosterDeck() {
   startDeckTimer();
 }
 
+function initMobileFloatingApplyBtn() {
+  const floatBtn = document.getElementById('mobileFloatingApplyBtn');
+  const gateCard = document.getElementById('landingGateCard');
+  if (!floatBtn) return;
+  if (IS_CURATOR_ROUTE) {
+    floatBtn.style.display = 'none';
+    return;
+  }
+  if (gateCard && typeof IntersectionObserver === 'function') {
+    const obs = new IntersectionObserver((entries) => {
+      const visible = entries.some(en => en.isIntersecting);
+      floatBtn.classList.toggle('is-hidden', visible);
+    }, { root: landingGate || null, threshold: 0.25 });
+    obs.observe(gateCard);
+  }
+}
+
 window.addEventListener('DOMContentLoaded', () => {
   applyCuratorRouteMode();
   validateGateInputs();
   startLandingPosterButtonCycle();
   initLandingPosterDeck();
+  initMobileFloatingApplyBtn();
   if (IS_CURATOR_ROUTE) {
     setTimeout(() => {
       tryRestoreStickyMainCuratorSession();
