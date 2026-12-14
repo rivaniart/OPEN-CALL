@@ -6624,7 +6624,7 @@
               <span style="color: var(--text-muted); font-size: 0.75rem; padding-top: 0.25rem;">(Optional alternative to individual entries)</span>
             </div>
 
-            <div style="margin: 0 0 1rem; padding: 0.85rem 1.1rem; border-radius: 12px; border: 1px solid rgba(168, 13, 24, 0.25); background: rgba(168, 13, 24, 0.06); font-size: 0.83rem; color: var(--text-primary); line-height: 1.55; display: flex; align-items: flex-start; gap: 0.65rem;">
+            <div id="bulkPriceReminder" style="margin: 0 0 1rem; padding: 0.85rem 1.1rem; border-radius: 12px; border: 1px solid rgba(168, 13, 24, 0.25); background: rgba(168, 13, 24, 0.06); font-size: 0.83rem; color: var(--text-primary); line-height: 1.55; display: none; align-items: flex-start; gap: 0.65rem;">
               <span style="display: inline-block; flex-shrink: 0; background: var(--accent-red); color: #FFFFFF; font-family: var(--font-heading); font-size: 0.64rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.22rem 0.55rem; border-radius: 999px; margin-top: 0.1rem;">PRICE REMINDER</span>
               <span>We prefer artworks with their <strong>prices clearly mentioned</strong>, or a <strong>separate price list</strong> included in your bulk upload — this helps our team with faster curation and selection.</span>
             </div>
@@ -8095,13 +8095,20 @@
   <div id="postStep1OtpModal" class="modal-overlay">
     <div class="modal-card" style="max-width: 480px; border-radius: 18px; overflow: hidden;">
       <div class="modal-header">
-        <div class="modal-title" style="font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Come Back &amp; Modify Anytime</div>
+        <div class="modal-title" style="font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Save &amp; Access Your Portfolio Anytime</div>
         <button type="button" class="modal-close-btn" onclick="closeModal('postStep1OtpModal')">&times;</button>
       </div>
       <div class="modal-body" style="padding: 1.5rem 1.65rem;">
         <p id="postStep1OtpText" style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 1rem 0;">
           If you want to come back later to modify your application, add more images, or update details using the same email ID, verify with your email OTP below.
         </p>
+        <div style="margin-bottom: 0.75rem;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
+            <label for="step1OtpEmailInput" style="font-size: 0.68rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin: 0;">OTP Email</label>
+            <button type="button" id="step1ChangeEmailBtn" class="btn-text-link" style="font-size: 0.7rem; font-weight: 700; color: var(--accent-red); padding: 0; text-decoration: underline;">Change email</button>
+          </div>
+          <input type="email" id="step1OtpEmailInput" autocomplete="email" placeholder="artist@example.com" style="width: 100%; padding: 0.62rem 0.85rem; font-size: 0.84rem; border-radius: 10px; border: 1px solid var(--border-color, rgba(128,128,128,0.28)); background: var(--bg-input, rgba(128,128,128,0.06)); color: var(--text-primary);">
+        </div>
         <div style="display: flex; gap: 0.5rem; margin-bottom: 0.5rem;">
           <input type="text" id="step1OtpInput" class="landing-otp-input" inputmode="numeric" maxlength="10" autocomplete="one-time-code" placeholder="ENTER OTP">
           <button type="button" id="step1SendOtpBtn" class="btn-secondary" style="padding: 0.55rem 0.9rem; font-size: 0.72rem; white-space: nowrap;">SEND / RESEND</button>
@@ -10218,22 +10225,33 @@ let hasShownPostStep1Otp = false;
 let _pendingFinalSubmitAfterOtp = false;
 
 let _skipFinalOtpOnce = false;
+function syncOtpModalEmailToForm(newEmail) {
+  const clean = (newEmail || '').trim().toLowerCase();
+  if (!clean) return;
+  const emailEl = document.getElementById('email');
+  const finalEmailEl = document.getElementById('finalContactEmail');
+  if (emailEl) emailEl.value = clean;
+  if (finalEmailEl) finalEmailEl.value = clean;
+  if (typeof gateEmail !== 'undefined' && gateEmail) gateEmail.value = clean;
+}
 function openPostStep1OtpReminder(forFinalSubmit) {
   _pendingFinalSubmitAfterOtp = !!forFinalSubmit;
-  const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim().toLowerCase();
+  const emailVal = (document.getElementById('email')?.value || document.getElementById('finalContactEmail')?.value || gateEmail?.value || '').trim().toLowerCase();
   const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
   const textEl = document.getElementById('postStep1OtpText');
   const verifyBtn = document.getElementById('step1VerifyOtpBtn');
   const skipBtn = document.getElementById('step1SkipOtpBtn');
   const statusEl = document.getElementById('step1OtpStatus');
+  const otpEmailInput = document.getElementById('step1OtpEmailInput');
+  if (otpEmailInput) otpEmailInput.value = emailVal;
   if (statusEl) statusEl.textContent = '';
 
   if (forFinalSubmit) {
-    if (textEl) textEl.textContent = 'If you want to come back anytime to modify your application, add more images, or update details using the same email ID, verify with your email OTP below. Otherwise, you can continue & save without OTP.';
+    if (textEl) textEl.textContent = 'Verify your email with a one-time code if you want to return later to edit your application or add more artworks. You can also change your email below or submit without OTP.';
     if (verifyBtn) verifyBtn.innerHTML = 'VERIFY OTP &amp; SUBMIT &rarr;';
     if (skipBtn) skipBtn.style.display = 'block';
   } else {
-    if (textEl) textEl.textContent = 'If you want to come back later to modify your application, add more images, or update details using the same email ID, verify with your email OTP below.';
+    if (textEl) textEl.textContent = 'Verify your email with a one-time code if you want to return later to edit your application or add more artworks.';
     if (verifyBtn) verifyBtn.innerHTML = 'VERIFY OTP &amp; CONTINUE &rarr;';
     if (skipBtn) skipBtn.style.display = 'block';
   }
@@ -10252,12 +10270,31 @@ goToStep(2);
 }
 });
 
+const step1ChangeEmailBtn = document.getElementById('step1ChangeEmailBtn');
+const step1OtpEmailInput = document.getElementById('step1OtpEmailInput');
+if (step1ChangeEmailBtn && step1OtpEmailInput) {
+  step1ChangeEmailBtn.addEventListener('click', () => {
+    step1OtpEmailInput.focus();
+    step1OtpEmailInput.select();
+  });
+}
+
 const step1SendOtpBtn = document.getElementById('step1SendOtpBtn');
 if (step1SendOtpBtn) {
   step1SendOtpBtn.addEventListener('click', () => {
-    const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim();
+    const emailVal = (document.getElementById('step1OtpEmailInput')?.value || document.getElementById('email')?.value || gateEmail?.value || '').trim().toLowerCase();
     const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
     const statusEl = document.getElementById('step1OtpStatus');
+    if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      if (statusEl) statusEl.textContent = 'Please enter a valid email address.';
+      if (step1OtpEmailInput) step1OtpEmailInput.focus();
+      return;
+    }
+    syncOtpModalEmailToForm(emailVal);
+    if (_lastAutoOtpEmail !== emailVal) {
+      const otpInput = document.getElementById('step1OtpInput');
+      if (otpInput) otpInput.value = '';
+    }
     sendLandingOtp(emailVal, phoneVal, true);
     if (statusEl) statusEl.textContent = 'OTP sent to ' + emailVal;
   });
@@ -10266,10 +10303,16 @@ if (step1SendOtpBtn) {
 const step1VerifyOtpBtn = document.getElementById('step1VerifyOtpBtn');
 if (step1VerifyOtpBtn) {
   step1VerifyOtpBtn.addEventListener('click', async () => {
-    const emailVal = (document.getElementById('email')?.value || gateEmail?.value || '').trim().toLowerCase();
+    const emailVal = (document.getElementById('step1OtpEmailInput')?.value || document.getElementById('email')?.value || gateEmail?.value || '').trim().toLowerCase();
     const phoneVal = (document.getElementById('phone')?.value || gatePhone?.value || '').trim();
     const token = (document.getElementById('step1OtpInput')?.value || '').trim();
     const statusEl = document.getElementById('step1OtpStatus');
+    if (!emailVal || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+      if (statusEl) statusEl.textContent = 'Please enter a valid email address.';
+      if (step1OtpEmailInput) step1OtpEmailInput.focus();
+      return;
+    }
+    syncOtpModalEmailToForm(emailVal);
     if (!token || token.length < 4) {
       if (statusEl) statusEl.textContent = 'Please enter the OTP code from your email.';
       return;
@@ -11165,6 +11208,14 @@ res();
 return files;
 }
 window._selectedBulkFiles = window._selectedBulkFiles || [];
+function updateBulkPriceReminderVisibility() {
+const reminderEl = document.getElementById('bulkPriceReminder');
+if (!reminderEl) return;
+const hasBulk = !!(window._selectedBulkFiles && window._selectedBulkFiles.length > 0) ||
+  !!(document.getElementById('bulkZipFile')?.files?.length) ||
+  !!(document.getElementById('bulkFolderFile')?.files?.length);
+reminderEl.style.display = hasBulk ? 'flex' : 'none';
+}
 function handleFolderOrFilesUpload(fileList, fileInput, badge) {
 let totalBytes = 0;
 fileList.forEach(f => totalBytes += f.size);
@@ -11173,6 +11224,7 @@ showToast(`Folder / Files exceed 500MB (${(totalBytes / (1024*1024)).toFixed(1)}
 if (fileInput) fileInput.value = '';
 window._selectedBulkFiles = [];
 if (badge) badge.classList.remove('active');
+updateBulkPriceReminderVisibility();
 const cloudContainer = document.getElementById('cloudLinkContainer');
 const cloudInput = document.getElementById('cloudLinkInput');
 if (cloudContainer) cloudContainer.style.display = 'block';
@@ -11183,6 +11235,7 @@ cloudInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
 return;
 }
 window._selectedBulkFiles = Array.from(fileList);
+updateBulkPriceReminderVisibility();
 if (typeof queueBackgroundDriveUpload === 'function') {
   Array.from(fileList).forEach((bf, bIdx) => {
     const cleanB = (bf.name || ('Bulk_' + (bIdx + 1))).replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -11206,6 +11259,7 @@ if (typeof trashBackgroundDraftFile === 'function') {
 if (fileInput) fileInput.value = '';
 window._selectedBulkFiles = [];
 badge.classList.remove('active');
+updateBulkPriceReminderVisibility();
 saveDraft();
 };
 }
