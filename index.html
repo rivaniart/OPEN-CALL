@@ -6287,13 +6287,6 @@
                   <span class="landing-hook-text-wrap"><span class="landing-hook-text">Are you ready to have <span class="landing-hook-key">sold-out exhibitions?</span></span></span>
                 </li>
               </ul>
-              <p class="landing-hook-cta-cue">
-                <span>If yes, enter the portal below</span>
-                <span class="landing-hook-cta-arrow" aria-hidden="true">&darr;</span>
-              </p>
-              <p class="landing-reassurance-line">
-                <strong>Never shown in a gallery before?</strong> We&rsquo;d love to see your work &mdash; applications are 100% free and all mediums are welcome.
-              </p>
             </div>
 
             <!-- ?wall=1 VIRTUAL GALLERY WALL PREVIEW (OPTIONAL NO-SIGNUP PREVIEW FOR IG ADS) -->
@@ -6320,12 +6313,12 @@
           </div>
 
           <div class="landing-card" id="landingGateCard">
-            <p class="landing-card-hint" id="landingGateHint">01 / SAVE YOUR SPOT TO BEGIN</p>
+            <p class="landing-card-hint" id="landingGateHint">01 / ENTER YOUR EMAIL TO BEGIN (OPTIONAL)</p>
             <form id="landingGateForm" onsubmit="return false;">
               <div id="artistGateFields">
                 <div class="landing-field-group">
-                  <label for="gateFullName">EMAIL ADDRESS <span style="color: var(--accent-red);">*</span></label>
-                  <input type="email" id="gateFullName" placeholder="e.g. aarav@example.com" autocomplete="email" inputmode="email" required>
+                  <label for="gateFullName">EMAIL ADDRESS (OPTIONAL)</label>
+                  <input type="email" id="gateFullName" placeholder="e.g. aarav@example.com" autocomplete="email" inputmode="email">
                 </div>
               </div>
 
@@ -8752,7 +8745,7 @@ function applyCuratorRouteMode() {
     if (curatorBackRow) curatorBackRow.style.display = 'flex';
     if (labelEl) labelEl.innerHTML = 'SEND CURATOR OTP &rarr;';
   } else {
-    if (hintEl) hintEl.textContent = '01 / SAVE YOUR SPOT TO BEGIN';
+    if (hintEl) hintEl.textContent = '01 / ENTER YOUR EMAIL TO BEGIN (OPTIONAL)';
     if (artistFields) artistFields.style.display = 'block';
     if (curatorFields) curatorFields.style.display = 'none';
     if (hookBlock) hookBlock.style.display = IS_WALL_PREVIEW_MODE ? 'none' : 'block';
@@ -9811,9 +9804,9 @@ return null;
 
 function getArtistGateNameError(val) {
 const clean = String(val || '').trim();
-if (!clean) return 'Please enter your email address to enter the portal.';
+if (!clean) return null; // Optional at start
 if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean)) {
-  return 'Please enter a valid email address to continue.';
+  return 'Please enter a valid email address, or leave it blank to continue.';
 }
 return null;
 }
@@ -10086,11 +10079,11 @@ const step1EmailEl = document.getElementById('email');
 if (step1EmailEl) {
   step1EmailEl.readOnly = false;
   step1EmailEl.title = 'Enter your email address here or confirm it on the final submission step';
-  step1EmailEl.value = gateEnteredEmail;
+  if (gateEnteredEmail) step1EmailEl.value = gateEnteredEmail;
 }
 const finalEmailEl = document.getElementById('finalContactEmail');
-if (finalEmailEl) finalEmailEl.value = gateEnteredEmail;
-currentArtistLoginCount = getArtistLoginCount(emailVal);
+if (finalEmailEl && gateEnteredEmail) finalEmailEl.value = gateEnteredEmail;
+currentArtistLoginCount = getArtistLoginCount(emailVal || 'guest_artist');
 
 landingGate.classList.add('hidden');
 const otpOv = document.getElementById('landingOtpOverlay');
