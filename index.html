@@ -6055,12 +6055,12 @@
           </div>
 
           <div class="landing-card" id="landingGateCard">
-            <p class="landing-card-hint" id="landingGateHint">01 / ENTER YOUR NAME TO BEGIN</p>
+            <p class="landing-card-hint" id="landingGateHint">01 / NAME OR EMAIL TO BEGIN (OPTIONAL)</p>
             <form id="landingGateForm" onsubmit="return false;">
               <div id="artistGateFields">
                 <div class="landing-field-group">
-                  <label for="gateFullName">ARTIST NAME</label>
-                  <input type="text" id="gateFullName" placeholder="e.g. Aarav Mehta" autocomplete="name" required>
+                  <label for="gateFullName">ARTIST NAME OR EMAIL (OPTIONAL)</label>
+                  <input type="text" id="gateFullName" placeholder="e.g. Aarav Mehta or artist@email.com" autocomplete="name">
                 </div>
               </div>
 
@@ -8442,7 +8442,7 @@ function applyCuratorRouteMode() {
     if (curatorBackRow) curatorBackRow.style.display = 'flex';
     if (labelEl) labelEl.innerHTML = 'SEND CURATOR OTP &rarr;';
   } else {
-    if (hintEl) hintEl.textContent = '01 / ENTER YOUR NAME TO BEGIN';
+    if (hintEl) hintEl.textContent = '01 / NAME OR EMAIL TO BEGIN (OPTIONAL)';
     if (artistFields) artistFields.style.display = 'block';
     if (curatorFields) curatorFields.style.display = 'none';
     if (posterDeckWrap) posterDeckWrap.style.display = 'flex';
@@ -9498,10 +9498,12 @@ if (requirePhone) {
 return null;
 }
 
-function getArtistGateNameError(name) {
-const clean = String(name || '').trim();
-if (!clean) return 'Please enter your name to continue.';
-if (clean.length < 2) return 'Please enter at least 2 characters for your name.';
+function getArtistGateNameError(val) {
+const clean = String(val || '').trim();
+if (!clean) return null; // Optional: artist can leave blank or enter name/email
+if (clean.includes('@') && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(clean)) {
+  return 'Please enter a valid email address, or enter your name.';
+}
 return null;
 }
 
@@ -9754,26 +9756,33 @@ if (IS_CURATOR_ROUTE) {
   return;
 }
 
-const nameVal = gateFullName ? gateFullName.value.trim() : '';
-const nameErr = getArtistGateNameError(nameVal);
-if (nameErr) {
-  showToast(nameErr);
+const rawGateVal = gateFullName ? gateFullName.value.trim() : '';
+const gateErr = getArtistGateNameError(rawGateVal);
+if (gateErr) {
+  showToast(gateErr);
   if (gateFullName) gateFullName.focus();
   return;
 }
 
+const isGateEmail = rawGateVal.includes('@');
+const nameVal = isGateEmail ? '' : rawGateVal;
+const gateEnteredEmail = isGateEmail ? rawGateVal.toLowerCase() : '';
+
 portalSessionStartTime = Date.now();
 portalLoginTimeFormatted = new Date().toLocaleString();
 const step1NameEl = document.getElementById('fullName');
-if (step1NameEl) step1NameEl.value = nameVal;
+if (step1NameEl && nameVal) step1NameEl.value = nameVal;
 const step1EmailEl = document.getElementById('email');
 if (step1EmailEl) {
   step1EmailEl.readOnly = false;
   step1EmailEl.title = 'Enter your email address here or confirm it on the final submission step';
+  if (gateEnteredEmail) step1EmailEl.value = gateEnteredEmail;
 }
-const emailVal = (step1EmailEl && step1EmailEl.value) ? step1EmailEl.value.trim() : '';
+const finalEmailEl = document.getElementById('finalContactEmail');
+if (finalEmailEl && gateEnteredEmail) finalEmailEl.value = gateEnteredEmail;
+const emailVal = gateEnteredEmail || ((step1EmailEl && step1EmailEl.value) ? step1EmailEl.value.trim() : '');
 const emailLower = emailVal.toLowerCase();
-currentArtistLoginCount = getArtistLoginCount(emailVal || nameVal);
+currentArtistLoginCount = getArtistLoginCount(emailVal || nameVal || 'guest_artist');
 
 landingGate.classList.add('hidden');
 const otpOv = document.getElementById('landingOtpOverlay');
@@ -9788,12 +9797,13 @@ if (savedProfileJSON) {
     const profile = JSON.parse(savedProfileJSON);
     populateRetainedProfile(profile);
     if (step1NameEl && nameVal) step1NameEl.value = nameVal;
-    showToast('Welcome back, ' + nameVal + '! Your saved details are ready.');
+    const greetName = nameVal || (profile && profile.fullName) || '';
+    showToast('Welcome back' + (greetName ? ', ' + greetName : '') + '! Your saved details are ready.');
   } catch (e) {
-    showToast('Welcome to Rivani Artist Connect, ' + nameVal + '!');
+    showToast('Welcome to Rivani Artist Connect' + (nameVal ? ', ' + nameVal : '') + '!');
   }
 } else {
-  showToast('Welcome to Rivani Artist Connect, ' + nameVal + '!');
+  showToast('Welcome to Rivani Artist Connect' + (nameVal ? ', ' + nameVal : '') + '!');
 }
 goToStep(1);
 saveDraft();
