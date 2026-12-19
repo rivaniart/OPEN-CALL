@@ -6072,7 +6072,7 @@
 
                 <div class="landing-field-group">
                   <label for="gateEmail">CURATOR EMAIL ADDRESS</label>
-                  <input type="email" id="gateEmail" placeholder="curator@rivaniart.com" autocomplete="email">
+                  <input type="email" id="gateEmail" placeholder="rivaniart@gmail.com" autocomplete="email">
                 </div>
               </div>
 
@@ -9666,7 +9666,7 @@ populateRetainedProfile(appRow.form_snapshot);
 } catch (e) {}
 await checkAndEnableCuratorRole(verifiedEmail);
 if (IS_CURATOR_ROUTE && landingGate && !landingGate.classList.contains('hidden')) {
-if (verifiedEmail === 'curator@rivaniart.com' || (assignedCuratorProfile && assignedCuratorProfile.email === verifiedEmail)) {
+if (verifiedEmail === 'curator@rivaniart.com' || verifiedEmail === 'rivaniart@gmail.com' || (assignedCuratorProfile && assignedCuratorProfile.email === verifiedEmail)) {
 loginCurator(verifiedEmail, phoneVal, true);
 return;
 }
