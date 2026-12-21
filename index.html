@@ -6313,11 +6313,11 @@
           </div>
 
           <div class="landing-card" id="landingGateCard">
-            <p class="landing-card-hint" id="landingGateHint">01 / ENTER YOUR EMAIL TO BEGIN (OPTIONAL)</p>
+            <p class="landing-card-hint" id="landingGateHint">01 / ENTER YOUR EMAIL TO BEGIN</p>
             <form id="landingGateForm" onsubmit="return false;">
               <div id="artistGateFields">
                 <div class="landing-field-group">
-                  <label for="gateFullName">EMAIL ADDRESS (OPTIONAL)</label>
+                  <label for="gateFullName">EMAIL ADDRESS</label>
                   <input type="email" id="gateFullName" placeholder="e.g. aarav@example.com" autocomplete="email" inputmode="email">
                 </div>
               </div>
@@ -8745,7 +8745,7 @@ function applyCuratorRouteMode() {
     if (curatorBackRow) curatorBackRow.style.display = 'flex';
     if (labelEl) labelEl.innerHTML = 'SEND CURATOR OTP &rarr;';
   } else {
-    if (hintEl) hintEl.textContent = '01 / ENTER YOUR EMAIL TO BEGIN (OPTIONAL)';
+    if (hintEl) hintEl.textContent = '01 / ENTER YOUR EMAIL TO BEGIN';
     if (artistFields) artistFields.style.display = 'block';
     if (curatorFields) curatorFields.style.display = 'none';
     if (hookBlock) hookBlock.style.display = IS_WALL_PREVIEW_MODE ? 'none' : 'block';
