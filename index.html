@@ -6313,12 +6313,12 @@
           </div>
 
           <div class="landing-card" id="landingGateCard">
-            <p class="landing-card-hint" id="landingGateHint">01 / ENTER YOUR EMAIL TO BEGIN</p>
+            <p class="landing-card-hint" id="landingGateHint">01 / ENTER YOUR NAME OR EMAIL TO BEGIN</p>
             <form id="landingGateForm" onsubmit="return false;">
               <div id="artistGateFields">
                 <div class="landing-field-group">
-                  <label for="gateFullName">EMAIL ADDRESS</label>
-                  <input type="email" id="gateFullName" placeholder="e.g. aarav@example.com" autocomplete="email" inputmode="email">
+                  <label for="gateFullName">NAME / EMAIL</label>
+                  <input type="text" id="gateFullName" placeholder="e.g. Aarav Mehta or aarav@example.com" autocomplete="name" inputmode="email">
                 </div>
               </div>
 
@@ -8745,7 +8745,7 @@ function applyCuratorRouteMode() {
     if (curatorBackRow) curatorBackRow.style.display = 'flex';
     if (labelEl) labelEl.innerHTML = 'SEND CURATOR OTP &rarr;';
   } else {
-    if (hintEl) hintEl.textContent = '01 / ENTER YOUR EMAIL TO BEGIN';
+    if (hintEl) hintEl.textContent = '01 / ENTER YOUR NAME OR EMAIL TO BEGIN';
     if (artistFields) artistFields.style.display = 'block';
     if (curatorFields) curatorFields.style.display = 'none';
     if (hookBlock) hookBlock.style.display = IS_WALL_PREVIEW_MODE ? 'none' : 'block';
@@ -9805,7 +9805,7 @@ return null;
 function getArtistGateNameError(val) {
 const clean = String(val || '').trim();
 if (!clean) return null; // Optional at start
-if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean)) {
+if (clean.includes('@') && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean)) {
   return 'Please enter a valid email address, or leave it blank to continue.';
 }
 return null;
@@ -10068,13 +10068,16 @@ if (gateErr) {
   return;
 }
 
-const gateEnteredEmail = rawGateVal.toLowerCase();
+const isGateEmail = rawGateVal.includes('@');
+const gateEnteredName = isGateEmail ? '' : rawGateVal;
+const gateEnteredEmail = isGateEmail ? rawGateVal.toLowerCase() : '';
 const emailVal = gateEnteredEmail;
 const emailLower = gateEnteredEmail;
 
 portalSessionStartTime = Date.now();
 portalLoginTimeFormatted = new Date().toLocaleString();
 const step1NameEl = document.getElementById('fullName');
+if (step1NameEl && gateEnteredName) step1NameEl.value = gateEnteredName;
 const step1EmailEl = document.getElementById('email');
 if (step1EmailEl) {
   step1EmailEl.readOnly = false;
@@ -10083,7 +10086,7 @@ if (step1EmailEl) {
 }
 const finalEmailEl = document.getElementById('finalContactEmail');
 if (finalEmailEl && gateEnteredEmail) finalEmailEl.value = gateEnteredEmail;
-currentArtistLoginCount = getArtistLoginCount(emailVal || 'guest_artist');
+currentArtistLoginCount = getArtistLoginCount(emailVal || gateEnteredName || 'guest_artist');
 
 landingGate.classList.add('hidden');
 const otpOv = document.getElementById('landingOtpOverlay');
