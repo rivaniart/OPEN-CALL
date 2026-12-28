@@ -8390,6 +8390,30 @@
     </div>
   </div>
 
+  <!-- UPLOAD FAILURE / DIRECT EMAIL RESCUE MODAL -->
+  <div id="uploadFallbackModal" class="modal-overlay">
+    <div class="modal-card" style="max-width: 500px; border-radius: 18px; overflow: hidden;">
+      <div class="modal-header">
+        <div class="modal-title" style="font-size: 0.95rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;">Having Trouble Uploading?</div>
+        <button type="button" class="modal-close-btn" onclick="closeModal('uploadFallbackModal')">&times;</button>
+      </div>
+      <div class="modal-body" style="padding: 1.5rem 1.65rem;">
+        <p style="font-size: 0.88rem; color: var(--text-secondary); line-height: 1.6; margin: 0 0 0.9rem 0;">
+          Don&rsquo;t worry &mdash; your application won&rsquo;t be lost. Please email your portfolio files or a Google Drive / WeTransfer link directly to us:
+        </p>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; padding: 0.72rem 0.95rem; border-radius: 12px; border: 1px solid var(--border-color, rgba(128,128,128,0.25)); background: var(--bg-input, rgba(128,128,128,0.06)); margin-bottom: 0.75rem;">
+          <span style="font-family: var(--font-heading); font-size: 0.86rem; font-weight: 700; color: var(--text-primary); word-break: break-all;">rivaniarts@gmail.com</span>
+          <button type="button" id="uploadFallbackCopyEmailBtn" class="btn-secondary" style="padding: 0.4rem 0.75rem; font-size: 0.7rem; white-space: nowrap; border-radius: 8px;">Copy Email</button>
+        </div>
+        <p id="uploadFallbackErrorReason" style="font-size: 0.75rem; color: var(--text-muted); line-height: 1.45; margin: 0 0 1.1rem 0; display: none;"></p>
+        <div style="display: flex; flex-direction: column; gap: 0.6rem;">
+          <a id="uploadFallbackMailtoBtn" href="mailto:rivaniarts@gmail.com" style="display: flex; align-items: center; justify-content: center; width: 100%; padding: 0.88rem 1rem; font-family: var(--font-heading); font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; text-decoration: none; background: #18181B; color: #FFFFFF; border: 1px solid #18181B; border-radius: 12px; box-shadow: 0 4px 14px rgba(0,0,0,0.12);">OPEN EMAIL APP (PRE-FILLED) &rarr;</a>
+          <button type="button" id="uploadFallbackCopyAllBtn" class="btn-secondary" style="width: 100%; padding: 0.78rem 1rem; font-family: var(--font-heading); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; border-radius: 12px;">COPY ALL INFORMATION FILLED</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- POST-STEP-1 & FINAL SAVE OTP REMINDER MODAL -->
   <div id="postStep1OtpModal" class="modal-overlay">
     <div class="modal-card" style="max-width: 480px; border-radius: 18px; overflow: hidden;">
@@ -12653,12 +12677,143 @@ console.error('Submission upload error:', err);
 const errMsg = (err && err.message) ? err.message : '';
 showToast(errMsg && !errMsg.includes('Failed to fetch')
 ? ('Upload failed: ' + errMsg)
-: 'Upload failed. Please check your connection or paste a Google Drive link in Step 2.');
+: 'Upload failed. Please email your portfolio directly to rivaniarts@gmail.com.');
+openUploadFallbackModal(errMsg);
 } finally {
 if (submitBtnEl) submitBtnEl.disabled = false;
 if (submitBtnText) submitBtnText.textContent = originalBtnText;
 }
 }
+function copyTextWithFallback(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text).catch(() => {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    });
+  }
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  document.execCommand('copy');
+  document.body.removeChild(ta);
+  return Promise.resolve();
+}
+
+function collectAllApplicationTextForEmail() {
+  const getV = (id) => (document.getElementById(id)?.value || '').trim();
+  const fullName = getV('fullName') || 'Not provided';
+  const email = getV('email') || getV('finalContactEmail') || 'Not provided';
+  const phone = getV('phone') || getV('finalContactPhone') || 'Not provided';
+  const lines = [
+    'RIVANI ARTIST OPEN CALL — APPLICATION DETAILS',
+    '===========================================',
+    'Full Name: ' + fullName,
+    'Email: ' + email,
+    'Phone: ' + phone,
+    'Location / Birthplace: ' + (getV('locationPracticeBirth') || 'N/A'),
+    'Year of Birth: ' + (getV('birthDate') || 'N/A'),
+    'Duration of Practice: ' + (getV('practiceYears') || 'N/A'),
+    'Education: ' + (getV('education') || 'N/A'),
+    'Primary Genre & Style: ' + (getV('artGenre') || 'N/A'),
+    'Gallery Representation: ' + (getV('galleryRep') || 'N/A'),
+    'Exhibition Record: ' + (getV('exhibitions') || 'N/A'),
+    'Awards & Recognitions: ' + (getV('awards') || 'N/A'),
+    'Website / Social Links: ' + (getV('socialLinks') || 'N/A'),
+    'Artist Statement: ' + (getV('artistStatement') || 'N/A'),
+    'Gallery Sales Representation: ' + (document.getElementById('optSalesRepresentation')?.checked ? 'Yes' : 'No'),
+    'RIVANI Grant Auto-Enrollment: ' + (document.getElementById('optRivaniGrant')?.checked !== false ? 'Yes' : 'No')
+  ];
+
+  const cloudLink = getV('cloudLinkInput');
+  if (cloudLink) lines.push('Portfolio Drive / Cloud Link: ' + cloudLink);
+
+  const bulkList = (window._selectedBulkFiles && window._selectedBulkFiles.length > 0)
+    ? window._selectedBulkFiles
+    : (document.getElementById('bulkZipFile')?.files?.length ? Array.from(document.getElementById('bulkZipFile').files) : []);
+  if (bulkList.length > 0) {
+    lines.push('Bulk Files Selected (' + bulkList.length + '): ' + bulkList.map(f => f.name).join(', '));
+  }
+
+  const artLines = [];
+  document.querySelectorAll('.artwork-card').forEach((card, idx) => {
+    const title = card.querySelector('.art-title')?.value?.trim() || '';
+    const year = card.querySelector('.art-year')?.value?.trim() || '';
+    const medium = card.querySelector('.art-medium')?.value?.trim() || '';
+    const l = card.querySelector('.art-length')?.value?.trim() || '';
+    const b = card.querySelector('.art-breadth')?.value?.trim() || '';
+    const unit = card.querySelector('.unit-btn.active')?.getAttribute('data-unit') || 'in';
+    const price = card.querySelector('.art-price')?.value?.trim() || '';
+    if (title || medium || price || (l && b)) {
+      artLines.push(
+        (idx + 1) + '. ' + (title || 'Untitled') +
+        (year ? ' (' + year + ')' : '') +
+        (medium ? ' | Medium: ' + medium : '') +
+        ((l && b) ? ' | Size: ' + l + ' x ' + b + ' ' + unit : '') +
+        (price ? ' | Price: ' + price : '')
+      );
+    }
+  });
+  if (artLines.length > 0) {
+    lines.push('', 'ARTWORKS:', ...artLines);
+  }
+  lines.push('', '[Please attach your artwork images/ZIP or paste your Google Drive / WeTransfer link above]');
+  return lines.join('\n');
+}
+
+function openUploadFallbackModal(reasonMsg) {
+  const fullText = collectAllApplicationTextForEmail();
+  const fullName = (document.getElementById('fullName')?.value || '').trim();
+  const emailVal = (document.getElementById('email')?.value || document.getElementById('finalContactEmail')?.value || '').trim();
+  const subjectStr = 'Open Call Portfolio' + (fullName ? ' — ' + fullName : '') + (emailVal ? ' (' + emailVal + ')' : '');
+  const mailBody = fullText.length > 1650
+    ? (fullText.slice(0, 1550) + '\n\n...[Use "Copy All Information Filled" in the portal if anything was cut off]')
+    : fullText;
+
+  const mailBtn = document.getElementById('uploadFallbackMailtoBtn');
+  if (mailBtn) {
+    mailBtn.href = 'mailto:rivaniarts@gmail.com?subject=' + encodeURIComponent(subjectStr) + '&body=' + encodeURIComponent(mailBody);
+  }
+  const reasonEl = document.getElementById('uploadFallbackErrorReason');
+  if (reasonEl) {
+    if (reasonMsg) {
+      reasonEl.textContent = 'Note: ' + reasonMsg;
+      reasonEl.style.display = 'block';
+    } else {
+      reasonEl.style.display = 'none';
+    }
+  }
+  const copyAllBtn = document.getElementById('uploadFallbackCopyAllBtn');
+  if (copyAllBtn) {
+    copyAllBtn.textContent = 'COPY ALL INFORMATION FILLED';
+    copyAllBtn.onclick = () => {
+      copyTextWithFallback(collectAllApplicationTextForEmail()).then(() => {
+        copyAllBtn.textContent = '✓ COPIED! PASTE INTO YOUR EMAIL';
+        showToast('All filled information copied to clipboard.');
+      });
+    };
+  }
+  const copyEmailBtn = document.getElementById('uploadFallbackCopyEmailBtn');
+  if (copyEmailBtn) {
+    copyEmailBtn.textContent = 'Copy Email';
+    copyEmailBtn.onclick = () => {
+      copyTextWithFallback('rivaniarts@gmail.com').then(() => {
+        copyEmailBtn.textContent = 'Copied!';
+        showToast('rivaniarts@gmail.com copied.');
+      });
+    };
+  }
+  openModal('uploadFallbackModal');
+}
+
 function launchConfetti() {
 const canvas = document.getElementById('confettiCanvas');
 if (!canvas) return;
