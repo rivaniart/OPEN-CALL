@@ -12144,20 +12144,32 @@ function isDangerousClientFile(file) {
 }
 
 async function uploadLargeFileToDriveChunked(file, folderId, onProgress, folderSecret) {
-  const initResp = await fetch(APPS_SCRIPT_URL, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify({
-      action: 'initDriveResumableUpload',
-      folderId: folderId,
-      draftSecret: folderSecret || window._draftUploadState?.draftSecret || '',
-      fileName: file.name,
-      mimeType: file.type || 'application/octet-stream',
-      fileSize: file.size,
-      origin: window.location.origin
-    })
-  });
-  const initData = await initResp.json();
+  if (!file || !file.size) {
+    throw new Error('Cannot upload empty file: ' + (file?.name || 'unknown'));
+  }
+  let initData = null;
+  for (let initAttempt = 0; initAttempt < 3; initAttempt++) {
+    try {
+      const initResp = await fetch(APPS_SCRIPT_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action: 'initDriveResumableUpload',
+          folderId: folderId,
+          draftSecret: folderSecret || window._draftUploadState?.draftSecret || '',
+          fileName: file.name,
+          mimeType: file.type || 'application/octet-stream',
+          fileSize: file.size,
+          origin: window.location.origin
+        })
+      });
+      initData = await initResp.json();
+      if (initData && initData.status === 'success' && initData.uploadUrl) break;
+    } catch (initErr) {
+      if (initAttempt === 2) throw initErr;
+    }
+    await new Promise(r => setTimeout(r, 900 * (initAttempt + 1)));
+  }
   if (!initData || initData.status !== 'success' || !initData.uploadUrl) {
     throw new Error(initData?.message || ('Could not initialize upload for ' + file.name));
   }
@@ -12166,17 +12178,31 @@ async function uploadLargeFileToDriveChunked(file, folderId, onProgress, folderS
   while (offset < file.size) {
     const end = Math.min(offset + chunkSize, file.size);
     const slice = file.slice(offset, end);
-    const putResp = await fetch(initData.uploadUrl, {
-      method: 'PUT',
-      headers: {
-        'Content-Type': file.type || 'application/octet-stream',
-        'Content-Range': `bytes ${offset}-${end - 1}/${file.size}`
-      },
-      body: slice
-    });
-    if (!putResp.ok && putResp.status !== 308) {
-      throw new Error('Chunk upload failed for ' + file.name + ' (HTTP ' + putResp.status + ')');
+    let putResp = null;
+    let lastChunkErr = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        putResp = await fetch(initData.uploadUrl, {
+          method: 'PUT',
+          headers: {
+            'Content-Type': file.type || 'application/octet-stream',
+            'Content-Range': `bytes ${offset}-${end - 1}/${file.size}`
+          },
+          body: slice
+        });
+        if (putResp.ok || putResp.status === 308) {
+          lastChunkErr = null;
+          break;
+        }
+        lastChunkErr = new Error('Chunk upload failed for ' + file.name + ' (HTTP ' + putResp.status + ')');
+      } catch (chunkErr) {
+        lastChunkErr = chunkErr;
+      }
+      if (attempt < 2) {
+        await new Promise(r => setTimeout(r, 1200 * (attempt + 1)));
+      }
     }
+    if (lastChunkErr) throw lastChunkErr;
     offset = end;
     if (typeof onProgress === 'function') {
       onProgress(Math.round((offset / file.size) * 100));
@@ -12348,6 +12374,23 @@ function scheduleDriveDraftProfileSync(immediate) {
   }
 }
 
+let _bgUploadActiveCount = 0;
+const _bgUploadWaitQueue = [];
+function _acquireBgUploadSlot() {
+  if (_bgUploadActiveCount < 2) {
+    _bgUploadActiveCount++;
+    return Promise.resolve();
+  }
+  return new Promise(resolve => _bgUploadWaitQueue.push(resolve));
+}
+function _releaseBgUploadSlot() {
+  _bgUploadActiveCount = Math.max(0, _bgUploadActiveCount - 1);
+  if (_bgUploadWaitQueue.length > 0 && _bgUploadActiveCount < 2) {
+    _bgUploadActiveCount++;
+    const next = _bgUploadWaitQueue.shift();
+    if (next) next();
+  }
+}
 function queueBackgroundDriveUpload(slotKey, fileOrObj, driveFilename, replacePrefix) {
   if (!APPS_SCRIPT_URL || !APPS_SCRIPT_URL.startsWith('http') || !fileOrObj || !slotKey) return;
   if (!fileOrObj.isBase64Obj) {
@@ -12356,6 +12399,7 @@ function queueBackgroundDriveUpload(slotKey, fileOrObj, driveFilename, replacePr
   const st = window._draftUploadState;
   delete st.uploadedSlots[slotKey];
   const taskPromise = (async () => {
+    await _acquireBgUploadSlot();
     try {
       const folderId = await ensureDraftDriveFolder();
       if (!folderId) return;
@@ -12381,33 +12425,39 @@ function queueBackgroundDriveUpload(slotKey, fileOrObj, driveFilename, replacePr
           st.uploadedSlots[slotKey] = true;
           st.uploadedSizes[slotKey] = Math.round((fileOrObj.base64?.length || 0) * 0.75);
         }
-      } else if (fileOrObj.size > 10 * 1024 * 1024) {
+      } else if (fileOrObj.size > 6 * 1024 * 1024) {
         await uploadLargeFileToDriveChunked(fileOrObj, folderId, undefined, st.draftSecret || '');
         st.uploadedSlots[slotKey] = true;
         st.uploadedSizes[slotKey] = fileOrObj.size || 0;
       } else {
         const encoded = await fileToBase64(fileOrObj);
         if (!encoded || !encoded.base64) return;
-        const resp = await fetch(APPS_SCRIPT_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({
-            action: 'uploadDraftFile',
-            draftFolderId: folderId,
-            draftSecret: st.draftSecret || '',
-            fileObj: encoded,
-            fileName: driveFilename,
-            replacePrefix: replacePrefix || ''
-          })
-        });
-        const res = await resp.json();
-        if (res && res.status === 'success') {
-          st.uploadedSlots[slotKey] = true;
-          st.uploadedSizes[slotKey] = fileOrObj.size || 0;
+        for (let attempt = 0; attempt < 2; attempt++) {
+          const resp = await fetch(APPS_SCRIPT_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              action: 'uploadDraftFile',
+              draftFolderId: folderId,
+              draftSecret: st.draftSecret || '',
+              fileObj: encoded,
+              fileName: driveFilename,
+              replacePrefix: replacePrefix || ''
+            })
+          });
+          const res = await resp.json();
+          if (res && res.status === 'success') {
+            st.uploadedSlots[slotKey] = true;
+            st.uploadedSizes[slotKey] = fileOrObj.size || 0;
+            break;
+          }
+          if (attempt === 0) await new Promise(r => setTimeout(r, 900));
         }
       }
     } catch (e) {
       console.warn('Background pre-upload fallback for ' + slotKey + ':', e);
+    } finally {
+      _releaseBgUploadSlot();
     }
   })();
   st.inFlight.push(taskPromise);
@@ -12502,7 +12552,7 @@ bulkFilesList.forEach((bf, bIdx) => {
     preUploadedBytes += (bf.size || 0);
     return;
   }
-  if (bf.size <= 10 * 1024 * 1024 && (runningInlineBytes + bf.size) <= 24 * 1024 * 1024) {
+  if (bf.size <= 6 * 1024 * 1024 && (runningInlineBytes + bf.size) <= 12 * 1024 * 1024) {
     smallBulkFiles.push(bf);
     runningInlineBytes += bf.size;
   } else {
