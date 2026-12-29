@@ -14045,7 +14045,11 @@ card.innerHTML = `
     <div><strong>Exhibitions:</strong> ${escapeHtml(sub.exhibitions || 'N/A')}</div>
     <div><strong>Links:</strong> ${escapeHtml(sub.socialLinks || 'N/A')}</div>
     <div style="grid-column: 1 / -1;"><strong>Artist Statement:</strong><div style="margin-top:0.25rem; white-space:pre-wrap; color:var(--text-secondary);">${escapeHtml(sub.artistStatement || 'N/A')}</div></div>
-    <div style="grid-column: 1 / -1;"><strong>Artworks Logged:</strong><div style="margin-top:0.25rem; white-space:pre-wrap; color:var(--text-secondary);">${escapeHtml(sub.artworksSummary || 'N/A')}</div></div>
+    <div style="grid-column: 1 / -1;"><strong>Artworks Logged:</strong><div style="margin-top:0.25rem; white-space:pre-wrap; color:var(--text-secondary);">${escapeHtml(sub.artworksSummary || 'N/A')}</div>${(() => {
+      const m = String(sub.artworksSummary || '').match(/External Portfolio \/ Cloud Link:\s*(https?:\/\/\S+)/i);
+      const safeUrl = m ? safeHttpUrl(m[1]) : '';
+      return safeUrl ? `<div style="margin-top:0.5rem;"><a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:0.4rem;padding:0.42rem 0.9rem;border-radius:999px;background:var(--text-primary);color:var(--bg-main);font-size:0.74rem;font-weight:700;text-decoration:none;">Open Artist&rsquo;s Cloud / Drive Link &nearr;</a></div>` : '';
+    })()}</div>
   </div>
   <div id="inlineFiles_${escapeHtml(sub.refId)}" style="background: var(--bg-surface-solid); padding: 1rem; border-radius: 12px; border: 1px solid var(--border-subtle); color: var(--text-secondary); font-size: 0.82rem;">
     Loading uploaded images, voice notes, and per-artwork grading...
